@@ -3,7 +3,7 @@
 - **Topic:** Gemini Decision 2 as a first-pass reviewer of egocentric action labels, the kind of data Physical AI now trains on (NVIDIA Human-1M).
 - **Environment:** Decisions API (`/v1beta/decisions`), google-genai 3.9.0 (Python >= 3.11), the owner's Gemini API key (paid-tier limits). Decision 2 is early access, free during the program; Decision 1 is billed (cents). Local WSL, ffmpeg for cutting clips; no accelerator.
 - **Reader:** people who build or buy human video data for robot learning and video models (dataset teams, labeling vendors, researchers), who know action labels but haven't used the Decisions API.
-- **Promise (draft, set by the runs):** Given a clip and its action label, Decision 2 can tell which labels are wrong and usually why, well enough to send only the doubtful ones to a human reviewer.
+- **Promise (owner approved 2026-12-13, "제안대로"):** Decision 2 is a useful first-pass ranker for egocentric labels: send the top tenth to a human and you catch about half the wrong ones, most of the missing-action and wrong-hand errors, but few wrong verbs. (Earlier draft: "well enough to send only the doubtful ones to a human"; H5 missed, 54% < 60%.)
 - **Main question:** Can a model that returns probabilities check egocentric action labels, and which mistakes does it catch?
 - **Build-up (context):**
   - NVIDIA Human-1M (Nov 2026): 1M hours of egocentric human work, 100K hours open under CC BY 4.0, used for Cosmos and GR00T; T2 labels are 1-10 s segments with hand, verb and object. https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K
