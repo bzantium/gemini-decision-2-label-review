@@ -3,7 +3,7 @@
 - skill: research-post
 - rounds: P E D R
 - cycle: initial
-- post-branch: <blog branch, written before the branch is created>
+- post-branch: post/gemini-decision-2-label-review (worktree ~/project/bzantium.github.io-d2, local only)
 - github: not created (run constraints: local only); planned bzantium/gemini-decision-2-label-review
 
 - [x] plan-review: Phase 1 plan review | evidence: docs/reviews/P2/
