@@ -1,16 +1,53 @@
 # Brief
 
-- **Idea:** Use Gemini Decision 2 (EAP) on two realistic workloads and send the team grounded feedback: (A) multiple-choice video QA on Perception Test, D2 at low/medium/high vs D1; (D) the Decision 1 pairwise-judge benchmark rerun on D2.
-- **Platform and access:** Decisions API `/v1beta/decisions`, model `gemini-decision-2-eap` (vs `gemini-decision-1`), google-genai 3.9.0 (needs Python >= 3.11), key from the owner's zsh profile (allowlisted project). Burst of 30 parallel calls passed, so the key behaves like the paid EAP tier (600 RPM / 2M TPM).
-- **Audience:** the Gemini API DevRel team (EAP feedback form), and the owner.
-- **Pitch:** Where Decision 2 is better, worse or different from Decision 1 on video and on a text judge task, with numbers.
-- **Why this platform:** new in D2: resolution levels for visual inputs, stronger video/PDF claims, recalibrated confidence, 1,000 questions per call, 262K context.
-- **Scenario:** (A) one call per video asks all its questions; compare accuracy, calibration, latency and tokens across configs. (D) 1,000 HelpSteer3 pairs in both orders; accuracy, Brier, order flips, latency; E5 multi-question independence.
-- **Success criteria:** S1 every planned call has a record; S2 tables for both A and D; S3 a feedback draft the owner can paste.
-- **Deliverables:** results tables (docs/results.md), feedback draft (docs/feedback.md). Sending is the owner's call.
-- **Confidentiality terms:** "Confidential. Covered by your Trusted Tester Agreement and under embargo until further notice. Access is enabled ... for internal testing only (not production). Please don't share outputs, benchmarks, or details publicly before launch." (EAP email, 2026-12-11). Repo stays local/private; nothing public.
-- **Budget:** free during EAP (no spend). Feedback due Mon 2026-12-14.
-- **Data:** HelpSteer3 validation (CC-BY-4.0), Perception Test validation mc_question (CC-BY-4.0), 150 videos / 528 questions, seed 20261213.
-- **Non-goals:** generative Gemini baselines (paid), production claims.
-- **Repo:** gemini-decision-2-eap (local, private)
-- **Going public:** not yet (embargo)
+- **Topic:** Gemini Decision 2 as a video labeler: multiple-choice questions about short clips, answered with calibrated probabilities, compared with Decision 1.
+- **Environment:** Decisions API (`/v1beta/decisions`), google-genai 3.9.0 (Python >= 3.11), the owner's Gemini API key (paid-tier limits). Decision 2 access is early access, free during the program. Local WSL only, no accelerator.
+- **Reader:** developers who label or filter video with models (dataset building, eval sets, content triage), who know what an LLM API is but haven't used the Decisions API.
+- **Promise:** Decision 2 answers questions about a video well enough to label it, and its confidence tells you which answers to keep; ask for high resolution and send all of a clip's questions in one call.
+- **Main question:** Can a model that returns probabilities instead of text label video clips I would otherwise label by hand, and how far can I trust its confidence?
+- **Prior work:**
+  - Decisions API launch post, https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/ (Decision 1: text and image, calibrated probabilities, questions independent).
+  - My Decision 1 judge post, https://bzantium.github.io/posts/gemini-decision-judge/ (text pairwise judge, calibration tie with Flash-Lite, order flips 13.2%).
+  - Perception Test, https://github.com/google-deepmind/perception_test (Patraucean et al., NeurIPS 2023 D&B): MCQ video benchmark, CC-BY 4.0.
+  - Decision 2 docs (program material, not public yet): resolution levels, 1,000 questions per call, video and PDF.
+- **What this post adds:** the first measured look at Decision 2 on video: accuracy, confidence gating and the resolution knob on a public benchmark, and whether batching a clip's questions changes the answers.
+- **Probe results:**
+  - Access and call shape work for both models with Files API URIs; results/probe/video_smoke.jsonl (2 clips x 5 configs, all ok).
+  - `ultra_high` is refused for video (400, LOW/MEDIUM/HIGH only); docs/blockers.md K1.
+  - Tokens for a 30 s clip: low 66/frame, high 264/frame; medium = low (same tokens, identical answers on all 150 clips in the full run).
+  - No reasoning or thinking parameter exists (request = input, model, questions).
+  - Full runs already done (free): video-2026-12-13 (150 clips, 528 questions, 5 configs, 750/750 ok); judge E1/E5 on both models.
+- **Narrative style:** Comparison (Decision 2 vs Decision 1, and resolution levels) with one tutorial section (how to send a clip and ask all its questions), because the reader wants to know whether to switch and how to call it.
+- **Hypotheses:**
+  - H1: Decision 2 answers more questions correctly than Decision 1 at the same resolution (false if the paired 95% CI includes 0).
+  - H2: Decision 2's confidence is a usable gate: at confidence >= 0.9 it keeps more answers than Decision 1 at no lower accuracy (false if it keeps fewer or accuracy drops).
+  - H3: high resolution is worth it on Decision 2 and medium adds nothing over low for video (false if high-low CI includes 0, or medium differs from low).
+  - H4: asking all of a clip's questions in one call gives the same answers as asking each alone (false if accuracy or verdicts change beyond the noise of repeats; Decision 2's text judge already moved up to 0.054 with 99 extra questions).
+- **Structure:**
+
+  | part | section | job | words |
+  |---|---|---|---:|
+  | question | Why I wanted a labeler with probabilities | motive, what Decisions API is, what Decision 2 adds | 350 |
+  | shared model | One call per clip | how a clip goes in (upload, resolution) and how its questions come back (tutorial snippet) | 400 |
+  | difference 1 | Decision 2 sees more in the same frames | H1 accuracy, by question area; main figure | 600 |
+  | difference 2 | Confidence you can gate on | H2 kept-vs-accuracy curve | 500 |
+  | difference 3 | Resolution: high pays, medium is low | H3, cost in tokens and latency | 350 |
+  | difference 4 | Questions in one call now talk to each other | H4 on video, plus the judge result in one paragraph | 400 |
+  | when to use which | What I'd do with it | guidance, limits, how it was measured note | 300 |
+
+- **One post or a series:** one post.
+- **Title candidates:**
+  1. "Labeling Video with Probabilities: Gemini Decision 2 on Perception Test"
+  2. "Can Gemini Decision 2 Label My Video Clips?"
+  3. "Gemini Decision 2 Watches Video: Accuracy, Confidence and the Resolution Knob"
+- **Cover idea:** a strip of film frames flowing through a sieve or sorting gate: clips the model is sure about drop into a "kept" tray, the unsure ones stay on top for a human. Message line: "Keep what it's sure of, look at the rest." No numbers. Palette differs from the last two covers (kitchen-scale kraft photo, agentic RL).
+- **Out of scope:** generative Gemini baselines (unless approved, see plan E6), PDFs and images, open-ended answers, production cost claims (pricing not public), models other than Decision 1 and 2.
+- **Companion repo:** working folder `~/project/gemini-decision-2-eap` (local, private); public name proposed `gemini-decision-2-video` (no "EAP" in public names).
+- **Confidentiality terms:** "Confidential. Covered by your Trusted Tester Agreement and under embargo until further notice. Access is enabled ... for internal testing only (not production). Please don't share outputs, benchmarks, or details publicly before launch." (program email, 2026-12-11). The blog repo is public, so the post branch stays local (not pushed) until launch.
+- **Published:** not yet; **Announced:** not yet
+- **Going public:** not yet
+
+## Gate A
+
+- **Approved:** pending
+- **Compute cap:** pending
