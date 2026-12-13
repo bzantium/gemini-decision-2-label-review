@@ -1,205 +1,178 @@
-"""The post's cover (one 1600 x 900 PNG), three candidates and a contact sheet. No title on the
-cover (it is printed next to it); one message line with the finding the title doesn't say.
-Drawn from results/*.tsv, so every drawn proportion is a measured one.
+"""The post's cover: three candidates (one 1600 x 900 PNG each) and a contact sheet. No title on the
+cover (it is printed next to it); one message line with what the title doesn't say. Candidate B
+draws real Decision 2 scores (E1), so its proportions are measured ones.
 
     uv run python analysis/cover.py      # docs/figures/cover_<name>.png and docs/figures/covers.png
 """
-import csv
 import os
+import sys
 
 import numpy as np
-from matplotlib.patches import Circle, FancyBboxPatch
+from matplotlib.patches import Ellipse, FancyBboxPatch, Polygon, Rectangle
 
 import plotkit as pk
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import labels as L  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "docs", "figures")
-TITLE = "A Steadier, Cheaper Judge: Gemini Decision 1 on Human Preference Pairs"
+RAW = os.path.join(ROOT, "results", "raw", "label-2026-12-13")
+TITLE = "A Second Pair of Eyes for Egocentric Labels: Gemini Decision 2 on NVIDIA Human-1M"
 
 
-def tsv(name):
-    with open(os.path.join(ROOT, "results", f"{name}.tsv")) as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+def rbox(ax, x, y, w, h, fc, ec="none", lw=0, r=1.2, z=3):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
+                                facecolor=fc, edgecolor=ec, lw=lw, zorder=z))  # fmt: skip
 
 
-def _cost():
-    return {r["judge"]: float(r["usd_per_1000_pairs"]) for r in tsv("e7_cost")}
+def frame(ax, s, x, y, w, h, hands="both", obj=None, z=3, hand_color=None):
+    """A first-person frame: a table seen from above, the object, and the arms coming in from the
+    bottom edge. hands: 'both', 'left' or 'right' (which hands touch the object)."""
+    rbox(ax, x, y, w, h, pk.shade(s.bg, -0.35) if s.name != "ink" else "#1b1c22", r=0.8, z=z)
+    ax.add_patch(Polygon([(x + 0.06 * w, y + 0.62 * h), (x + 0.94 * w, y + 0.62 * h), (x + w, y + 0.2 * h),
+                          (x, y + 0.2 * h)], closed=True, facecolor=pk.shade(s.line, 0.12), lw=0, zorder=z + 0.1))  # fmt: skip
+    ox, oy = x + 0.5 * w, y + 0.45 * h
+    ax.add_patch(Rectangle((ox - 0.17 * w, oy - 0.06 * h), 0.34 * w, 0.14 * h,
+                           facecolor=obj or s.ink2, lw=0, zorder=z + 0.2))  # fmt: skip
+    hc = hand_color or pk.shade(s.ink, -0.12)
+    for side in ("left", "right"):
+        sx = -1 if side == "left" else 1
+        on = hands == "both" or hands == side
+        hx = ox + sx * (0.15 if on else 0.36) * w
+        hy = oy + (0.02 if on else -0.2) * h
+        bx = x + (0.5 + sx * 0.3) * w
+        ax.add_patch(Polygon([(bx - 0.075 * w, y), (bx + 0.075 * w, y), (hx + 0.045 * w, hy - 0.05 * h),
+                              (hx - 0.045 * w, hy - 0.05 * h)], closed=True, facecolor=hc, lw=0, zorder=z + 0.3))  # fmt: skip
+        ax.add_patch(Ellipse((hx, hy + 0.02 * h), 0.13 * w, 0.2 * h, facecolor=hc, lw=0, zorder=z + 0.4))
+        ax.add_patch(Ellipse((hx - sx * 0.065 * w, hy - 0.02 * h), 0.05 * w, 0.1 * h, angle=sx * 35,
+                             facecolor=hc, lw=0, zorder=z + 0.4))  # thumb, toward the middle
 
 
-def candidate_ruler():
-    """Two bars at true scale on one dollar ruler: the price of 1,000 pairs judged in both orders."""
-    c = _cost()
-    fig, ax, s = pk.cover_canvas("paper")
-    x0, unit = 12, 128 / 1.2  # the ruler runs $0 .. $1.20
-    ax.plot([x0, x0 + 1.2 * unit], [22, 22], color=s.ink, lw=1.2, zorder=3)
-    for k in range(25):
-        v = k * 0.05
-        h = 4 if k % 4 == 0 else (2.5 if k % 2 == 0 else 1.5)
-        ax.plot([x0 + v * unit] * 2, [22, 22 + h], color=s.ink, lw=1, zorder=3)
-        if k % 4 == 0:
-            pk.cover_label(ax, s, x0 + v * unit, 16, f"${v:.2f}", size=10, ha="center", color=s.ink)
-    for y, judge, col, name in ((56, "FL", s.ink2, "Flash-Lite"), (36, "D1", s.accent, "Decision 1")):
-        ax.add_patch(FancyBboxPatch((x0, y), c[judge] * unit, 10, boxstyle="round,pad=0,rounding_size=1.5",
-                                    facecolor=col, lw=0, zorder=2))  # fmt: skip
-        pk.cover_label(ax, s, x0, y + 14, f"{name}  ${c[judge]:.2f}", size=12, color=s.ink)
-    pk.cover_message(ax, s, 148, 80, "1,000 pairs, both orders:\na third of the price", ha="right")
+def tick(ax, x, y, size, color, lw=2.2, z=6):
+    ax.plot([x - size * 0.5, x - size * 0.1, x + size * 0.6], [y, y - size * 0.45, y + size * 0.5],
+            color=color, lw=lw, solid_capstyle="round", solid_joinstyle="round", zorder=z)  # fmt: skip
+
+
+def candidate_checklist():
+    """A checklist beside a strip of first-person frames: most rows get a quiet tick, two get a
+    question mark with a leader to the frame where label and picture disagree."""
+    fig, ax, s = pk.cover_canvas("indigo", glow=(110, 50))
+    # clipboard
+    cx, cy, cw, ch = 12, 8, 54, 74
+    rbox(ax, cx, cy, cw, ch, pk.shade(s.bg, 0.86), r=2.5, z=2)
+    rbox(ax, cx + cw / 2 - 9, cy + ch - 3, 18, 6, pk.shade(s.bg, -0.35), r=1.5, z=3)
+    rows, flagged = 11, {3: 1, 8: 4}  # row -> frame index it points to
+    ink_dark = pk.shade(s.bg, -0.55)
+    for i in range(rows):
+        ry = cy + ch - 11 - i * 5.9
+        rbox(ax, cx + 4, ry - 1.7, 3.4, 3.4, "none", ec=pk.shade(s.bg, 0.2), lw=1.2, r=0.6, z=4)
+        lw_ = 30 - 7 * ((i * 7) % 4) / 3
+        ax.plot([cx + 11, cx + 11 + lw_], [ry, ry], color=pk.shade(s.bg, 0.55), lw=4, solid_capstyle="round", zorder=4)
+        if i in flagged:
+            ax.text(cx + 5.7, ry - 0.1, "?", fontsize=30, weight="bold", color=s.accent, ha="center", va="center",
+                    fontfamily="DejaVu Sans", zorder=6)  # fmt: skip
+        else:
+            tick(ax, cx + 5.8, ry + 0.3, 3.0, ink_dark, lw=2.0)
+    # film strip of frames, top right
+    fx0, fy, fw, fh, gap = 76, 44, 16.5, 15, 1.6
+    strip_w = 4 * fw + 3 * gap + 4
+    rbox(ax, fx0 - 2, fy - 4, strip_w, fh * 2 + gap + 8, pk.shade(s.bg, -0.45), r=1.2, z=2)
+    hands = ["both", "right", "both", "left", "both", "right", "both", "left"]
+    pos = []
+    for k in range(8):
+        r_, c_ = divmod(k, 4)
+        x = fx0 + c_ * (fw + gap)
+        y = fy + (1 - r_) * (fh + gap)
+        frame(ax, s, x, y, fw, fh, hands[k], obj=pk.shade(s.ink2, -0.1))
+        pos.append((x, y))
+    for row, k in flagged.items():
+        x, y = pos[k]
+        rbox(ax, x - 0.6, y - 0.6, fw + 1.2, fh + 1.2, "none", ec=s.accent, lw=2.4, r=1.0, z=5)
+        ry = cy + ch - 11 - row * 5.9
+        ax.plot([cx + 9, cx + cw + 4, x + fw / 2], [ry, ry, y - 0.6 if y < fy + 1 else y - 0.6],
+                color=s.accent, lw=1.6, ls=(0, (3, 2.5)), zorder=5)
+    pk.cover_message(ax, s, 76, 22, "it ticks the easy ones;\nyou check the question marks", size=19)
     return fig
 
 
-def candidate_fanout():
-    """One input fans out to 1,000 questions; the judging question runs straight through and lands
-    on the same point every time (bitwise the same alone or beside 999 others)."""
-    fig, ax, s = pk.cover_canvas("night", glow=(118, 45))
-    rng = np.random.default_rng(3)
-    ax.add_patch(FancyBboxPatch((10, 33), 16, 24, boxstyle="round,pad=0,rounding_size=1.5",
-                                facecolor="none", edgecolor=s.ink2, lw=1.4, zorder=4))  # fmt: skip
-    for i in range(5):
-        ax.plot([13, 23 - 3 * (i % 2)], [52 - i * 3.6] * 2, color=s.ink2, lw=1.2, zorder=4)
-    pk.cover_label(ax, s, 18, 29, "one pair", ha="center", size=10)
-    xs = np.linspace(26, 166, 180)
-    t = (xs - xs[0]) / (xs[-1] - xs[0])
-    for k in range(180):
-        end = rng.uniform(-6, 96)
-        ys = 45 + (end - 45) * t ** 1.6
-        ax.plot(xs, ys, color=s.line, lw=0.7, alpha=0.9, zorder=2)
-    ax.plot([26, 118], [45, 45], color=s.accent, lw=3, zorder=5, solid_capstyle="round")
-    for r, a in ((2.6, 1.0),):
-        ax.add_patch(Circle((118, 45), r, color=s.accent, lw=0, zorder=6, alpha=a))
-    pk.cover_label(ax, s, 118, 38, "pref_choice", ha="center", size=11, color=s.ink)
-    pk.cover_message(ax, s, 10, 74, "beside 999 other questions,\nthe same answer to the last bit")
+def _sample_scores(n_true=36, n_bad=12, seed=3):
+    """A random sample of real E1 scores: true labels and corrupted ones, plus the 90%-pass bar."""
+    segs, X = L.matrix(L.main_arm(L.load([RAW])))
+    bar = float(np.quantile(X[:, 0], L.PASS))
+    rng = np.random.default_rng(seed)
+    t = rng.choice(X[:, 0], n_true, replace=False)
+    b = rng.choice(X[:, 1:].ravel(), n_bad, replace=False)
+    pts = [(v, False) for v in t] + [(v, True) for v in b]
+    pts.sort(key=lambda p: p[0])
+    return pts, bar
+
+
+def candidate_sorted():
+    """Label cards lined up by how much the reviewer doubts them (real E1 scores, a random 48);
+    the ones past the bar where 9 in 10 correct labels pass are lifted into a person's tray."""
+    fig, ax, s = pk.cover_canvas("blueprint", glow=(90, 45))
+    pk.cover_grid(ax, s, step=5, major=4)
+    pts, bar = _sample_scores()
+    n = len(pts)
+    x0, x1, base = 10, 150, 18
+    step = (x1 - x0) / n
+    cut = sum(1 for v, _ in pts if v <= bar)
+    tray_y = 52
+    for i, (v, bad) in enumerate(pts):
+        up = i >= cut
+        h = 4 + 24 * v
+        x = x0 + i * step
+        y = tray_y + 4 if up else base
+        col = s.accent if bad else s.ink2
+        rbox(ax, x + 0.35, y, step - 0.7, h, col if bad else "none", ec=col, lw=1.1, r=0.5, z=4)
+    # the bar and the tray
+    bx = x0 + cut * step - 0.2
+    ax.plot([bx, bx], [base - 4, 86], color=s.ink, lw=1.2, ls=(0, (4, 3)), zorder=3)
+    tx = x0 + cut * step - 1.5
+    rbox(ax, tx, tray_y, x1 - tx + 1.5, 3, s.ink, r=0.6, z=3)
+    pk.cover_label(ax, s, tx + 3, tray_y - 3.5, "to a person", size=11, color=s.ink, ha="left")
+    pk.cover_label(ax, s, x0, base - 5, "passes", size=11, color=s.ink2, ha="left")
+    pk.cover_message(ax, s, 10, 74, "only the doubtful ones\nreach a person", size=20)
     return fig
 
 
-def candidate_fields():
-    """The order-swap grid of both judges as two dot fields: Decision 1 on a band along the
-    diagonal, Flash-Lite in the corners (results/order_grid.tsv, real counts)."""
-    grid = tsv("order_grid")
+def candidate_zoom():
+    """A long strip of labeled frames with one stretch magnified: the wrong hand gets a question
+    mark, the wrong verb slips through with a tick."""
     fig, ax, s = pk.cover_canvas("ink")
-    peak = max(int(r["n"]) for r in grid)
-    side, y0 = 56, 14
-    for judge, x0, col in (("D1", 18, s.accent), ("FL", 86, s.ink2)):
-        ax.plot([x0, x0 + side], [y0, y0 + side], color=s.line, lw=1, ls=(0, (3, 2)), zorder=1)
-        ax.add_patch(FancyBboxPatch((x0, y0), side, side, boxstyle="round,pad=0,rounding_size=1",
-                                    facecolor="none", edgecolor=s.line, lw=1, zorder=1))  # fmt: skip
-        for r in grid:
-            if r["judge"] != judge:
-                continue
-            cx = x0 + (int(r["bin_12"]) + 0.5) * side / 10
-            cy = y0 + (int(r["bin_21"]) + 0.5) * side / 10
-            rad = 2.9 * (int(r["n"]) / peak) ** 0.5
-            ax.add_patch(Circle((cx, cy), max(rad, 0.35), color=col, lw=0, zorder=3))
-        pk.cover_label(ax, s, x0, y0 - 5, "Decision 1" if judge == "D1" else "Flash-Lite", size=11,
-                       color=s.ink)  # fmt: skip
-    pk.cover_message(ax, s, 10, 80, "swap the two responses: who holds")
+    n, x0, y0, c = 40, 8, 10, 3.6
+    lo, hi = 22, 24
+    for i in range(n):
+        ax.add_patch(Rectangle((x0 + i * c + 0.3, y0), c - 0.6, 3.4, color=s.line if not lo <= i < hi else s.ink2, lw=0, zorder=3))
+        ax.add_patch(Rectangle((x0 + i * c + 0.3, y0 - 2.2), c - 0.6, 1.2, color=pk.shade(s.line, 0.1), lw=0, zorder=3))
+    ax.add_patch(Rectangle((x0 + lo * c - 0.4, y0 - 3.2), (hi - lo) * c + 0.8, 7.8, facecolor="none",
+                           edgecolor=s.ink, lw=1, zorder=4))  # fmt: skip
+    bw, bh, by = 50, 38, 34
+    bxs = (22, 88)
+    for xa, xb in ((x0 + lo * c - 0.4, bxs[0]), (x0 + hi * c + 0.4, bxs[1] + bw)):
+        ax.plot([xa, xb], [y0 + 4.6, by - 1], color=s.ink2, lw=0.8, ls=(0, (2, 2)), zorder=3)
+    labels = [("smoothen shirt", "with left hand", True), ("pull shirt", "with both hands", False)]
+    for bx, (verb, hand, flagged) in zip(bxs, labels):
+        frame(ax, s, bx, by + 12, bw, bh - 12, "both", obj="#e9e9ee", hand_color="#c9a58a")
+        tag_y = by
+        rbox(ax, bx, tag_y - 4, bw, 14, "#1b1c22", ec=s.accent if flagged else s.line, lw=1.8 if flagged else 1, r=0.8, z=4)
+        pk.cover_label(ax, s, bx + 3, tag_y + 6.3, verb, size=14, color=s.ink)
+        pk.cover_label(ax, s, bx + 3, tag_y - 0.3, hand, size=14, color=s.ink)
+        if flagged:
+            ax.text(bx + bw - 5, tag_y + 3, "?", fontsize=40, weight="bold", color=s.accent, ha="center", va="center",
+                    fontfamily="DejaVu Sans", zorder=7)  # fmt: skip
+        else:
+            tick(ax, bx + bw - 5, tag_y + 3, 5, s.ink2, lw=3.2, z=7)
+    pk.cover_message(ax, s, 10, 82, "sees the wrong hand, misses the wrong verb", size=19)
     return fig
 
 
-# ---- round 2 (author: show the judge's advantage: holds under a swap, same accuracy, a third of
-# the price). Real values only: one real pair for the dials, real counts for the fields.
-EXAMPLE_PAIR = "hs3-0031"  # FL: P(response 1 better) 0.01 in one order, 0.99 in the other; D1 0.795 / 0.822
-
-
-def _pair_probs(pid):
-    import sys
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import summary as S
-    R = S.Records([os.path.join(ROOT, "results", "raw", "free-2026-12-03")])
-    d1, fl, _ = S._judges(R)
-    return {"FL": (fl[pid]["p"]["12"], fl[pid]["p"]["21"]), "D1": (d1[pid]["p"]["12"], d1[pid]["p"]["21"])}
-
-
-def _dial(ax, s, cx, cy, r, ps, color, label, ghost_ls=(0, (2.2, 1.6))):
-    """A half-circle gauge for P(response 1 better), 0 on the left, 1 on the right, with one
-    needle per order (solid: response 1 shown first; dotted: swapped)."""
-    from matplotlib.patches import Arc, Wedge
-    ax.add_patch(Arc((cx, cy), 2 * r, 2 * r, theta1=0, theta2=180, color=s.ink2, lw=2.2, zorder=2))
-    for k in range(11):
-        a = np.pi * (1 - k / 10)
-        t = 0.9 if k % 5 else 0.84
-        ax.plot([cx + r * t * np.cos(a), cx + r * np.cos(a)], [cy + r * t * np.sin(a), cy + r * np.sin(a)],
-                color=s.ink2, lw=1.4 if k % 5 == 0 else 0.9, zorder=2)
-    a0, a1 = sorted(180 * (1 - p) for p in ps)
-    ax.add_patch(Wedge((cx, cy), r * 0.8, a0, a1, width=r * 0.8, facecolor=color, alpha=0.16, lw=0, zorder=1))
-    for p, ls in zip(ps, ("-", ghost_ls)):
-        a = np.pi * (1 - p)
-        ax.plot([cx, cx + r * 0.78 * np.cos(a)], [cy, cy + r * 0.78 * np.sin(a)], color=color, lw=4,
-                ls=ls, solid_capstyle="round", dash_capstyle="round", zorder=4)
-    ax.add_patch(Circle((cx, cy), 1.6, color=s.ink, lw=0, zorder=5))
-    pk.cover_label(ax, s, cx, cy - 6, label, size=14, ha="center", color=s.ink)
-
-
-def candidate_dials():
-    """(A) One real pair, asked in both orders. The prompted judge's needle swings from one end to
-    the other; Decision 1's two needles sit almost on top of each other."""
-    ps = _pair_probs(EXAMPLE_PAIR)
-    sw = {r["judge"]: r for r in tsv("order_swap")}
-    fig, ax, s = pk.cover_canvas("paper")
-    _dial(ax, s, 44, 21, 30, ps["FL"], s.accent, "prompted Flash-Lite")
-    _dial(ax, s, 116, 21, 30, ps["D1"], s.accent2, "Decision 1")
-    assert int(sw["D1"]["end_to_end"]) == 0 < int(sw["FL"]["end_to_end"])
-    # which needle is which: solid = response 1 shown first (as A), dotted = shown second (as B)
-    pk.cover_label(ax, s, 22, 25.5, "A first", size=11, color=s.ink)
-    pk.cover_label(ax, s, 66, 25.5, "B first", size=11, color=s.ink, ha="right")
-    a_mid = np.pi * (1 - sum(ps["D1"]) / 2)
-    pk.cover_label(ax, s, 116 + 30 * 0.5 * np.cos(a_mid), 21 + 30 * 0.5 * np.sin(a_mid) + 4.5,
-                   "A first, B first", size=11, color=s.ink, ha="right")  # fmt: skip
-    pk.cover_message(ax, s, 80, 75, "swap the order: one judge flips with confidence,\nthe other barely moves",
-                     ha="center")  # fmt: skip
-    return fig
-
-
-def candidate_coins():
-    """(B) The price of 1,000 pairs in both orders as stacks of 10-cent coins at true count."""
-    c = _cost()
-    h = {r["judge"]: float(r["accuracy"]) for r in tsv("headline")}
-    fig, ax, s = pk.cover_canvas("mint")
-    w, t = 22, 3.4  # coin width and thickness, in units
-    for cx, judge, col, name in ((62, "FL", s.ink2, "prompted Flash-Lite"), (122, "D1", s.accent, "Decision 1")):
-        n = round(c[judge] / 0.10)
-        for i in range(n):
-            y = 16 + i * t
-            ax.add_patch(FancyBboxPatch((cx - w / 2, y), w, t - 0.6, boxstyle="round,pad=0,rounding_size=1.2",
-                                        facecolor=pk.shade(col, 0.15 if i % 2 else 0), lw=0, zorder=3))  # fmt: skip
-        ax.plot([cx - w / 2 - 4, cx + w / 2 + 4], [15.4, 15.4], color=s.ink2, lw=1.2, zorder=2)
-        pk.cover_label(ax, s, cx, 10, f"{name}  ${c[judge]:.2f}", size=13, ha="center", color=s.ink)
-    assert abs(h["D1"] - h["FL"]) < 0.02
-    pk.cover_message(ax, s, 10, 74, "same accuracy,\na third of the price")
-    return fig
-
-
-def candidate_split_fields():
-    """(C) 1,000 swapped pairs per judge, one tile each, in pair order. Lit tiles: the judge says
-    0.2 or less in one order and 0.8 or more in the other (results/order_swap.tsv)."""
-    import sys
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import summary as S
-    R = S.Records([os.path.join(ROOT, "results", "raw", "free-2026-12-03")])
-    d1, fl, common = S._judges(R)
-
-    def ends(prs):
-        return [(lambda a, b: (a <= 0.2 and b >= 0.8) or (a >= 0.8 and b <= 0.2))(prs[i]["p"]["12"], prs[i]["p"]["21"])
-                for i in common]  # fmt: skip
-
-    fig, ax, s = pk.cover_canvas("paper")
-    cols, rows, c = 40, 25, 1.55
-    for x0, flags, col, name in ((10, ends(fl), s.accent, "prompted Flash-Lite"), (88, ends(d1), s.accent2, "Decision 1")):
-        y0 = 18
-        for k, on in enumerate(flags):
-            i, j = k % cols, k // cols
-            ax.add_patch(FancyBboxPatch((x0 + i * c + 0.25, y0 + (rows - 1 - j) * c + 0.25), c - 0.5, c - 0.5,
-                                        boxstyle="round,pad=0,rounding_size=0.3",
-                                        facecolor=col if on else s.line, lw=0, zorder=2))  # fmt: skip
-        pk.cover_label(ax, s, x0, y0 - 5, f"{name}  {sum(flags)}", size=13, color=s.ink)
-    pk.cover_message(ax, s, 10, 74, "1,000 pairs, swapped:\nwho reverses with confidence")
-    return fig
-
+CANDIDATES = {"checklist": candidate_checklist, "sorted": candidate_sorted, "zoom": candidate_zoom}
 
 if __name__ == "__main__":
-    fns = (candidate_ruler, candidate_fanout, candidate_fields)
-    paths = [pk.save_cover(f(), os.path.join(FIG, f"cover_{f.__name__.removeprefix('candidate_')}.png"))
-             for f in fns]  # fmt: skip
-    print("wrote", pk.contact_sheet(paths, os.path.join(FIG, "covers.png"), title=TITLE))
-    fns2 = (candidate_dials, candidate_coins, candidate_split_fields)
-    paths2 = [pk.save_cover(f(), os.path.join(FIG, f"cover_{f.__name__.removeprefix('candidate_')}.png"))
-              for f in fns2]  # fmt: skip
-    print("wrote", pk.contact_sheet(paths2, os.path.join(FIG, "covers_v2.png"), title=TITLE))
+    paths = []
+    for name, fn in CANDIDATES.items():
+        with pk.theme("light"):
+            paths.append(pk.save_cover(fn(), os.path.join(FIG, f"cover_{name}.png")))
+    print(pk.contact_sheet(paths, os.path.join(FIG, "covers.png"), title=TITLE))
