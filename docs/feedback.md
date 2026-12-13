@@ -27,9 +27,10 @@ Confidence is now useful for gating. At confidence >= 0.9, D2 `high` keeps 64% o
 3. **Answers now depend on the other questions in the call.** D1 gave bitwise identical answers for the judged question whether it was asked alone, beside 99 unrelated or related questions, or beside 999 fillers. D2 shifts the probability by up to 0.054.
    - With 99 unrelated questions, 18 of 100 pairs moved by more than 0.02, and 1 verdict flipped.
    - Repeating the same request is still bitwise stable, so this is interaction with the other questions, not sampling noise.
+   - D1 rerun the same day is still fully independent (0.0 difference in every condition). D1 also reproduced its 2026-12-03 accuracy and flip rate exactly.
    - This matters to anyone who batches many questions and gates on fixed thresholds. It is also a behavior change from D1 that users may be relying on.
 4. **Latency.**
-   - Short text calls (about 1.2K tokens): p50 291 ms, p90 341 ms.
+   - Short text calls (about 1.2K tokens): p50 291 ms and p90 341 ms. D1 measured the same day gave p50 302 ms and p90 416 ms, so the tail is tighter but the median is about the same.
    - Video calls (one 30 s clip by URI, several questions): p50 about 2.5 s for both models. `high` adds little latency over `low` despite the 2.7x tokens.
    - The very first call of a session was slower (about 1 s).
 5. **Onboarding.** google-genai 3.x needs Python >= 3.11. On 3.10, `pip install -U google-genai` silently stops at 2.33, which has no `decisions`. A one-line note in the quickstart would help.
