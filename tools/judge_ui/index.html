@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>라벨 검수</title>
+<style>
+:root{--bg:#f6f5f2;--fg:#1d1d1b;--mut:#6b6a66;--card:#fff;--line:#e2e0da;--acc:#2f6f5e;--warn:#b5532f}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe7;--mut:#9a988f;--card:#1f1f1d;--line:#33322e;--acc:#6cc0a6;--warn:#e48a64}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+h1{font-size:18px;margin:0}#prog{color:var(--mut);font-size:14px}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--acc);border-radius:2px;width:0}
+video{width:100%;max-height:60vh;background:#000;border-radius:8px;display:block}
+.ctl{display:flex;gap:8px;margin:8px 0 14px;flex-wrap:wrap}
+.ctl button{font-size:13px;padding:4px 10px}
+.label{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.label small{color:var(--mut);display:block;margin-bottom:4px}.label div{font-size:17px}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--acc)}button.sel{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+button.ok{font-weight:600}kbd{font-size:12px;color:var(--mut);float:right}
+textarea{width:100%;margin-top:10px;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px}
+.nav{display:flex;justify-content:space-between;margin-top:12px}.nav button{text-align:center;min-width:110px}
+.help{color:var(--mut);font-size:13px;margin-top:16px}
+#done{display:none;text-align:center;padding:40px 0}
+</style></head><body><main>
+<header><h1>라벨 검수</h1><span id="prog"></span></header>
+<div class="bar"><i id="barfill"></i></div>
+<div id="work">
+  <video id="v" controls playsinline loop muted></video>
+  <div class="ctl"><button data-rate="0.5">0.5배</button><button data-rate="1">1배</button><button data-rate="2">2배</button><button id="replay">처음부터</button></div>
+  <div class="label"><small>이 클립의 라벨</small><div id="lab"></div></div>
+  <div class="btns">
+    <button class="ok" data-v="correct">라벨이 맞음<kbd>1</kbd></button>
+    <button data-v="hand">손이 틀림<kbd>2</kbd></button>
+    <button data-v="action">동작이 틀림<kbd>3</kbd></button>
+    <button data-v="object">물체가 틀림<kbd>4</kbd></button>
+    <button data-v="absent">클립에 없는 행동<kbd>5</kbd></button>
+    <button data-v="other">다른 이유로 틀림<kbd>6</kbd></button>
+    <button data-v="unclear">판단 어려움<kbd>7</kbd></button>
+  </div>
+  <textarea id="note" placeholder="메모 (선택)"></textarea>
+  <div class="nav"><button id="prev">이전</button><button id="next">다음</button></div>
+  <p class="help">라벨에 동작이 여럿이면 하나라도 틀린 경우 틀림으로 골라 주세요. 고르면 자동 저장되고 다음 클립으로 넘어가요. 키보드: 1~7 선택, 좌우 화살표 이동, 스페이스 재생.</p>
+</div>
+<div id="done"><h2>모두 끝났어요</h2><p>판정이 저장됐어요. 고치고 싶으면 이전 버튼으로 돌아가면 돼요.</p><button id="back">마지막 클립으로</button></div>
+</main><script>
+let S={items:[],verdicts:{}},i=0;const $=id=>document.getElementById(id),v=$("v");
+async function load(){S=await (await fetch("/api/state")).json();i=S.items.findIndex(x=>!S.verdicts[x.id]);if(i<0){i=S.items.length-1;show();finish()}else show()}
+function show(){$("work").style.display="";$("done").style.display="none";const it=S.items[i];v.src="/clip/"+encodeURIComponent(it.id);v.play().catch(()=>{});
+$("lab").textContent=it.label;const cur=S.verdicts[it.id];$("note").value=cur?cur.note:"";
+document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("sel",!!cur&&cur.verdict===b.dataset.v));
+const n=Object.keys(S.verdicts).length;$("prog").textContent=`${i+1} / ${S.items.length} 클립, ${n}개 판정`;$("barfill").style.width=(100*n/S.items.length)+"%"}
+function finish(){$("work").style.display="none";$("done").style.display=""}
+async function pick(verdict){const it=S.items[i],note=$("note").value;const r=await fetch("/api/verdict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:it.id,verdict,note})});
+if(!r.ok){alert("저장 실패");return}S.verdicts[it.id]={verdict,note};if(i<S.items.length-1){i++;show()}else{show();finish()}}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>pick(b.dataset.v));
+document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>v.playbackRate=+b.dataset.rate);
+$("replay").onclick=()=>{v.currentTime=0;v.play()};$("prev").onclick=()=>{if(i>0){i--;show()}};$("next").onclick=()=>{if(i<S.items.length-1){i++;show()}};$("back").onclick=()=>show();
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;const k=["correct","hand","action","object","absent","other","unclear"][+e.key-1];
+if(k){pick(k)}else if(e.key==="ArrowLeft")$("prev").click();else if(e.key==="ArrowRight")$("next").click();else if(e.key===" "){e.preventDefault();v.paused?v.play():v.pause()}});
+load();
+</script></body></html>
