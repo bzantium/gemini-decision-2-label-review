@@ -1,0 +1,10 @@
+2026-12-13T02:31:31Z E1 (gemini-decision-1): 2000 tasks, 0 done, 2000 to go; cap so far 9 requests, 61,000 tokens
+2026-12-13T02:32:40Z E1: 25/2000 sent this run (25 ok, 0 gave up); cap 34 req, 101,843 tok
+2026-12-13T02:33:55Z E1: 50/2000 sent this run (50 ok, 0 gave up); cap 59 req, 147,136 tok
+2026-12-13T02:35:00Z E1: 75/2000 sent this run (75 ok, 0 gave up); cap 84 req, 185,850 tok
+2026-12-13T02:35:49Z E1: 100/2000 sent this run (100 ok, 0 gave up); cap 109 req, 216,106 tok
+2026-12-13T02:37:06Z E1: 125/2000 sent this run (125 ok, 0 gave up); cap 134 req, 262,370 tok
+2026-12-13T02:37:55Z E1: 150/2000 sent this run (150 ok, 0 gave up); cap 159 req, 290,142 tok
+2026-12-13T02:38:37Z E1: 175/2000 sent this run (175 ok, 0 gave up); cap 184 req, 316,458 tok
+2026-12-13T02:40:19Z E1: 200/2000 sent this run (200 ok, 0 gave up); cap 209 req, 377,554 tok
+2026-12-13T02:41:32Z E1: 225/2000 sent this run (225 ok, 0 gave up); cap 234 req, 420,891 tok
