@@ -1,10 +1,11 @@
 """The post's code block, run once on the shirt clip, with its output kept as a raw record.
 
-    uv run python bench/post_snippet.py [--tag label-check-2026-12-13]
+    uv run python bench/post_snippet.py [--tag snippet-2026-12-13]
 
 Asks `label_ok` alone (one question per call, unlike every other run, which also asks `reason`)
 on segment 17742690-e195-s51's true label, at high resolution, exactly as the post's block does,
-and appends one record to results/raw/<tag>/snippet.jsonl (provenance in snippet.meta.jsonl).
+and appends one record to results/raw/<tag>/snippet.jsonl (provenance in snippet.meta.jsonl). Its own
+run tag keeps it out of analysis/labels.py, which reads only two-question records.
 Needs the clip from `bench/h1m.py clips` and GEMINI_API_KEY; DECISION_MODEL defaults to the
 Decision 2 model of bench/label_review.py.
 """
@@ -30,7 +31,7 @@ SEG = "17742690-e195-s51"
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="label-check-2026-12-13")
+    ap.add_argument("--tag", default="snippet-2026-12-13")
     a = ap.parse_args()
     from google import genai
 
