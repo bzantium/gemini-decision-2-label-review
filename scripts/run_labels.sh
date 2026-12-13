@@ -2,6 +2,7 @@
 # Label review on Human-1M T2 (docs/plan.md E1-E6). One run tag; each experiment in its own process,
 # resumable (rerun the same command to fill gaps). Clips must exist: python bench/h1m.py build && python bench/h1m.py clips
 #   RUN_TAG=label-2026-12-13 STAGE=design bash scripts/run_labels.sh   # E1, E2
+#   RUN_TAG=label-check-2026-12-13 STAGE=check bash scripts/run_labels.sh   # E1h, E5b (review E3 checks)
 #   RUN_TAG=label-2026-12-13 STAGE=rest DESIGN=whole bash scripts/run_labels.sh   # E2b, E3, E5, E6 (H4: whole-label won, docs/results.md lr_paired)
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -22,5 +23,11 @@ case "${STAGE:-design}" in
     $R --exp E5 --design "$D" --configs d2:high --n 30 --rep 1 > "$L/E5.log" 2>&1 &
     $R --exp E6 --design "$D" --configs d2:high --split audit --variants true > "$L/E6.log" 2>&1 &
     wait ;;
+  check)  # E1h: E1 again at a clean commit (provenance); E5b: same request with a freshly uploaded clip
+    $R --exp E1h --design whole --configs d2:high --n 30 > "$L/E1h.log" 2>&1 &
+    $R --exp E5b --design whole --configs d2:high --n 30 --fresh-upload > "$L/E5b.log" 2>&1 &
+    wait
+    $P analysis/labels.py results/raw/label-2026-12-13 "results/raw/$TAG"
+    exit ;;
 esac
 $P analysis/labels.py "results/raw/$TAG"
