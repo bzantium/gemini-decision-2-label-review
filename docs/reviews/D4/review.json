@@ -1,0 +1,179 @@
+{
+ "gaps": [
+  {
+   "kind": "text",
+   "severity": "medium",
+   "claim": "The TL;DR says the 29% verb catch 'isn't the model watching the video', and the why-section says it is 'mostly the model judging how plausible the words sound'. The overlap table says otherwise. Of the 58 verb swaps flagged with the clip, only 26 are also flagged from the text alone, so 32 of the 58 video catches are labels the text-only run passed. The totals are close (58 vs 52), but the two runs mostly flag different labels, and both are far above the 10.5% false-flag rate. This is the draft wording that open item E3-2 was waiting for.",
+   "evidence": "results.md / results/lr_type_overlap.tsv: action 200, with video 58, label only 52, both 26. Draft TL;DR bullet 'Keep verbs with a person' and the 'What it catches' bullet 'Its 29% is mostly the model judging how plausible the words sound'.",
+   "action": "Reword both places to what the data supports: wrong verbs are caught about as often from the text alone as with the clip (52 vs 58 of 200), so the verb catch rate can't be credited to the video, and the two runs flag mostly different labels (26 in common). Drop 'mostly' and 'isn't the model watching'. Keep the advice to send verbs to a person.",
+   "cost": "",
+   "where": "body",
+   "lens": "facts, craft",
+   "verified": true,
+   "verdict": "Confirmed by results/lr_type_overlap.tsv (action: 58 with video, 52 label only, 26 both) and the headline table (catch 0.29 vs 0.26). Equal rates mean the verb catch can't be credited to the video, which is the wording results.md itself uses ('not evidence of watching the clip'). But 32 of the 58 video catches were passed by the text-only run, so the TL;DR's 'isn't the model watching the video' and the why-section's 'mostly the model judging how plausible the words sound' claim more than the data shows. The TL;DR bullet is a headline sentence, so the fix lands in the body. The advice to send verbs to a person still holds."
+  },
+  {
+   "kind": "text",
+   "severity": "medium",
+   "claim": "The post cites 'an audit of 20 broken labels of each kind against eight frames of their clips' and uses it to argue the object and moment catch rates are 'if anything, a little low'. The audit was done by the AI agent, not by a person. The passive voice hides that, so a reader will assume a human reviewer graded these labels.",
+   "evidence": "results.md E0 heading: 'agent audit from 8-frame strips'. journal.md Phase 3: 'agent-run E0 audit written in passive voice'. The brief's human-reference rule: never substitute an agent's judgment for the owner's.",
+   "action": "Say in one clause who did the audit, for example 'a model-assisted check of 20 labels per kind against eight still frames, not a human review', or soften the 'a little low' conclusion it supports.",
+   "cost": "",
+   "where": "repo",
+   "lens": "facts",
+   "verified": true,
+   "verdict": "results.md E0 heading says 'agent audit from 8-frame strips', and the post says only 'In an audit of 20 broken labels...' in a post written as 'I', with no word on who did it. It backs two post claims: 12 of 20 verb swaps can't be judged from frames, and object and moment catch rates are 'a little low'. Neither is a headline sentence, so the fix is one clause in the post (say it was a model-assisted check of frames, not a human review) plus the existing repo record."
+  },
+  {
+   "kind": "text",
+   "severity": "medium",
+   "claim": "The resolution paragraph suggests trying low resolution because of a 30-segment test whose interval spans -0.065 to +0.035. It leaves out evidence the repo already has: on Perception Test (528 questions), high beats low on Decision 2 by 3.8 points with a CI that excludes 0; medium is identical to low on video; ultra_high is refused for video. All are already in the feedback draft.",
+   "evidence": "Post 'Decision 1, and the resolution knob': 'low is worth trying'. docs/feedback.md: 'high beats low on D2 by 3.8 points (CI +0.5 to +6.9)', Issues 1 and 2. results/lr_paired.tsv: -0.007 [-0.065, 0.035].",
+   "action": "Add one sentence: on the larger video benchmark high was measurably better than low, medium behaves like low on video, ultra_high is refused. Soften 'worth trying' so the 30-segment result reads as untested, not a tie.",
+   "cost": "",
+   "where": "repo",
+   "lens": "craft",
+   "verified": true,
+   "verdict": "Confirmed in the files. The post's resolution paragraph (lines 226-229) bases 'low is worth trying' only on the 30-segment label test, -0.007 [-0.065, 0.035] in results/lr_paired.tsv. That interval is too wide to call a tie, and it allows a loss about as large as the D2 vs D1 gap. The repo already has the larger check: docs/results.md line 257 shows d2:high minus d2:low on Perception Test of +0.038 (95% CI +0.005 to +0.069, n=528). Line 234 shows medium is bitwise identical to low on video and ultra_high is refused with a 400. feedback.md line 11 and Issues 1-2 say the same. These sources disagree on a recommendation, and a cost-minded reader would ask about it, so the gap is medium. It is not high, because the headline (D2 ranker, top tenth, D2 vs D1) doesn't depend on resolution. The fix is one sentence in a non-headline comparison paragraph: add the n=528 high-over-low result and the medium/ultra_high facts, and change 'worth trying' to 'untested at this size'. That fits 'repo' (at most one post sentence). This also matches the owner's point that the feedback material already exists. It is a different task (multiple-choice QA, not label review), so the post should say so rather than claim high wins at label review."
+  },
+  {
+   "kind": "code",
+   "severity": "medium",
+   "claim": "The post sends readers to the repo for 'the commands for every number' and links #reproduce, but the companion repo has no README, so there is no Reproduce section for the anchor.",
+   "evidence": "ls ~/project/gemini-decision-2-eap shows no README.md. Post link '...gemini-decision-2-label-review#reproduce'.",
+   "action": "Write README.md with a '## Reproduce' section listing run_labels.sh stages and the analysis commands behind each post number. Check the anchor resolves before Gate B.",
+   "cost": "",
+   "where": "repo",
+   "lens": "craft",
+   "verified": true,
+   "verdict": "Confirmed: the companion repo has no README.md, so the post's '#reproduce' link (line 257), which promises the commands for every number, points at an anchor that doesn't exist. The repo also isn't created yet (run constraints), but the README with a Reproduce section that maps stages and analysis commands to the post's numbers should exist before Gate B. The fix is all in the repo, and the post sentence stays as it is."
+  },
+  {
+   "kind": "figure",
+   "severity": "medium",
+   "claim": "The cover overstates the catch rate and repeats the dropped promise. Its seeded sample puts 8 of 12 wrong labels (67%) past the bar, while image_alt says 'about half' and the post says 54%. The message 'only the doubtful ones reach a person' echoes the wording that missed H5 and hides the half of wrong labels that pass unseen. The orange accent matches the previous cover's peach (20261209), against the palette rule.",
+   "evidence": "img/posts/20261213/cover.png; analysis/cover.py _sample_scores(n_true=36, n_bad=12, seed=3); front matter image_alt; docs/brief.md Promise; img/posts/20261209/cover.png; site.md Cover image rule.",
+   "action": "Pick a sample whose share past the bar matches 54% (6 or 7 of 12). Change the message so it doesn't suggest the bar catches all errors. Change the accent color, then rerun thumbs.py.",
+   "cost": "",
+   "where": "body",
+   "lens": "craft",
+   "verified": true,
+   "verdict": "Confirmed. Running analysis/cover.py _sample_scores() gives a bar of 0.849 with 8 of 12 wrong labels above it (67%). Three of the 36 true labels are also above it. The published cover.png is byte-identical to cover_sorted.png, and the picture shows 8 orange cards in the tray and 4 left below. The image_alt says 'about half', and the body says 54%, so the alt text does not describe the image. The message 'only the doubtful ones reach a person' repeats the earlier promise, which the brief records as dropped after H5 missed. Read as the post's main line, it suggests the bar catches the errors, when about half of wrong labels pass unseen, so it works against the approved promise. The palette point is partly valid. The background differs (blueprint blue vs green mat), but the orange accent is the same peach as 20261209/cover.png, and site.md asks for the palette to differ from the previous 2 covers. This is not high severity: the cover carries no numbers, and the body's figures are right. It is still a visible headline element that overstates the result, so the fix lands in the body/front matter. Fix: pick a seed or sample with 6 or 7 of 12 wrong labels above the bar, reword the message so it does not suggest everything is caught (for example, it shows that some wrong ones pass), change the accent color, and regenerate thumb.jpg."
+  },
+  {
+   "kind": "text",
+   "severity": "low",
+   "claim": "The reader is told only at the very end that Decision 2 is pre-release. The code block needs `DECISION_MODEL=<Decision 2 model name>`, which an outside reader can't fill in, and nothing says why or what to use instead.",
+   "evidence": "post line 28, line 90 (DECISION_MODEL placeholder), line 253 ('Decision 2 is pre-release')",
+   "action": "State the access status where Decision 2 is introduced and say in the code comment what readers without access can run, for example the Decision 1 model name.",
+   "cost": "",
+   "where": "repo",
+   "lens": "reader",
+   "verified": true,
+   "verdict": "The placeholder is required: the brief forbids naming the early-access model id in published text. The post does say Decision 2 is pre-release, but only in the limits paragraph. The reader can still run the snippet with a Decision 1 model name, since the post shows that Decision 1 takes the same video input. A note in the code comment, and perhaps an earlier mention of access, is a small reader fix. It is not a headline change or a broken command for anyone with access."
+  },
+  {
+   "kind": "code",
+   "severity": "low",
+   "claim": "The code block presented as 'the whole reviewer' asks only the label_ok question. Every measured call (E1, E3, E6) also asked the reason question in the same request. The repo's own section D shows that Decision 2 probabilities shift when a question shares the call with other questions. The 0.85 bar and every catch rate therefore belong to the two-question call, and the one-question form was checked on a single clip (0.069). A reader who copies the block and applies the 0.85 bar may get different flags.",
+   "evidence": "bench/label_review.py questions(): whole = {label_ok, reason}. results.md D, E5 table: d2 'beside c' max abs diff 0.054, mean 0.0114 (D1 shows 0.000). journal.md Phase 3 entry: the code block was verified on the shirt clip only.",
+   "action": "Either add the reason question to the code block so it matches the runs, or rerun about 150 E1 labels with label_ok alone and report the max and mean difference and any flag changes at the bar in results.md. Keep at most one sentence in the post.",
+   "cost": "about 150 Decision 2 calls (free), under 10 minutes local",
+   "where": "repo",
+   "lens": "facts",
+   "verified": true,
+   "verdict": "Confirmed: bench/label_review.py questions('whole') sends label_ok and reason together, and the post's block (line 86, 'This is the whole...') shows only label_ok. But the post says right after the block (line 118) that in the full runs each call also asks the reason question, and the one-question block reproduced the E1 value (0.069) on the shirt clip. The co-question shift evidence comes from section D, a text pairwise judge on another task, and is small (mean 0.011, max 0.054). It may flip a few borderline flags near 0.85, but no headline claim depends on the one-question form. Fix in the repo: add reason to the block, or note in results.md that the one-question form hasn't been checked beyond one clip. The rerun of about 150 calls is optional."
+  },
+  {
+   "kind": "experiment",
+   "severity": "low",
+   "claim": "Every number in the post (the bar near 0.85, 54%, the per-type rates) comes from calls that asked two questions (label_ok and reason). The post's 'whole reviewer' code asks only label_ok. The repo's feedback notes say Decision 2 scores shift with the other questions in the same call, by up to 0.054 and with a verdict flip. Nobody has measured one question against two on the label set.",
+   "evidence": "results/raw/label-2026-12-13/E1.jsonl: each record's answers hold label_ok and reason. Post code block: questions={\"label_ok\": ...} only. docs/feedback.md Issues 3: 'D2 shifts the probability by up to 0.054'. The only one-question check is the code block on one clip, 0.069 (journal Phase 3).",
+   "action": "Run the E1h segments again with label_ok alone (150 free Decision 2 calls). Report the largest and median shift and how far the cross-fit bar moves in results.md. Add one sentence in the setup: either the one-question code gives the same scores, or the bar should be set with the same questions you will ask.",
+   "cost": "150 Decision 2 calls (free), about 5 minutes, local CPU",
+   "where": "repo",
+   "lens": "craft",
+   "verified": true,
+   "verdict": "Part of this holds. Every number in the post comes from calls that asked both label_ok and reason. The post's code asks only label_ok. Decision 2 answers do shift with the other questions in a call (results.md E5: max 0.054, mean about 0.01). But the gap leaves out the one direct check, and that check agrees. journal.md Phase 3 says the one-question code printed 0.069 on the shirt clip, the same as its E1 two-question score. The 0.054 also comes from text pairs asked beside 99 other questions, not from adding one reason question to a video call. The post already says the full runs add a second question (line 118). Its method is to set the bar on your own trusted labels, so a reader who sets the bar with the questions they will actually ask stays consistent, and the promise (ranking, about half caught, per-type pattern) does not depend on 0.85 carrying over. Fix: in results.md, note the one-clip match or run the optional 150-call recheck. In the post, at most one clause: set the bar with the same questions you will ask in production. The headline does not change."
+  },
+  {
+   "kind": "text",
+   "severity": "low",
+   "claim": "The setup says the swapped-word rule means 'pick up cup' can't become a different action that also happens in the clip. The post's own audit finds corruptions still true of the clip (5 of 20 object, 3 of 20 moment, 1 of 20 verb). The rule only excludes words from the segment's and neighbors' labels.",
+   "evidence": "Draft section 'A label, a clip, a question'. results.md lr_e0. bench/h1m.py lines 20-23.",
+   "action": "Change 'can't' to 'is less likely to', or say what the rule excludes, with a pointer to the audit.",
+   "cost": "",
+   "where": "body",
+   "lens": "facts",
+   "verified": false
+  },
+  {
+   "kind": "text",
+   "severity": "low",
+   "claim": "Length is called something that raises doubt and 'has nothing to do with mistakes', but nothing rules out that real three-clause labels carry more real errors; E6 verdicts are pending. The claim that long labels fill the pile 'more than their share of errors' has no measured share behind it.",
+   "evidence": "results.md lr_clause_flags: three-clause true labels 9 of 38 flagged vs 4 of 48 and 8 of 114. E6: 'No verdicts yet'.",
+   "action": "Write it as a pattern with a likely cause (text-only run shows the same jump, 14 of 38). Drop 'nothing to do with mistakes' and 'than their share of errors'.",
+   "cost": "",
+   "where": "repo",
+   "lens": "facts",
+   "verified": false
+  },
+  {
+   "kind": "text",
+   "severity": "low",
+   "claim": "The paragraph about the first label set's punctuation and casing problem is setup narration about a fixed pipeline bug, and 'tightened the rule on swapped words' is vague. It breaks the move from the probe to the 200-segment result.",
+   "evidence": "post lines 137-140",
+   "action": "Move it to the repo, or cut it to one clause in 'How it was measured'.",
+   "cost": "",
+   "where": "body",
+   "lens": "reader",
+   "verified": false
+  },
+  {
+   "kind": "text",
+   "severity": "low",
+   "claim": "The takeaway says 'a few hundred labels you trust are enough to set the bar', but each half's bar came from 100 real labels and bar stability at other counts was never tested.",
+   "evidence": "post line 160 vs lines 243-244",
+   "action": "Change to 'about 100 trusted labels set the bar here', or point to a bar-stability check in the repo.",
+   "cost": "",
+   "where": "body",
+   "lens": "reader",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "claim": "The resolution paragraph reports a non-result (0.80 vs 0.81 on 30 segments, 'well inside the noise'). The plan allowed at most one resolution sentence, and the promise doesn't need it; the section title builds a header around it.",
+   "evidence": "Draft lines 226-229. plan.md E3 serves: 'at most one resolution sentence'. Section title 'Decision 1, and the resolution knob'.",
+   "action": "Cut to one clause or move to results.md only. Drop 'and the resolution knob' from the title.",
+   "cost": "",
+   "where": "repo",
+   "lens": "scope",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "claim": "Measurement checks sit inside the story: the punctuation/casing rebuild, the repeated batch-resampling point, and the corruption-validity paragraph belong in the 'How it was measured' note.",
+   "evidence": "Draft lines 137-140, 221-222 (already at 125-127), 200-202. Only lines 196-197 carry the why-story.",
+   "action": "Fold each into one clause of the 'How it was measured' note; keep the 12-of-20 verb sentence. About 120 words leave the story.",
+   "cost": "",
+   "where": "repo",
+   "lens": "scope",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "claim": "The per-clause dead end gets a full paragraph where the plan and E3-6 cut it to one sentence, and the probe paragraph repeats the intro's 'doubt almost everything, still in the right order'.",
+   "evidence": "Draft lines 150-154 (about 80 words on E2). plan.md E2 serves: one sentence. Intro lines 36-38 vs 132-135.",
+   "action": "Cut E2 to the one planned sentence in 'Set the bar on labels you trust'. Shorten the probe paragraph to its numbers.",
+   "cost": "",
+   "where": "repo",
+   "lens": "scope",
+   "verified": false
+  }
+ ],
+ "dropped": 2,
+ "unverified": 0
+}

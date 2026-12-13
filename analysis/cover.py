@@ -96,8 +96,10 @@ def candidate_checklist():
     return fig
 
 
-def _sample_scores(n_true=36, n_bad=12, seed=3):
-    """A random sample of real E1 scores: true labels and corrupted ones, plus the 90%-pass bar."""
+def _sample_scores(n_true=36, n_bad=12, seed=2):
+    """A random sample of real E1 scores: true labels and corrupted ones, plus the 90%-pass bar.
+    Seed 2 puts 6 of 12 wrong labels and 4 of 36 true ones past the bar, close to the measured
+    54% and 10.5% (review D4-5: seed 3 showed 8 of 12)."""
     segs, X = L.matrix(L.main_arm(L.load([RAW])))
     bar = float(np.quantile(X[:, 0], L.PASS))
     rng = np.random.default_rng(seed)
@@ -124,7 +126,7 @@ def candidate_sorted():
         h = 4 + 24 * v
         x = x0 + i * step
         y = tray_y + 4 if up else base
-        col = s.accent if bad else s.ink2
+        col = s.accent2 if bad else s.ink2  # teal: the last cover (20261209) used the peach accent
         rbox(ax, x + 0.35, y, step - 0.7, h, col if bad else "none", ec=col, lw=1.1, r=0.5, z=4)
     # the bar and the tray
     bx = x0 + cut * step - 0.2
@@ -133,7 +135,7 @@ def candidate_sorted():
     rbox(ax, tx, tray_y, x1 - tx + 1.5, 3, s.ink, r=0.6, z=3)
     pk.cover_label(ax, s, tx + 3, tray_y - 3.5, "to a person", size=11, color=s.ink, ha="left")
     pk.cover_label(ax, s, x0, base - 5, "passes", size=11, color=s.ink2, ha="left")
-    pk.cover_message(ax, s, 10, 74, "only the doubtful ones\nreach a person", size=20)
+    pk.cover_message(ax, s, 10, 74, "the doubtful ones go to a person;\nsome wrong ones still pass", size=20)
     return fig
 
 

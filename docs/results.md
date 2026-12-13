@@ -45,6 +45,9 @@ table below). Per-process provenance: `results/env.tsv`.
 
 ### E0. Corruption validity (agent audit from 8-frame strips, first 20 main segments)
 
+The audit was done by the AI agent that ran the experiments, not by a person: the post calls it a
+model-assisted check of still frames, not a human review (review D4-2).
+
 "invalid" means the corrupted label still describes the clip (the corruption failed); "unclear"
 means 8 still frames can't tell (most verb swaps). Records: `data/h1m/e0_audit.jsonl`.
 
@@ -71,6 +74,19 @@ difference excludes 0 under both bootstraps (paired table).
 | E2b whole, d2:high, no video | 200 | 0.641 | [0.615, 0.667] | [0.611, 0.670] | 0.105 | 0.274 | 0.41 | 0.26 | 0.335 | 0.09 | 0.02 | 0.141 | label-2026-12-13/E2b.jsonl |
 | E3 whole, d1:high | 200 | 0.735 | [0.708, 0.763] | [0.694, 0.774] | 0.135 | 0.357 | 0.285 | 0.195 | 0.4 | 0.55 | 0.615 | 0.886 | label-2026-12-13/E3.jsonl |
 <!-- /AUTO:lr_headline -->
+
+Questions per call: every run asked two questions in one call (`label_ok` and `reason`,
+`bench/label_review.py questions()`), so the bar near 0.85 and every catch rate belong to that
+two-question call. The post's code block asks `label_ok` alone; on the shirt clip
+(17742690-e195-s51, true label) it printed 0.069, the same as E1's two-question score. No other
+clip was checked with one question, and Decision 2's answers can shift with the other questions in
+a call (section D: up to 0.054 with 99 other text questions), so the post tells readers to set the
+bar with the same questions they will ask (review D4-7, D4-8).
+
+Resolution: the 30-segment low vs high label check (paired table) is too small to call a tie
+(CI -0.065 to +0.035). On Perception Test (section A, multiple-choice QA, 528 questions) high
+beats low by 3.8 points (CI +0.5 to +6.9), medium is bitwise identical to low on video, and
+ultra_high is refused for video; the post keeps high and says so in one sentence (review D4-3).
 
 ### Paired comparisons (same segments)
 

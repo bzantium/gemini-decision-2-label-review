@@ -19,7 +19,7 @@ Two workloads, run on 2026-12-13 with `gemini-decision-2-eap` and `gemini-decisi
 - It clearly uses the video for missing actions (69% caught; 9% with the label text alone) and wrong hands (65%). Wrong verbs are weak (29%), and about as many are flagged from the text alone, so fine-grained action discrimination in short clips looks like the gap.
 - Whole-label yes/no questions are biased toward "no": at 0.5, 41% of true labels are rejected. The ranking is right, so a threshold set on known-good labels works, but a docs note on choosing thresholds per question would help.
 - Splitting a label into one question per clause in the same call did worse (AUROC 0.769) than one whole-label question.
-- `low` vs `high` on 30 segments: no measurable difference at about 40% of the tokens.
+- `low` vs `high` on 30 segments: AUROC 0.799 vs 0.807 at about 40% of the tokens, too few segments to call it a tie (paired CI -0.065 to +0.035). On Perception Test above, `high` beats `low` by 3.8 points.
 
 ## Calibration and thresholds
 
