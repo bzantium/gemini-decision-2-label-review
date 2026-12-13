@@ -51,6 +51,7 @@
 - **Human reference:** Human-1M labels are human-made and human-audited (true class); corruptions are known-wrong. E6's blind human verdicts come from the owner only (option A, 80 clips via a blind judging page); the owner can't label yet, so E6 model calls and the judging page are prepared but the verdicts stay pending. Never substitute an agent's judgment for the owner's.
 - **Run constraints (binding for every agent):**
   - Nothing leaves this machine: no git push, no GitHub repo creation, no blog PR, no posting, no sending feedback. The blog draft lives on a local branch of ~/project/bzantium.github.io and is never pushed; preview locally.
+  - Blog PR exception (owner, 2026-12-13, under the Gate A approval): until launch the local post branch post/gemini-decision-2-label-review (da9e79c) plus docs/reviews/preview/ stand in for the blog PR; the run goes on to Gate B with blog-pr recorded as this exception. The real PR is pushed and opened at launch, and blog-pr is then ticked with its URL.
   - No "EAP", "trusted tester" or the early-access model id in any text meant for publication; call it Gemini Decision 2.
   - Commits: author bzantium <19511788+bzantium@users.noreply.github.com>, no Co-Authored-By or Claude-Session trailers, no Claude footer anywhere.
   - Secrets: GEMINI_API_KEY is read with eval "$(grep -E '^export GEMINI_API_KEY=' ~/.zshrc)"; never print, log or commit it.
