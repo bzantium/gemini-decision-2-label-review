@@ -2,5 +2,5 @@
 
 ## Parked threads
 
-- Judge (text) details: order-flip halving, latency; kept in docs/results.md, one paragraph at most in the post.
+- Judge (text) results and Perception Test MCQ: repo only (docs/results.md); Perception Test gets one sentence in the post, the judge none.
 - PDF inputs, image resolution levels (ultra_high on images).

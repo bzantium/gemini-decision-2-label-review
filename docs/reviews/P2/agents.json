@@ -1,0 +1,397 @@
+[
+ {
+  "type": "result",
+  "key": "v2:877648dd946a68fed805f2309bcf9ef1c9d53bd62fcd0b6204fbaefe7d106e1e",
+  "agentId": "ad0fed0e67ea7f80e",
+  "result": {
+   "gaps": [
+    {
+     "kind": "scope",
+     "severity": "medium",
+     "claim": "E3 takes 2,000 of the plan's roughly 4,800 calls (about 42%) to fill a 350-word comparison section. Half of that, the 1,000-call d2:low arm, tests the resolution knob, which has no hypothesis: the plan labels it 'H5 resolution', but H5 in the brief is the 90%-true-pass catch rate. A low-vs-high gap on video is also already measured in the repo.",
+     "evidence": "docs/plan.md E3 row (d2:low + d1:default, 2,000 calls, 'H1 D2 vs D1, H5 resolution'); docs/brief.md H5 = threshold catch rate >= 60%; docs/results.md section A: d2:high minus d2:low +0.038 (CI +0.005 to +0.069) on Perception Test",
+     "action": "Keep the d1:default arm on all 200 segments, since H1 is in the promise. Cut d2:low to the 30 E5 segments x 5 variants (150 calls), or drop it and cite the repo result in one clause. Remove the 'H5' tag from E3. The post loses only a CI on the resolution line, and that line was never a hypothesis.",
+     "cost": "",
+     "where": "repo",
+     "lens": "scope"
+    },
+    {
+     "kind": "scope",
+     "severity": "low",
+     "claim": "E5's Decision 1 arm (150 billed calls) re-checks something three earlier runs already showed: D1 is bitwise deterministic and D2 is not. The noise floor only feeds a how-it-was-measured note in the repo.",
+     "evidence": "docs/results.md E5 lines: d1-2026-12-03 and d1-2026-12-13 all 0.0 diffs; d2-2026-12-13 nonzero ('c' 0.054, 'd' 0.041); docs/plan.md E5 row (30 x 5 on d2:high and d1, 300 calls, repo)",
+     "action": "Run E5 on d2:high only (150 calls). For D1, cite the earlier determinism runs in the repo note. The post loses nothing, and the plan drops 150 billed calls.",
+     "cost": "",
+     "where": "repo",
+     "lens": "scope"
+    },
+    {
+     "kind": "scope",
+     "severity": "low",
+     "claim": "The HelpSteer3 pairwise-judge results (results.md section D, plus E1/E5 judge runs) belong to the earlier post idea. The new structure has no section for them, yet 'Parked threads' still allows 'one paragraph at most in the post'. That leaves room for an off-promise detour, since this post is about egocentric label review.",
+     "evidence": "docs/notes.md Parked threads: 'Judge (text) details ... one paragraph at most in the post'; docs/brief.md Structure table has no judge row; docs/results.md section D",
+     "action": "Change the parked note to 'repo only, zero post sentences' and keep section D in results.md as a repo result. The post loses nothing, because the D2 vs D1 comparison on labels (E3) covers the comparison angle.",
+     "cost": "",
+     "where": "repo",
+     "lens": "scope"
+    }
+   ]
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "Bash",
+   "StructuredOutput"
+  ],
+  "sessionId": "1c9a58fa-d6d7-453c-ae5c-1ff97e93eb54"
+ },
+ {
+  "type": "result",
+  "key": "v2:1a4370a039c0a78aa7f223fd75108acde89a6b40add2852b5568095cc8310236",
+  "agentId": "a44731318a18a4f8b",
+  "result": {
+   "gaps": [
+    {
+     "kind": "experiment",
+     "severity": "high",
+     "claim": "There is no label-only control (same question, no clip, or a clip from a different episode). The swaps come from the same episode: an absent variant is another segment's full label, and object and verb swaps can make text that doesn't make sense. Some corruptions may be detectable from the text alone, so a high AUROC would not show that Decision 2 checks the label against the video, which is what the promise says.",
+     "evidence": "docs/plan.md, data paragraph (variants built from the same episode) and table E1-E3: every config sends clip plus label, and no row varies or removes the clip. docs/brief.md H1 and the promise ('Given a clip and its action label').",
+     "action": "Add E2b: the chosen design on the same 200 x 5 variants with the clip removed, or replaced by a clip from another episode, on d2:high. Report its AUROC and catch rate by type next to E2. Keep one sentence in the post saying how much of the separation needs the video.",
+     "cost": "about 1,000 Decision 2 calls (free, plus more if per-clause); no accelerator, about 1 h wall",
+     "where": "repo",
+     "lens": "expert-reader"
+    },
+    {
+     "kind": "experiment",
+     "severity": "high",
+     "claim": "The 'send only the doubtful ones to a human' promise needs precision and miss rate on real labels, but E6 only looks at the 30 most-doubted of 500 real labels. That gives examples of real errors, not the share of flagged clips that are real errors or the share of real errors that pass the threshold. The probe also says 'not fully correct' at 0.81 to a real true label, so true labels may themselves be partly wrong. That would contaminate the true class that sets the 90% threshold.",
+     "evidence": "docs/plan.md E6 ('inspect the 30 most-doubted by frame strips'); results/probe/h1m_probe.txt ('high true | correct: no 0.805'); docs/brief.md promise and the 'what I'd do' section ('review saved at a threshold').",
+     "action": "Change E6: at the 90% true-pass threshold fixed in E2, judge a random sample of flagged real labels and a random sample of unflagged ones (for example 50 + 50). Give real-error rate in each group with a Wilson CI. Also re-judge the E1/E2 true labels that the model flags, so the threshold isn't set on labels that are actually wrong. State review saved as clips flagged vs real errors found.",
+     "cost": "0 extra calls (records of E6/E2); about 3 h of frame-strip judging",
+     "where": "body",
+     "lens": "expert-reader"
+    },
+    {
+     "kind": "experiment",
+     "severity": "medium",
+     "claim": "With the per-clause design, the label score is the minimum clause probability. More clauses push the minimum down by chance, and the absent variant (another segment's label) can have a different number of clauses than the true label. So E2's gain over E1, and the absent catch rate, may partly reflect clause count. A 'does this happen?' clause question may also not test which hand, which would make the hand catch rate depend on the question rather than the model.",
+     "evidence": "docs/plan.md E2 setup ('label score = min clause prob'), data paragraph (absent = label of a non-adjacent segment); docs/brief.md probe ('T2 labels hold several clauses per segment').",
+     "action": "In E2 analysis, report AUROC split by clause count (or matched on clause count between true and corrupted), and add a length-normalized score (mean, or min compared with what min would be at random for k clauses) as a check. Make the clause question name the hand explicitly. State the decision rule in docs/plan.md.",
+     "cost": "0 extra calls (analysis of E2 records)",
+     "where": "repo",
+     "lens": "expert-reader"
+    },
+    {
+     "kind": "code",
+     "severity": "medium",
+     "claim": "The call counts ignore that per-clause means one call per clause. E2 is listed at 1,000 calls, but 200 x 5 variants x (several clauses + 1 reason question) is several thousand. If per-clause wins, E3 on Decision 1 would go past the proposed 2,000-call D1 cap. The compute cap put to Gate A is understated.",
+     "evidence": "docs/plan.md table: E2 'est. calls 1,000', E3 '2,000'; Compute paragraph ('about 4,800 calls ... cap 8,000 D2 and 2,000 D1'); docs/brief.md ('T2 labels hold several clauses per segment').",
+     "action": "Count clauses per segment on the sampled 200 (the subtasks.parquet text). Recompute E2, E3 and E6 calls under the per-clause design, and set the cap from that before Gate A. If needed, run E3 on a fixed subset.",
+     "cost": "",
+     "where": "repo",
+     "lens": "expert-reader"
+    }
+   ]
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "Bash",
+   "StructuredOutput"
+  ],
+  "sessionId": "1c9a58fa-d6d7-453c-ae5c-1ff97e93eb54"
+ },
+ {
+  "type": "result",
+  "key": "v2:4ca3477f37a0d0f3acfcf2209d874b38788b884e7f3586c4c2e998c62de72368",
+  "agentId": "a77ae7cec8857ceec",
+  "result": {
+   "gaps": [
+    {
+     "kind": "experiment",
+     "severity": "high",
+     "claim": "E3 compares d2:high with d1:default, so model and resolution change together. In this repo's own Perception Test runs, d1:default used about 2.8K video tokens and d1:high about 7.5K, and d1:high scored higher. A gap between d2:high and d1:default overstates how much better D2 is. Also, the question design is chosen on D2 data (\"better design of E1/E2\") and then applied to D1, which tilts the comparison toward D2.",
+     "evidence": "docs/plan.md E3 row (\"d2:low and d1:default\"); docs/results.md lines 9-11 (d1:default 2805 vs d1:high 7517 tokens, 0.712 vs 0.731) and line 24 (paired d2:high vs d1:high was the fair pair before). bench_video/run.py:61 sends no resolution for \"default\".",
+     "action": "Run D1 at high and make H1 the paired d2:high vs d1:high diff, with d2:low vs d1:default as the second pair. Fix the design before E3 (decision rule from E1/E2) and say it was picked on D2. Also fix the label: E3 says it serves \"H5 resolution\", but H5 is the 60% catch rate at 90% true-pass, and no hypothesis covers resolution.",
+     "cost": "about 1,000 extra D1 calls (billed, under USD 1); 1 h",
+     "where": "body",
+     "lens": "methodologist"
+    },
+    {
+     "kind": "experiment",
+     "severity": "high",
+     "claim": "Nothing checks that a corrupted label is actually wrong. A verb or object swapped in from the same episode can still be true of the clip (a near-synonym verb, or an object that is also on screen). Hand swaps are only possible when the clause names a hand. Corrupted labels that are still true would count as misses, lower the catch rate and bias H2 against verb and object, which are exactly the types H2 compares.",
+     "evidence": "docs/plan.md data paragraph (action = \"another verb from the same episode\", object = \"another object from the same episode\"); no validity check or exclusion rule under Decision rules. results/probe/h1m_probe.txt has only one segment.",
+     "action": "Before E2, hand-audit a random 40 corruptions per type from frame strips, mark the ones that are still true, and write an exclusion rule (for example, the swapped verb or object must not appear in the segment's own label or in adjacent segments). Report the invalid rate per type in the repo. Record how many segments had no hand words to swap.",
+     "cost": "local CPU; about 2 h of inspection",
+     "where": "repo",
+     "lens": "methodologist"
+    },
+    {
+     "kind": "experiment",
+     "severity": "medium",
+     "claim": "E6 judges only the 30 most-doubted real labels, with no comparison group. Without a base rate, a share of real errors among flagged clips cannot show that flagging adds anything: real labels may have that error rate everywhere. The judge (the agent) also knows the clips were flagged.",
+     "evidence": "docs/plan.md E6 row (\"inspect the 30 most-doubted\") and the E6 decision rule; there is no random or least-doubted group.",
+     "action": "Also judge 30 random (or 30 least-doubted) clips from the same 500. Mix them with the 30 flagged ones and judge blind to the score, then compare the real-error shares, with an interval, in the post's reviewer-in-the-loop section.",
+     "cost": "0 calls; about 1 h of inspection",
+     "where": "body",
+     "lens": "methodologist"
+    },
+    {
+     "kind": "text",
+     "severity": "medium",
+     "claim": "The rules for H2 and H5 can't decide with noise taken into account. H2 is false if \"hand or verb is caught at least as often as object\", with no interval on about 200 clips per type. The 90%-true-pass threshold is fitted on the same 200 true labels it is then evaluated on. Those true labels include real errors (E6's own premise), and pooled AUROC (H1) is inflated by the easy absent type.",
+     "evidence": "docs/brief.md Hypotheses H1, H2, H5; docs/plan.md Decision rules (threshold set on true labels, no CI or split).",
+     "action": "Add clip-bootstrap CIs for the per-type catch-rate differences, and call H2 for a pair only when the CI excludes 0. Choose the threshold with cross-fitting (2-fold over segments) or report how sensitive the catch rate is to it. Report AUROC per type alongside the pooled figure.",
+     "cost": "analysis only",
+     "where": "repo",
+     "lens": "methodologist"
+    },
+    {
+     "kind": "experiment",
+     "severity": "low",
+     "claim": "In E2 a label's score is the minimum over its clause probabilities, so labels with more clauses get lower scores mechanically. For absent, the wrong label comes from another segment and can have a different number of clauses than the true label, which confounds the absent catch rate with label length.",
+     "evidence": "docs/plan.md E2 setup (\"label score = min clause prob\") and the absent variant definition (\"label of a non-adjacent segment\").",
+     "action": "Log the clause count per variant. Either pick the absent donor with the same clause count as the true label, or report the absent catch rate split by the difference in clause count.",
+     "cost": "0 calls",
+     "where": "repo",
+     "lens": "methodologist"
+    }
+   ]
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "Bash",
+   "StructuredOutput"
+  ],
+  "sessionId": "1c9a58fa-d6d7-453c-ae5c-1ff97e93eb54"
+ },
+ {
+  "type": "result",
+  "key": "v2:2ab3be53aeb3888ef372fbdc9605e6c108eb909aa040ba051f5a540da11f1542",
+  "agentId": "ae6322cf723aadbd1",
+  "result": {
+   "gaps": [
+    {
+     "kind": "experiment",
+     "severity": "high",
+     "claim": "E3 compares d2:high with d1:default, so model and resolution change together. In this repo's own Perception Test runs, d1:default used about 2.8K video tokens and d1:high about 7.5K, and d1:high scored higher. A gap between d2:high and d1:default overstates how much better D2 is. Also, the question design is chosen on D2 data (\"better design of E1/E2\") and then applied to D1, which tilts the comparison toward D2.",
+     "evidence": "docs/plan.md E3 row (\"d2:low and d1:default\"); docs/results.md lines 9-11 (d1:default 2805 vs d1:high 7517 tokens, 0.712 vs 0.731) and line 24 (paired d2:high vs d1:high was the fair pair before). bench_video/run.py:61 sends no resolution for \"default\".",
+     "action": "Run D1 at high and make H1 the paired d2:high vs d1:high diff, with d2:low vs d1:default as the second pair. Fix the design before E3 (decision rule from E1/E2) and say it was picked on D2. Also fix the label: E3 says it serves \"H5 resolution\", but H5 is the 60% catch rate at 90% true-pass, and no hypothesis covers resolution.",
+     "cost": "about 1,000 extra D1 calls (billed, under USD 1); 1 h",
+     "where": "body",
+     "lens": "method"
+    },
+    {
+     "kind": "experiment",
+     "severity": "high",
+     "claim": "There is no label-only control (same question, no clip, or a clip from a different episode). The swaps come from the same episode: an absent variant is another segment's full label, and object and verb swaps can make text that doesn't make sense. Some corruptions may be detectable from the text alone, so a high AUROC would not show that Decision 2 checks the label against the video, which is what the promise says.",
+     "evidence": "docs/plan.md, data paragraph (variants built from the same episode) and table E1-E3: every config sends clip plus label, and no row varies or removes the clip. docs/brief.md H1 and the promise ('Given a clip and its action label').",
+     "action": "Add E2b: the chosen design on the same 200 x 5 variants with the clip removed, or replaced by a clip from another episode, on d2:high. Report its AUROC and catch rate by type next to E2. Keep one sentence in the post saying how much of the separation needs the video.",
+     "cost": "about 1,000 Decision 2 calls (free, plus more if per-clause); no accelerator, about 1 h wall",
+     "where": "repo",
+     "lens": "promise"
+    },
+    {
+     "kind": "experiment",
+     "severity": "high",
+     "claim": "E6 judges only the 30 most-doubted of 500 real labels, with no comparison group and with the judge knowing the clips were flagged. That gives examples of real errors, not the share of flagged clips that are real errors versus a base rate, nor the share of real errors that pass the threshold, which the 'send only the doubtful ones to a human' promise needs. The probe also says 'not fully correct' at 0.81 to a real true label, so true labels may themselves be partly wrong, contaminating the true class that sets the 90% threshold.",
+     "evidence": "docs/plan.md E6 row ('inspect the 30 most-doubted by frame strips') and the E6 decision rule; no random or least-doubted group. results/probe/h1m_probe.txt ('high true | correct: no 0.805'); docs/brief.md promise and the 'what I'd do' section ('review saved at a threshold').",
+     "action": "Change E6: at the 90% true-pass threshold fixed in E2, judge a random sample of flagged real labels and a random sample of unflagged ones (for example 50 + 50), mixed and judged blind to the score. Give real-error rate in each group with a Wilson CI in the post's reviewer-in-the-loop section. Also re-judge the E1/E2 true labels that the model flags, so the threshold isn't set on labels that are actually wrong. State review saved as clips flagged vs real errors found.",
+     "cost": "0 extra calls (records of E6/E2); about 3 h of frame-strip judging",
+     "where": "body",
+     "lens": "method, promise"
+    },
+    {
+     "kind": "experiment",
+     "severity": "high",
+     "claim": "Nothing checks that a corrupted label is actually wrong. A verb or object swapped in from the same episode can still be true of the clip (a near-synonym verb, or an object that is also on screen). Hand swaps are only possible when the clause names a hand. Corrupted labels that are still true would count as misses, lower the catch rate and bias H2 against verb and object, which are exactly the types H2 compares.",
+     "evidence": "docs/plan.md data paragraph (action = \"another verb from the same episode\", object = \"another object from the same episode\"); no validity check or exclusion rule under Decision rules. results/probe/h1m_probe.txt has only one segment.",
+     "action": "Before E2, hand-audit a random 40 corruptions per type from frame strips, mark the ones that are still true, and write an exclusion rule (for example, the swapped verb or object must not appear in the segment's own label or in adjacent segments). Report the invalid rate per type in the repo. Record how many segments had no hand words to swap.",
+     "cost": "local CPU; about 2 h of inspection",
+     "where": "repo",
+     "lens": "method"
+    },
+    {
+     "kind": "text",
+     "severity": "medium",
+     "claim": "The rules for H2 and H5 can't decide with noise taken into account. H2 is false if \"hand or verb is caught at least as often as object\", with no interval on about 200 clips per type. The 90%-true-pass threshold is fitted on the same 200 true labels it is then evaluated on. Those true labels include real errors (E6's own premise), and pooled AUROC (H1) is inflated by the easy absent type.",
+     "evidence": "docs/brief.md Hypotheses H1, H2, H5; docs/plan.md Decision rules (threshold set on true labels, no CI or split).",
+     "action": "Add clip-bootstrap CIs for the per-type catch-rate differences, and call H2 for a pair only when the CI excludes 0. Choose the threshold with cross-fitting (2-fold over segments) or report how sensitive the catch rate is to it. Report AUROC per type alongside the pooled figure.",
+     "cost": "analysis only",
+     "where": "repo",
+     "lens": "method"
+    },
+    {
+     "kind": "experiment",
+     "severity": "medium",
+     "claim": "With the per-clause design, the label score is the minimum clause probability, so labels with more clauses get lower scores mechanically. The absent variant (another segment's label) can have a different number of clauses than the true label, so E2's gain over E1 and the absent catch rate may partly reflect clause count. A 'does this happen?' clause question may also not test which hand, which would make the hand catch rate depend on the question rather than the model.",
+     "evidence": "docs/plan.md E2 setup ('label score = min clause prob'), data paragraph (absent = label of a non-adjacent segment); docs/brief.md probe ('T2 labels hold several clauses per segment').",
+     "action": "Log the clause count per variant. Pick the absent donor with the same clause count as the true label, or report AUROC/absent catch rate split by clause count (difference). Add a length-normalized score (mean, or min compared with what min would be at random for k clauses) as a check. Make the clause question name the hand explicitly. State the decision rule in docs/plan.md.",
+     "cost": "0 extra calls (analysis of E2 records)",
+     "where": "repo",
+     "lens": "method, promise"
+    },
+    {
+     "kind": "code",
+     "severity": "medium",
+     "claim": "The call counts ignore that per-clause means one call per clause. E2 is listed at 1,000 calls, but 200 x 5 variants x (several clauses + 1 reason question) is several thousand. If per-clause wins, E3 on Decision 1 would go past the proposed 2,000-call D1 cap. The compute cap put to Gate A is understated.",
+     "evidence": "docs/plan.md table: E2 'est. calls 1,000', E3 '2,000'; Compute paragraph ('about 4,800 calls ... cap 8,000 D2 and 2,000 D1'); docs/brief.md ('T2 labels hold several clauses per segment').",
+     "action": "Count clauses per segment on the sampled 200 (the subtasks.parquet text). Recompute E2, E3 and E6 calls under the per-clause design, and set the cap from that before Gate A. If needed, run E3 on a fixed subset.",
+     "cost": "",
+     "where": "repo",
+     "lens": "promise"
+    },
+    {
+     "kind": "scope",
+     "severity": "medium",
+     "claim": "E3 takes 2,000 of the plan's roughly 4,800 calls (about 42%) to fill a 350-word comparison section. Half of that, the 1,000-call d2:low arm, tests the resolution knob, which has no hypothesis: the plan labels it 'H5 resolution', but H5 in the brief is the 90%-true-pass catch rate. A low-vs-high gap on video is also already measured in the repo.",
+     "evidence": "docs/plan.md E3 row (d2:low + d1:default, 2,000 calls, 'H1 D2 vs D1, H5 resolution'); docs/brief.md H5 = threshold catch rate >= 60%; docs/results.md section A: d2:high minus d2:low +0.038 (CI +0.005 to +0.069) on Perception Test",
+     "action": "Keep the d1:default arm on all 200 segments, since H1 is in the promise. Cut d2:low to the 30 E5 segments x 5 variants (150 calls), or drop it and cite the repo result in one clause. Remove the 'H5' tag from E3. The post loses only a CI on the resolution line, and that line was never a hypothesis.",
+     "cost": "",
+     "where": "repo",
+     "lens": "scope"
+    },
+    {
+     "kind": "scope",
+     "severity": "low",
+     "claim": "E5's Decision 1 arm (150 billed calls) re-checks something three earlier runs already showed: D1 is bitwise deterministic and D2 is not. The noise floor only feeds a how-it-was-measured note in the repo.",
+     "evidence": "docs/results.md E5 lines: d1-2026-12-03 and d1-2026-12-13 all 0.0 diffs; d2-2026-12-13 nonzero ('c' 0.054, 'd' 0.041); docs/plan.md E5 row (30 x 5 on d2:high and d1, 300 calls, repo)",
+     "action": "Run E5 on d2:high only (150 calls). For D1, cite the earlier determinism runs in the repo note. The post loses nothing, and the plan drops 150 billed calls.",
+     "cost": "",
+     "where": "repo",
+     "lens": "scope"
+    },
+    {
+     "kind": "scope",
+     "severity": "low",
+     "claim": "The HelpSteer3 pairwise-judge results (results.md section D, plus E1/E5 judge runs) belong to the earlier post idea. The new structure has no section for them, yet 'Parked threads' still allows 'one paragraph at most in the post'. That leaves room for an off-promise detour, since this post is about egocentric label review.",
+     "evidence": "docs/notes.md Parked threads: 'Judge (text) details ... one paragraph at most in the post'; docs/brief.md Structure table has no judge row; docs/results.md section D",
+     "action": "Change the parked note to 'repo only, zero post sentences' and keep section D in results.md as a repo result. The post loses nothing, because the D2 vs D1 comparison on labels (E3) covers the comparison angle.",
+     "cost": "",
+     "where": "repo",
+     "lens": "scope"
+    }
+   ]
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "StructuredOutput"
+  ],
+  "sessionId": "1c9a58fa-d6d7-453c-ae5c-1ff97e93eb54"
+ },
+ {
+  "type": "result",
+  "key": "v2:437256453d4e89a0bc3575396c491899c8a2884f1df78a3ba01b9587e42affe5",
+  "agentId": "a1504d2e5547c4ca8",
+  "result": {
+   "verdicts": [
+    {
+     "idx": 7,
+     "real": true,
+     "severity": "medium",
+     "where": "repo",
+     "reason": "The files confirm it. In docs/plan.md, E3 is 2,000 of about 4,800 calls (about 42%), split between d2:low and d1:default and tagged 'H1 D2 vs D1, H5 resolution'. In docs/brief.md, H5 is the 60% catch rate at 90% true-pass, so the 'H5' tag is wrong, and no hypothesis covers resolution. The brief does plan 'low vs high' inside the 350-word comparison section, so resolution is meant to appear in the post. But the repo already has a low-vs-high gap: +0.038 (CI +0.005 to +0.069) on Perception Test in docs/results.md section A. That result is on a different task, so citing it in one clause is a small loss of rigor, not a broken promise. The d1:default arm carries H1, which is in the promise, so it should stay on all 200 segments. The d2:low arm is a side question that should be parked. It does not take a large share of the cap, since Decision 2 calls are free and the cap is 8,000, so this is medium, not high. The fix is a plan edit: shrink or drop d2:low and retag E3. The post loses at most one line, so the fix lands in the repo."
+    }
+   ]
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "Bash",
+   "StructuredOutput"
+  ],
+  "sessionId": "1c9a58fa-d6d7-453c-ae5c-1ff97e93eb54"
+ },
+ {
+  "type": "result",
+  "key": "v2:2b30312ead7f59a72ae471f05ef68cf91babb52633a7fad58fbb4c98c0244c78",
+  "agentId": "a6c35dcfef71e2056",
+  "result": {
+   "verdicts": [
+    {
+     "idx": 4,
+     "real": true,
+     "severity": "medium",
+     "where": "repo",
+     "reason": "The files confirm most of the gap. In brief.md, H2 is decided by a raw comparison ('hand or verb caught at least as often as object') on about 200 clips per type, with no interval. H1 and E3 use only a pooled AUROC, so the mix of error types, including the likely easy absent type, sets the headline number. plan.md picks the threshold on true labels at 90% pass and reports catch rates on the same data, with no split and no CI for the per-type differences. The threshold point is weaker than claimed: fitting on true labels does not overfit the catch rate on corrupted labels. It only makes the 90% true-pass figure hold exactly in-sample, plus some quantile noise. The 'why' section states a per-type contrast, so a knowledgeable reader would ask about noise there. Still, the fix is rigor work (bootstrap CIs on the per-type differences, AUROC per type, a check of how much the catch rate moves with the threshold). It belongs in the repo with at most one sentence in the post, so it is medium, not high."
+    }
+   ]
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "Bash",
+   "StructuredOutput"
+  ],
+  "sessionId": "1c9a58fa-d6d7-453c-ae5c-1ff97e93eb54"
+ },
+ {
+  "type": "result",
+  "key": "v2:1769ddfcc88daa4b82c1f649d58cd297d0fc03123f0d27c0b992844b733a0adb",
+  "agentId": "a66fb8503b867bd97",
+  "result": {
+   "verdicts": [
+    {
+     "idx": 0,
+     "real": true,
+     "severity": "medium",
+     "where": "body",
+     "reason": "Partly confirmed. The plan's E3 row says only 'better design of E1/E2 on d2:low and d1:default' and never names the H1 pair. Since d2:high comes from E2, a d2:high vs d1:default comparison is possible, and results.md shows d1:high (7.5K tokens) beats d1:default (2.8K). The plan does not actually commit to that unfair pair, though: d2:low vs d1:default is matched on tokens and is already in the plan. So this is an unspecified pairing, not a confirmed confound. The fix is to name the pairs (add d1:high if d2:high is the headline) and to fix the 'H5 resolution' label, which is a real mismatch because H5 is the 60% catch rate. Picking the design on D2 data is a small tilt: say so in one clause. It lands in body because the post's D2 vs D1 number depends on which pair is used."
+    },
+    {
+     "idx": 1,
+     "real": true,
+     "severity": "medium",
+     "where": "repo",
+     "reason": "Confirmed: no row in E1-E7 removes or swaps the clip. Whether the model uses the video matters for the promise ('given a clip'), and a reader would ask. It is not high, though. Hand swaps (left/right) and absent variants (a real label from the same episode) are mostly undetectable from text alone, so the headline is unlikely to collapse. Verb and object swaps that read oddly could leak. A cheap, free control with one sentence in the post is enough."
+    },
+    {
+     "idx": 2,
+     "real": true,
+     "severity": "medium",
+     "where": "repo",
+     "reason": "Confirmed: E6 judges only the 30 most-doubted labels, with no unflagged or random group and no blinding. That gives example errors, not precision against a base rate. The brief itself frames E6 as a small limits check ('checks this a little'). The promise's main evidence is the catch rate at 90% true-pass on synthetic variants, so the headline does not rest on E6. The 0.81 'not fully correct' score comes from the naive question, which the brief says doubts everything (a calibration failure). It is not evidence that true labels are wrong. Adding a blind flagged-vs-unflagged sample is a rigor improvement for the repo, with one sentence in the post."
+    },
+    {
+     "idx": 3,
+     "real": true,
+     "severity": "medium",
+     "where": "repo",
+     "reason": "Confirmed: the plan's data paragraph builds verb and object swaps from the same episode, and Decision rules has no validity check or exclusion rule. A swapped verb or object that is still true of the clip would count as a miss and bias H2 against exactly those types. A hand audit and an exclusion rule are a repo rigor fix, with at most one sentence in the post."
+    },
+    {
+     "idx": 5,
+     "real": true,
+     "severity": "low",
+     "where": "repo",
+     "reason": "Partly real. Only the absent variant can change the clause count: hand, verb and object swaps keep the true label's clauses. So the min-score effect touches only the absent catch rate and pooled AUROC, and absent is expected to be the easiest type anyway. The hand point is weak because the clause text already names the hand, so 'does this happen?' tests it. Logging clause counts or matching the absent donor's count is a cheap analysis check."
+    }
+   ]
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "Bash",
+   "StructuredOutput"
+  ],
+  "sessionId": "1c9a58fa-d6d7-453c-ae5c-1ff97e93eb54"
+ },
+ {
+  "type": "result",
+  "key": "v2:c97d9047df34bcddc94b1258d47e2327c83199c057cc015611636b37e3634a26",
+  "agentId": "a61376aacfadc5904",
+  "result": {
+   "verdicts": [
+    {
+     "idx": 6,
+     "real": true,
+     "severity": "medium",
+     "where": "repo",
+     "reason": "I checked this against the cached Human-1M subtask files (.cache/data/h1m/sub, 80 batches). Keeping only 1-10 s segments and dropping the long 'The person...' summaries leaves about 203K T2 labels. Clauses are separated by commas, with a mean of 2.14 per label (median 2; 3 or more in about 25%). Samples of 200 average 2.1-2.4. With one call per clause plus one reason call, that is about 3.1 calls per (segment, variant), so E2 comes to about 3,100 calls, not the 1,000 in the plan. If per-clause wins, E3 runs that design on d2:low and on d1, about 3,100 calls each. The D1 half alone passes the proposed 2,000-call D1 cap. Running E6 per-clause adds about 1,500 calls, so Decision 2 also gets close to or past 8,000. The '4,800 calls' total and the cap going to Gate A are understated. This is a budget and planning gap, not a headline claim, so the fix (recount, set the cap, or run E3 on a fixed subset) belongs in plan.md before Gate A. Medium, not high: nothing has run yet and the promise doesn't depend on it."
+    }
+   ]
+  },
+  "remoteControlDeviceReport": false,
+  "toolsUsed": [
+   "Bash",
+   "StructuredOutput"
+  ],
+  "sessionId": "1c9a58fa-d6d7-453c-ae5c-1ff97e93eb54"
+ }
+]
