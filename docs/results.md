@@ -16,7 +16,9 @@ Provenance: the label-2026-12-13 meta files record git SHAs 183a97d and 3f1c282-
 the runner; the code that ran is `bench/label_review.py` and `bench/h1m.py` as committed in 8bc024b
 (the harness then ignored untracked files; it now marks them dirty and records a `code_hash` of
 bench/). E1h reran the first 30 E1 segments at the clean commit 758beb6 and matched E1 bitwise (E5
-table below). Per-process provenance: `results/env.tsv`.
+table below). Per-process provenance: `results/env.tsv`, which covers the two label run tags
+(label-2026-12-13, label-check-2026-12-13); the post's snippet run keeps its own in
+`results/raw/snippet-2026-12-13/snippet.meta.jsonl` (git 1accb97, code_hash cdf78b00aad5).
 
 ### Dataset and exclusions
 
@@ -98,7 +100,7 @@ bar with the same questions they will ask (review D4-7, D4-8).
 Resolution: the 30-segment low vs high label check (paired table) is too small to call a tie
 (CI -0.065 to +0.035). On Perception Test (section A, multiple-choice QA, 528 questions) high
 beats low by 3.8 points (CI +0.5 to +6.9), medium is bitwise identical to low on video, and
-ultra_high is refused for video; the post keeps high and says so in one sentence (review D4-3).
+ultra_high is refused for video (`results/raw/vprobe-ultra-2026-12-13/`, section A); the post keeps high and says so in one sentence (review D4-3).
 
 ### Paired comparisons (same segments)
 
@@ -265,7 +267,7 @@ git SHA (the runner did not record one then), so the exact revision is unknown; 
 results. The tables below recompute exactly with `python bench_video/analyze.py video-2026-12-13`.
 These runs have no rows in `results/env.tsv`, which covers the label runs only (review R5-7).
 
-150 validation videos (seed 20261213), 528 questions, CC-BY 4.0. Each video uploaded once (Files API); one call per video asks all its questions (avg 3.5). medium and low gave identical tokens and bitwise identical probabilities on all 150 videos. ultra_high is rejected for video (400).
+150 validation videos (seed 20261213), 528 questions, CC-BY 4.0. Each video uploaded once (Files API); one call per video asks all its questions (avg 3.5). medium and low gave identical tokens and bitwise identical probabilities on all 150 videos. ultra_high is rejected for video (400: "media resolution ULTRA_HIGH is not supported for video content; supported levels are LOW, MEDIUM, HIGH"; one-call probe `results/raw/vprobe-ultra-2026-12-13/video.jsonl` with its meta, clean commit cd1ce34, review R6-5).
 
 | config | questions | accuracy (95% CI) | mean conf | ECE | Brier | latency p50 / p90 ms | input tokens / call | failed calls |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -302,7 +304,8 @@ Selective accuracy (answers kept at confidence >= t)
 ## D. Pairwise judge, HelpSteer3 1,000 pairs, both orders
 
 Provenance (review R5-7): d1-2026-12-03 was run in the Decision 1 repo
-(github.com/bzantium/gemini-decision-judge); its records carry that repo's SHAs 9e95bc1 (E1) and
+(github.com/bzantium/gemini-decision-judge); its records carry that repo's run tag
+`free-2026-12-03` (all 2,431: E1 2,001, E5 430; kept here under the folder name d1-2026-12-03) and its SHAs 9e95bc1 (E1) and
 0575af1-dirty (E5), which are not commits here, and it has no meta file. d2-2026-12-13 and
 d1-2026-12-13 ran here with bench/run.py: their E5 meta files record b9cc56f-dirty and
 8242cf6-dirty, their E1 meta files `unknown` (the git call failed in that process), so E1's exact

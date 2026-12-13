@@ -4,10 +4,11 @@ Limits a reader rerunning this repo will meet, with where each one is recorded.
 
 - **Pre-release model id.** Decision 2 ran as `gemini-decision-2-eap` (`MODELS` in
   `bench/label_review.py`, `bench_video/run.py`). The id may change at launch; the raw records keep
-  the id that ran. Without access, `DECISION_MODEL` (the post's block, `bench/post_snippet.py`) or
-  the `d1` configs run the same code on Decision 1.
+  the id that ran. `DECISION_MODEL` replaces the `d2` id in `bench/label_review.py`,
+  `bench_video/run.py` and `bench/post_snippet.py` (and sets the judge model of `bench/run.py`), so without access a Decision 1
+  name, or the `d1` configs, run the same code on Decision 1.
 - **Video resolution.** `resolution: "ultra_high"` on video returns 400 ("not supported for video
-  content"), and `medium` gave the same tokens and bitwise the same probabilities as `low` on all
+  content", one-call probe `results/raw/vprobe-ultra-2026-12-13/video.jsonl`), and `medium` gave the same tokens and bitwise the same probabilities as `low` on all
   150 Perception Test videos (`docs/results.md` section A).
 - **One vendor, mostly.** The 200 main segments come from 29 batches; 171 of the segments are from one vendor
   (`lr_dataset`). The batch-cluster intervals account for batches, not for other vendors' label styles.

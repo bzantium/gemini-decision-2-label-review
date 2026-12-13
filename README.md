@@ -26,8 +26,9 @@ the run it came from, is in [docs/results.md](docs/results.md) (section L).
 
 ## Reproduce
 
-Needs a Gemini API key with access to the Decisions API (Decision 2 is pre-release; set
-`DECISION_MODEL` to a Decision 1 model name to run the same code on Decision 1), Python 3.11 or
+Needs a Gemini API key with access to the Decisions API (Decision 2 is pre-release; `DECISION_MODEL`
+replaces its model id in every runner, so a Decision 1 name runs the same code on Decision 1, and
+each record keeps the id it called), Python 3.11 or
 later (every recorded run used 3.15.2, `results/env.tsv`),
 [uv](https://docs.astral.sh/uv/) and ffmpeg. All work runs on a laptop CPU; the clips are cut
 locally (about 40 minutes for 700 clips).
@@ -40,14 +41,27 @@ uv run python bench/h1m.py fetch                  # optional: subtasks.parquet o
 uv run python bench/h1m.py build                  # optional: rebuild the segments and label variants, check them
                                                   #   against the committed data/h1m/segments.jsonl (--write replaces it)
 uv run python bench/h1m.py clips                  # cut the 720p clips into .cache/clips/
-RUN_TAG=label-2026-12-13 STAGE=design bash scripts/run_labels.sh              # E1 whole-label, E2 per-clause
-RUN_TAG=label-2026-12-13 STAGE=rest DESIGN=whole bash scripts/run_labels.sh   # E2b text only, E3 Decision 1 and low resolution, E5 repeats, E6 real labels
-RUN_TAG=label-check-2026-12-13 STAGE=check bash scripts/run_labels.sh         # E1h clean-commit rerun, E5b fresh uploads
-uv run python bench/post_snippet.py               # the post's code block on the shirt clip (one call)
-uv run python analysis/labels.py results/raw/label-2026-12-13 results/raw/label-check-2026-12-13   # tables into docs/results.md
-uv run python analysis/plots.py                   # the post's figures in docs/figures/
-uv run python analysis/cover.py                   # the cover candidates (docs/figures/covers.png)
+
+# smoke test, 10 calls: E1 on the first 2 segments under a new tag, compared call by call with the committed E1
+uv run python bench/label_review.py --tag smoke-$(date +%F) --exp E1 --design whole --configs d2:high --n 2
+uv run python analysis/compare_runs.py results/raw/smoke-$(date +%F)/E1.jsonl results/raw/label-2026-12-13/E1.jsonl
+
+# the full rerun under new tags (about 5,000 calls)
+export RUN_TAG=label-$(date +%F) CHECK_TAG=label-check-$(date +%F)
+STAGE=design bash scripts/run_labels.sh                                       # E1 whole-label, E2 per-clause
+STAGE=rest DESIGN=whole bash scripts/run_labels.sh                            # E2b text only, E3 Decision 1 and low resolution, E5 repeats, E6 real labels
+RUN_TAG=$CHECK_TAG BASE_TAG=$RUN_TAG STAGE=check bash scripts/run_labels.sh   # E1h rerun of E1, E5b fresh uploads
+uv run python bench/post_snippet.py --tag snippet-$(date +%F)                 # the post's code block on the shirt clip (one call)
+uv run python analysis/labels.py results/raw/$RUN_TAG results/raw/$CHECK_TAG  # tables into docs/results.md, results/*.tsv
+LABEL_RUN=$RUN_TAG uv run python analysis/plots.py                            # the post's figures in docs/figures/
+LABEL_RUN=$RUN_TAG uv run python analysis/cover.py                            # the cover candidates (docs/figures/covers.png)
 ```
+
+The committed runs are label-2026-12-13, label-check-2026-12-13 and snippet-2026-12-13. The
+runners refuse a tag that already has records, so a rerun never mixes with them; `RESUME=1` (or
+`--resume`) fills the gaps of an interrupted tag, and on a committed tag it makes no calls. To only
+regenerate the tables and figures from the committed records, run `analysis/labels.py` on the two
+committed folders and `plots.py`, `cover.py` without `LABEL_RUN`.
 
 Where each number in the post comes from (all tables in [docs/results.md](docs/results.md)):
 
@@ -59,7 +73,7 @@ Where each number in the post comes from (all tables in [docs/results.md](docs/r
 | per-clause question 0.77 | `lr_headline`, `lr_paired` | E2 |
 | shirt example scores (0.07, 0.97, 0.87, 0.87, 0.24) | `results/raw/label-2026-12-13/E1.jsonl`, segment `17742690-e195-s51` | E1 |
 | the code block prints 0.069 on the shirt clip | `results/raw/snippet-2026-12-13/snippet.jsonl` | `bench/post_snippet.py` |
-| about 0.8 s per call at the median | `lr_cost` | E1 |
+| median call 0.7 to 1.2 s across five runs | `lr_cost` | E1, E1h, E5, E5b, E6 (d2:high, whole label, with video) |
 | identical on repeat calls | `lr_repeat` | E5, E5b, E1h |
 | some broken labels still true of the clip | `lr_e0` | E0 (`bench/e0_sheets.py`, a model-assisted check of frame strips, not a human review) |
 | 67 of 500 real labels flagged (13%) | `lr_audit` | E6 |
@@ -68,11 +82,21 @@ Where each number in the post comes from (all tables in [docs/results.md](docs/r
 The example frames come from `uv run python analysis/example_frames.py`. The repo also holds
 checks the post leaves out: Decision 1 at high resolution (AUROC 0.735, table above), low vs high
 resolution on 30 segments (`lr_paired`), the reason question (`lr_reasons`), clause counts
-(`lr_clauses`, `lr_clause_flags`), and Perception Test multiple-choice QA (section A).
+(`lr_clauses`, `lr_clause_flags`), Perception Test multiple-choice QA (section A), and the pairwise
+judge on HelpSteer3 (section D, behind the post's line that a second question in the call can move
+the answer).
 
-The Perception Test check: `uv run python bench_video/fetch.py` downloads the 150 validation
-videos, `uv run python bench_video/run.py --tag video-2026-12-13 --configs d2:low,d2:medium,d2:high,d1:default,d1:high`
-runs them, and `uv run python bench_video/analyze.py video-2026-12-13` prints section A.
+The Perception Test check: `uv run python bench_video/fetch.py` downloads the validation
+annotations and the 150 sampled videos (range reads into the 75 GB zip), `uv run python bench_video/run.py --tag video-$(date +%F) --configs d2:low,d2:medium,d2:high,d1:default,d1:high`
+runs them (528 questions, 750 calls), and `uv run python bench_video/analyze.py video-$(date +%F)`
+prints section A (`video-2026-12-13` is the committed run).
+
+The pairwise judge check: fetch HelpSteer3 validation with
+`mkdir -p .cache/data/helpsteer3 && curl -L -o .cache/data/helpsteer3/preference_validation.jsonl.gz https://huggingface.co/datasets/nvidia/HelpSteer3/resolve/main/preference/validation.jsonl.gz`,
+run `MODEL=<model id> TAG=<new tag> bash scripts/run_d.sh` per model (E1: 1,000 pairs in both
+orders, E5: questions per call), and print section D with
+`uv run python analysis/d_compare.py d2-2026-12-13 d1-2026-12-13 d1-2026-12-03` (your tags in
+place of the committed ones).
 
 ## Known issues
 
@@ -85,7 +109,8 @@ list is in [docs/known_issues.md](docs/known_issues.md).
 
 `uv run pytest` runs CPU tests with no API calls: the label variant builder and exclusion rule, the
 committed segment set and the cross-fit bar (`tests/test_labels.py`), the timing harness and AUTO
-tables, and the Decision 1 judge code carried over from the earlier repo.
+tables, and the Decision 1 judge code carried over from the earlier repo. Four judge tests need
+the HelpSteer3 file in `.cache/data/helpsteer3/` (the curl line above) and are skipped without it.
 
 ## Acknowledgments
 
@@ -97,7 +122,8 @@ NVIDIA's; the pairwise-judge harness comes from my
 
 - [The blog post](https://bzantium.github.io/posts/gemini-decision-2-label-review/)
 - [NVIDIA PhysicalAI-Human-1M-100K](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K) (CC BY 4.0). This repo carries, with attribution, the batch index and the 700 sampled segments' labels (`data/h1m/`) and a few frames (`docs/figures/example-shirt.jpg`, `results/probe/h1m_seg_strip.jpg`); the videos are not here.
-- [Perception Test](https://github.com/google-deepmind/perception_test) (CC BY 4.0; not in this repo)
+- [Perception Test](https://github.com/google-deepmind/perception_test) (CC BY 4.0). The videos are not here; the raw records of section A (`results/raw/video-2026-12-13/`, `vsmoke-2026-12-13/`, `vprobe-ultra-2026-12-13/`) carry, with attribution, video ids, gold answer indices and question area and reasoning tags.
+- [NVIDIA HelpSteer3](https://huggingface.co/datasets/nvidia/HelpSteer3) (CC BY 4.0), the 1,000 preference pairs of section D, loaded by `bench/data.py`; the pairs are not here, the raw records keep pair ids, domains and the human preference label, not the texts.
 - [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL 1.1), the judging page's font in `tools/judge_ui/static/` with its license
 - [Gemini Decisions API](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/)
 - [google-genai](https://pypi.org/project/google-genai/) 3.9.0

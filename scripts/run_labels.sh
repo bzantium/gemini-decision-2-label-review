@@ -3,9 +3,9 @@
 # A tag whose stage already has records is refused; RESUME=1 fills its gaps instead (the committed
 # tags are complete, so resuming them makes no calls). Clips must exist: python bench/h1m.py clips
 # BASE_TAG (default label-2026-12-13) is the main run the check stage is analysed with.
-#   RUN_TAG=label-2026-12-13 STAGE=design bash scripts/run_labels.sh   # E1, E2
-#   RUN_TAG=label-check-2026-12-13 STAGE=check bash scripts/run_labels.sh   # E1h, E5b (review E3 checks)
-#   RUN_TAG=label-2026-12-13 STAGE=rest DESIGN=whole bash scripts/run_labels.sh   # E2b, E3, E5, E6 (H4: whole-label won, docs/results.md lr_paired)
+#   RUN_TAG=label-$(date +%F) STAGE=design bash scripts/run_labels.sh   # E1, E2
+#   RUN_TAG=label-$(date +%F) STAGE=rest DESIGN=whole bash scripts/run_labels.sh   # E2b, E3, E5, E6 (H4: whole-label won, docs/results.md lr_paired)
+#   RUN_TAG=label-check-$(date +%F) BASE_TAG=label-$(date +%F) STAGE=check bash scripts/run_labels.sh   # E1h, E5b (review E3 checks)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source scripts/env.sh
