@@ -1,2 +1,2 @@
-arm	calls paired	identical (all probabilities)	max abs diff	same top reason
-E1 vs E5, d2:high, whole	150	150	0.0	150
+arm	what	calls paired	identical (all probabilities)	max abs diff	same top reason	source
+E1 vs E5, d2:high, whole	same request again (cached file URI)	150	150	0.0	150	label-2026-12-13/E5.jsonl

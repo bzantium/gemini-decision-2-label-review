@@ -1,0 +1,7 @@
+arm	clauses	true labels	flagged (cross-fit)	flag rate
+E1 with video	1	48	4	0.083
+E1 with video	2	114	8	0.07
+E1 with video	3	38	9	0.237
+E2b label only	1	48	1	0.021
+E2b label only	2	114	6	0.053
+E2b label only	3	38	14	0.368

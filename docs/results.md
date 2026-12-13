@@ -13,7 +13,7 @@ Definitions are at the top of `analysis/labels.py`. Every number below is genera
 
 <!-- AUTO:lr_dataset -->
 | item | value |
-|---|---:|
+|---|---|
 | batches | 30 |
 | vendors | 3 |
 | segments picked | 700 |
@@ -26,6 +26,12 @@ Definitions are at the top of `analysis/labels.py`. Every number below is genera
 | excluded no object | 45,843 |
 | t2 segments 1 10s | 140,318 |
 | usable segments | 59,977 |
+| main split: segments | 200 |
+| main split: batches | 29 |
+| main split: segments per vendor | 171 / 15 / 14 |
+| audit split: segments | 500 |
+| audit split: batches | 29 |
+| audit split: segments per vendor | 398 / 67 / 35 |
 <!-- /AUTO:lr_dataset -->
 
 ### E0. Corruption validity (agent audit from 8-frame strips, first 20 main segments)
@@ -45,12 +51,12 @@ means 8 still frames can't tell (most verb swaps). Records: `data/h1m/e0_audit.j
 ### Headline: AUROC and catch rate at the 90%-true-pass threshold
 
 <!-- AUTO:lr_headline -->
-| arm | segments | AUROC | AUROC 95% CI | true flagged (cross-fit) | catch all | catch hand | catch action | catch object | catch absent | flag at 0.5 true | flag at 0.5 corrupted | source |
-|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| E1 whole-label, d2:high | 200 | 0.819 | [0.795, 0.842] | 0.105 | 0.535 | 0.645 | 0.29 | 0.515 | 0.69 | 0.41 | 0.844 | label-2026-12-13/E1.jsonl |
-| E2 per-clause, d2:high | 200 | 0.769 | [0.743, 0.796] | 0.11 | 0.411 | 0.42 | 0.205 | 0.425 | 0.595 | 0.435 | 0.815 | label-2026-12-13/E2.jsonl |
-| E2b whole, d2:high, no video | 200 | 0.641 | [0.615, 0.667] | 0.105 | 0.274 | 0.41 | 0.26 | 0.335 | 0.09 | 0.02 | 0.141 | label-2026-12-13/E2b.jsonl |
-| E3 whole, d1:high | 200 | 0.735 | [0.708, 0.763] | 0.135 | 0.357 | 0.285 | 0.195 | 0.4 | 0.55 | 0.615 | 0.886 | label-2026-12-13/E3.jsonl |
+| arm | segments | AUROC | AUROC 95% CI | AUROC 95% CI (batch cluster) | true flagged (cross-fit) | catch all | catch hand | catch action | catch object | catch absent | flag at 0.5 true | flag at 0.5 corrupted | source |
+|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| E1 whole-label, d2:high | 200 | 0.819 | [0.795, 0.842] | [0.782, 0.850] | 0.105 | 0.535 | 0.645 | 0.29 | 0.515 | 0.69 | 0.41 | 0.844 | label-2026-12-13/E1.jsonl |
+| E2 per-clause, d2:high | 200 | 0.769 | [0.743, 0.796] | [0.728, 0.805] | 0.11 | 0.411 | 0.42 | 0.205 | 0.425 | 0.595 | 0.435 | 0.815 | label-2026-12-13/E2.jsonl |
+| E2b whole, d2:high, no video | 200 | 0.641 | [0.615, 0.667] | [0.611, 0.670] | 0.105 | 0.274 | 0.41 | 0.26 | 0.335 | 0.09 | 0.02 | 0.141 | label-2026-12-13/E2b.jsonl |
+| E3 whole, d1:high | 200 | 0.735 | [0.708, 0.763] | [0.694, 0.774] | 0.135 | 0.357 | 0.285 | 0.195 | 0.4 | 0.55 | 0.615 | 0.886 | label-2026-12-13/E3.jsonl |
 <!-- /AUTO:lr_headline -->
 
 ### Paired comparisons (same segments)
@@ -60,14 +66,14 @@ whole-label design (picked on Decision 2 data). The low/high and Decision 1 defa
 first 30 main segments only.
 
 <!-- AUTO:lr_paired -->
-| comparison | segments | AUROC A | AUROC B | B - A | 95% CI (paired) |
-|---|---:|---:|---:|---:|---|
-| per-clause (B) vs whole-label (A), d2:high | 200 | 0.819 | 0.769 | -0.05 | [-0.064, -0.036] |
-| Decision 1 high (B) vs Decision 2 high (A), whole | 200 | 0.819 | 0.735 | -0.084 | [-0.111, -0.058] |
-| label only (B) vs with video (A), d2:high, whole | 200 | 0.819 | 0.641 | -0.178 | [-0.214, -0.140] |
-| Decision 2 low (B) vs high (A), whole | 30 | 0.807 | 0.799 | -0.007 | [-0.065, 0.035] |
-| Decision 1 default (B) vs high (A), whole | 30 | 0.712 | 0.681 | -0.031 | [-0.074, 0.016] |
-| Decision 1 default (B) vs Decision 2 low (A), whole | 30 | 0.799 | 0.681 | -0.118 | [-0.190, -0.039] |
+| comparison | segments | AUROC A | AUROC B | B - A | 95% CI (paired) | 95% CI (paired, batch cluster) |
+|---|---:|---:|---:|---:|---|---|
+| per-clause (B) vs whole-label (A), d2:high | 200 | 0.819 | 0.769 | -0.05 | [-0.064, -0.036] | [-0.067, -0.033] |
+| Decision 1 high (B) vs Decision 2 high (A), whole | 200 | 0.819 | 0.735 | -0.084 | [-0.111, -0.058] | [-0.109, -0.059] |
+| label only (B) vs with video (A), d2:high, whole | 200 | 0.819 | 0.641 | -0.178 | [-0.214, -0.140] | [-0.221, -0.130] |
+| Decision 2 low (B) vs high (A), whole | 30 | 0.807 | 0.799 | -0.007 | [-0.065, 0.035] | [-0.067, 0.037] |
+| Decision 1 default (B) vs high (A), whole | 30 | 0.712 | 0.681 | -0.031 | [-0.074, 0.016] | [-0.065, 0.009] |
+| Decision 1 default (B) vs Decision 2 low (A), whole | 30 | 0.799 | 0.681 | -0.118 | [-0.190, -0.039] | [-0.181, -0.037] |
 <!-- /AUTO:lr_paired -->
 
 ### By error type (main design)
@@ -77,13 +83,13 @@ are flagged without the video, 12 of 79 both-to-one swaps. Part of the hand catc
 text (likely priors such as which hand holds a tool), not from the clip.
 
 <!-- AUTO:lr_types -->
-| type | AUROC vs true | catch (cross-fit) | catch 95% CI (Wilson) | reason right (all) | reason right (flagged) | n |
-|---|---:|---:|---|---:|---:|---:|
-| hand | 0.896 | 0.645 | [0.577, 0.708] | 0.74 | 0.798 | 200 |
-| action | 0.695 | 0.29 | [0.232, 0.356] | 0.615 | 0.466 | 200 |
-| object | 0.81 | 0.515 | [0.446, 0.583] | 0.42 | 0.476 | 200 |
-| absent | 0.876 | 0.69 | [0.623, 0.750] | 0.565 | 0.667 | 200 |
-| all corrupted | 0.819 | 0.535 | [0.500, 0.569] | 0.585 | 0.633 | 800 |
+| type | AUROC vs true | catch (cross-fit) | catch 95% CI (Wilson) | reason right (all) | reason right (flagged) | same reason on true labels | lift over default | n |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| hand | 0.896 | 0.645 | [0.577, 0.708] | 0.74 | 0.798 | 0.09 | 0.65 | 200 |
+| action | 0.695 | 0.29 | [0.232, 0.356] | 0.615 | 0.466 | 0.51 | 0.105 | 200 |
+| object | 0.81 | 0.515 | [0.446, 0.583] | 0.42 | 0.476 | 0.15 | 0.27 | 200 |
+| absent | 0.876 | 0.69 | [0.623, 0.750] | 0.565 | 0.667 | 0.25 | 0.315 | 200 |
+| all corrupted | 0.819 | 0.535 | [0.500, 0.569] | 0.585 | 0.633 |  |  | 800 |
 <!-- /AUTO:lr_types -->
 
 <!-- AUTO:lr_type_diffs -->
@@ -128,9 +134,9 @@ At the E1 threshold, true labels flagged by clause count: 4 of 48 (1 clause), 8 
 ### E5. Repeat calls
 
 <!-- AUTO:lr_repeat -->
-| arm | calls paired | identical (all probabilities) | max abs diff | same top reason |
-|---|---:|---:|---:|---:|
-| E1 vs E5, d2:high, whole | 150 | 150 | 0.0 | 150 |
+| arm | what | calls paired | identical (all probabilities) | max abs diff | same top reason | source |
+|---|---|---:|---:|---:|---:|---|
+| E1 vs E5, d2:high, whole | same request again (cached file URI) | 150 | 150 | 0.0 | 150 | label-2026-12-13/E5.jsonl |
 <!-- /AUTO:lr_repeat -->
 
 ### E6. Real labels flagged (model side only; owner verdicts pending)

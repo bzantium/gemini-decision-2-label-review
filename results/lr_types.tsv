@@ -1,6 +1,6 @@
-type	AUROC vs true	catch (cross-fit)	catch 95% CI (Wilson)	reason right (all)	reason right (flagged)	n
-hand	0.896	0.645	[0.577, 0.708]	0.74	0.798	200
-action	0.695	0.29	[0.232, 0.356]	0.615	0.466	200
-object	0.81	0.515	[0.446, 0.583]	0.42	0.476	200
-absent	0.876	0.69	[0.623, 0.750]	0.565	0.667	200
-all corrupted	0.819	0.535	[0.500, 0.569]	0.585	0.633	800
+type	AUROC vs true	catch (cross-fit)	catch 95% CI (Wilson)	reason right (all)	reason right (flagged)	same reason on true labels	lift over default	n
+hand	0.896	0.645	[0.577, 0.708]	0.74	0.798	0.09	0.65	200
+action	0.695	0.29	[0.232, 0.356]	0.615	0.466	0.51	0.105	200
+object	0.81	0.515	[0.446, 0.583]	0.42	0.476	0.15	0.27	200
+absent	0.876	0.69	[0.623, 0.750]	0.565	0.667	0.25	0.315	200
+all corrupted	0.819	0.535	[0.500, 0.569]	0.585	0.633			800

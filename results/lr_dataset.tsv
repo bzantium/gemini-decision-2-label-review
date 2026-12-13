@@ -11,3 +11,9 @@ excluded no hand word	175
 excluded no object	45843
 t2 segments 1 10s	140318
 usable segments	59977
+main split: segments	200
+main split: batches	29
+main split: segments per vendor	171 / 15 / 14
+audit split: segments	500
+audit split: batches	29
+audit split: segments per vendor	398 / 67 / 35
