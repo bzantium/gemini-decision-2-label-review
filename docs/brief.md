@@ -47,10 +47,19 @@
 - **Companion repo:** working folder `~/project/gemini-decision-2-eap` (local, private); public name proposed `gemini-decision-2-label-review`.
 - **Confidentiality terms:** "Confidential. Covered by your Trusted Tester Agreement and under embargo until further notice. Access is enabled ... for internal testing only (not production). Please don't share outputs, benchmarks, or details publicly before launch." (program email, 2026-12-11). Owner approved (2026-12-13, "제안대로 진행해줘") keeping the post branch local until launch.
 - **Owner decisions 2026-12-13:** Human-1M as the main data (EPIC-KITCHENS as backup only); reasons: hand, action, object, absent; Perception Test results to the repo with one sentence in the post; run.js after Gate A.
+- **Motive (owner, 2026-12-13):** "I work on video language models, so reviewing video labels by hand is part of the job, and human review is slow. If a model could do a fast first pass, and its verdicts tracked human reviewers' closely, I could put it to real use." Never name the employer.
+- **Human reference:** Human-1M labels are human-made and human-audited (true class); corruptions are known-wrong. E6's blind human verdicts come from the owner only (option A, 80 clips via a blind judging page); the owner can't label yet, so E6 model calls and the judging page are prepared but the verdicts stay pending. Never substitute an agent's judgment for the owner's.
+- **Run constraints (binding for every agent):**
+  - Nothing leaves this machine: no git push, no GitHub repo creation, no blog PR, no posting, no sending feedback. The blog draft lives on a local branch of ~/project/bzantium.github.io and is never pushed; preview locally.
+  - No "EAP", "trusted tester" or the early-access model id in any text meant for publication; call it Gemini Decision 2.
+  - Commits: author bzantium <19511788+bzantium@users.noreply.github.com>, no Co-Authored-By or Claude-Session trailers, no Claude footer anywhere.
+  - Secrets: GEMINI_API_KEY is read with eval "$(grep -E '^export GEMINI_API_KEY=' ~/.zshrc)"; never print, log or commit it.
+  - No employer name; no middots or em dashes in user-facing text; owner-facing messages in Korean.
+  - At most one headless Chrome, killed by PID; don't touch the process on port 8765.
 - **Published:** not yet; **Announced:** not yet
 - **Going public:** not yet
 
 ## Gate A
 
-- **Approved:** pending
-- **Compute cap:** pending
+- **Approved:** 2026-12-13. Owner: "제안대로 해주고 계산상한은 없이진행. 근데 지금 당장은 내가 직접 레이블링할 수 없어서 일단 그외것 먼저 진행해줘." Title 1, repo name gemini-decision-2-label-review, human reference option A (owner verdicts later), run.js for the rest.
+- **Compute cap:** none set by the owner (Decision 2 free; Decision 1 billed, expected about USD 1). Planned: about 3,800 Decision 2 and 1,150 Decision 1 calls; anything far beyond the plan is journaled with why.
