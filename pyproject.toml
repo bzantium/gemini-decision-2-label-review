@@ -1,10 +1,9 @@
 [project]
-name = "gemini-decision-2-eap"
+name = "gemini-decision-2-label-review"
 version = "0.1.0"
-description = "Gemini Decision 1 as a pairwise judge: calibration, order swap, batching and latency on public human preference labels"
+description = "Gemini Decision 2 as a first-pass reviewer of egocentric action labels (NVIDIA Human-1M)"
 requires-python = ">=3.11"
-# What analysis/ needs on a laptop. The workloads in bench/ may need more (a framework, an
-# accelerator image); say where they run in the README's Reproduce (or docs/guide.md), not here.
+# Everything runs on a laptop CPU; the API calls need GEMINI_API_KEY (README, Reproduce).
 dependencies = [
     "numpy>=2.0",
     "matplotlib>=3.9",

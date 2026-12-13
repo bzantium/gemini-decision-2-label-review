@@ -9,19 +9,21 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def test_pipeline(tmp_path):
-    """The template harness still writes provenance; the AUTO-block refresh keeps hand text."""
+    """The harness writes provenance without paths or host names; the AUTO-block refresh keeps hand text."""
     raw = tmp_path / "raw" / "cpu-test"
+    script = ("import sys; sys.path.insert(0, 'bench'); import harness; "
+              "harness.save('cpu_test', harness.timeit(lambda: sum(range(1000)), lambda: None, iters=5))")
     env = {**os.environ, "BENCH_OUT": str(raw), "RUN_TAG": "cpu-test", "TORCH_HOME": "/private/path"}
-    subprocess.run([sys.executable, "example.py"], cwd=ROOT / "bench", env=env, check=True)
+    subprocess.run([sys.executable, "-c", script], cwd=ROOT, env=env, check=True)
     files = sorted(raw.glob("*.json"))
-    assert files, "the example wrote nothing"
+    assert files, "the harness wrote nothing"
     d = json.loads(files[0].read_text())
-    assert {"ms", "ms_min", "ms_max", "n", "_run", "_meta"} <= d.keys()
+    assert {"ms", "ms_min", "ms_max", "n", "_meta"} <= d.keys()
     assert d["_meta"]["env"]["RUN_TAG"] == "cpu-test"
     assert "host" not in d["_meta"] and not any(k.endswith(("_HOME", "_DIR")) for k in d["_meta"]["env"])
 
     sys.path.insert(0, str(ROOT / "analysis"))
-    import summary
+    import tables as summary
 
     header, rows = ["size", "ms"], [[1, 2.5]]
     doc = tmp_path / "results.md"
@@ -47,7 +49,7 @@ def test_env_values_lose_paths(monkeypatch):
 
 def test_table_cells_stay_on_one_row():
     sys.path.insert(0, str(ROOT / "analysis"))
-    import summary
+    import tables as summary
 
     out = summary.md_table(["source", "error", "ms"], [["a", "line1\nline2 | x", 1234.5]])
     assert out.splitlines()[-1] == "| a | line1 line2 \\| x | 1,234.5 |"

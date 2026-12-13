@@ -1,13 +1,17 @@
 """Human-1M T2 label set: sample segments, build the label variants, cut the clips.
 
-    python bench/h1m.py build     # sample 200 + 500 segments, write data/h1m/segments.jsonl
+    python bench/h1m.py fetch     # download subtasks.parquet of the first 80 batches into .cache/data/h1m/sub/
+    python bench/h1m.py build     # rebuild the 200 + 500 segments into .cache/data/h1m/rebuild/, compare
+                                  # with the committed data/h1m/segments.jsonl (--write replaces it)
     python bench/h1m.py clips     # cut the 720p clips into .cache/clips/ (local CPU, ffmpeg)
     python bench/h1m.py strips    # frame strips for the corruption audit (E0)
 
 Data: NVIDIA PhysicalAI-Human-1M-100K (CC BY 4.0), the public bucket
 huggingface.co/buckets/nvidia/human-1m-100k-oss. Per batch, shard_00's subtasks.parquet holds the
 T2 segments (episode, start, end, text) and meta/episodes the video file of each episode. Clips
-stay in the gitignored .cache/ and are never committed.
+stay in the gitignored .cache/ and are never committed. data/h1m/batches.json is the bucket's batch
+index (vendor, date, hours per batch, 545 batches, saved 2026-12-13); the candidate pool is the
+first 80 batch ids in sorted order (N_POOL), of which 77 carry T2 segments.
 
 Variants per segment (one label per call):
   true    the segment's own label (every variant is written as its clauses joined by ", ", so
@@ -43,7 +47,7 @@ CLIPS = ROOT / ".cache/clips/h1m"
 BUCKET = ("https://huggingface.co/buckets/nvidia/human-1m-100k-oss/resolve/"
           "release-staging/oss_100k_v1/vendors")
 SEED = 20261213
-N_MAIN, N_AUDIT, N_BATCHES = 200, 500, 30
+N_MAIN, N_AUDIT, N_BATCHES, N_POOL = 200, 500, 30, 80
 MIN_S, MAX_S = 1.0, 10.0
 VARIANTS = ["true", "hand", "action", "object", "absent"]
 
@@ -198,11 +202,28 @@ def _get(url: str, dest: Path) -> Path:
     return dest
 
 
-def build() -> None:
+def _batches() -> dict:
+    return json.loads((OUT / "batches.json").read_text())
+
+
+def fetch() -> None:
+    """Per batch of the pool: shard_00's subtasks.parquet -> .cache/data/h1m/sub/<batch>.parquet."""
+    batches = _batches()
+    pool = sorted(batches)[:N_POOL]
+    for b in pool:
+        _get(f"{BUCKET}/{batches[b]['vendor_id']}/{b}/v0/shard_00/meta/chunk_000/subtasks.parquet",
+             CACHE / "sub" / f"{b}.parquet")
+    print("fetched", len(pool), "subtasks.parquet into", (CACHE / "sub").relative_to(ROOT))
+
+
+def build(write: bool = False) -> None:
     rng = random.Random(SEED)
-    batches = json.loads((CACHE / "batches.json").read_text())
+    batches = _batches()
+    pool = sorted(batches)[:N_POOL]
+    if not all((CACHE / "sub" / f"{b}.parquet").exists() for b in pool):
+        sys.exit("missing .cache/data/h1m/sub/*.parquet: run `python bench/h1m.py fetch` first")
     with_t2 = []
-    for f in sorted((CACHE / "sub").glob("*.parquet")):
+    for f in [CACHE / "sub" / f"{b}.parquet" for b in pool]:
         rows = pq.read_table(f).to_pylist()
         if any(MIN_S <= r["timestamp_end"] - r["timestamp_start"] <= MAX_S for r in rows):
             with_t2.append(f.stem)
@@ -278,16 +299,20 @@ def build() -> None:
             if pools[b] and len(picked) < N_MAIN + N_AUDIT:
                 picked.append(pools[b].pop(0))
     rng.shuffle(picked)
-    OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / "segments.jsonl", "w") as f:
+    out = OUT if write else CACHE / "rebuild"
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "segments.jsonl", "w") as f:
         for k, s in enumerate(picked):
             s["split"] = "main" if k < N_MAIN else "audit"
             f.write(json.dumps(s) + "\n")
     meta = {"seed": SEED, "batches": chosen, "vendors": dict(collections.Counter(batches[b]["vendor_id"] for b in chosen)),
             "counts": dict(stats), "picked": len(picked),
             "per_batch_main": dict(collections.Counter(s["batch"] for s in picked[:N_MAIN]))}
-    (OUT / "build.json").write_text(json.dumps(meta, indent=1))
+    (out / "build.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps({k: meta[k] for k in ("vendors", "counts", "picked")}, indent=1))
+    if not write:
+        same = all((out / n).read_bytes() == (OUT / n).read_bytes() for n in ("segments.jsonl", "build.json"))
+        print(f"wrote {out.relative_to(ROOT)}; identical to the committed data/h1m/: {same}")
 
 
 def load(split: str | None = None) -> list[dict]:
@@ -342,8 +367,10 @@ def strip(seg: dict, n: int = 6, cols: int = 0, h: int = 240) -> Path:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
-    if cmd == "build":
-        build()
+    if cmd == "fetch":
+        fetch()
+    elif cmd == "build":
+        build(write="--write" in sys.argv[2:])
     elif cmd == "clips":
         clips(sys.argv[2] if len(sys.argv) > 2 else None)
     elif cmd == "strips":

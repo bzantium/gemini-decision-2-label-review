@@ -257,6 +257,12 @@ no E6 result is stated until the owner judges.
 
 ## A. Perception Test multiple-choice video QA
 
+Provenance: `results/raw/video-2026-12-13/video.jsonl` has no meta file and its records carry no
+git SHA (the runner did not record one then), so the exact revision is unknown; it was written by
+`bench_video/run.py` between a73afe5, which added the runner, and 8242cf6, which committed these
+results. The tables below recompute exactly with `python bench_video/analyze.py video-2026-12-13`.
+These runs have no rows in `results/env.tsv`, which covers the label runs only (review R5-7).
+
 150 validation videos (seed 20261213), 528 questions, CC-BY 4.0. Each video uploaded once (Files API); one call per video asks all its questions (avg 3.5). medium and low gave identical tokens and bitwise identical probabilities on all 150 videos. ultra_high is rejected for video (400).
 
 | config | questions | accuracy (95% CI) | mean conf | ECE | Brier | latency p50 / p90 ms | input tokens / call | failed calls |
@@ -293,7 +299,16 @@ Selective accuracy (answers kept at confidence >= t)
 
 ## D. Pairwise judge, HelpSteer3 1,000 pairs, both orders
 
-Repo only (no post sentence). Output of `python analysis/d_compare.py d2-2026-12-13 d1-2026-12-13 d1-2026-12-03`,
+Provenance (review R5-7): d1-2026-12-03 was run in the Decision 1 repo
+(github.com/bzantium/gemini-decision-judge); its records carry that repo's SHAs 9e95bc1 (E1) and
+0575af1-dirty (E5), which are not commits here, and it has no meta file. d2-2026-12-13 and
+d1-2026-12-13 ran here with bench/run.py: their E5 meta files record b9cc56f-dirty and
+8242cf6-dirty, their E1 meta files `unknown` (the git call failed in that process), so E1's exact
+revision is not recorded. None of these runs has a row in `results/env.tsv` (label runs only); the
+numbers recompute exactly with the command below.
+
+No number in the post; the post's line that the probability "can move a little when another
+question shares the call" leans on the E5 rows here. Output of `python analysis/d_compare.py d2-2026-12-13 d1-2026-12-13 d1-2026-12-03`,
 pasted (no AUTO block). In E5, "same request again" is the identical call repeated: 0.000 on
 Decision 2 text as well; the nonzero Decision 2 rows ask the judged pair beside other questions in
 one call.

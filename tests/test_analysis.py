@@ -195,25 +195,18 @@ def test_e8_repeat_noise(tmp_path):
     assert row["fl_flip_rate_same_pairs"] == 0.5  # p2 picks A in both orders
 
 
-def test_main_writes_tsvs_and_docs(run, tmp_path, monkeypatch):
-    res, doc = tmp_path / "results", tmp_path / "results.md"
-    doc.write_text("x\n<!-- AUTO:headline -->\nold\n<!-- /AUTO:headline -->\n"
-                   "<!-- AUTO:e4_headline -->\n<!-- /AUTO:e4_headline -->\ny\n")
+def test_main_writes_judge_tsvs_only(run, tmp_path, monkeypatch):
+    res = tmp_path / "results"
     monkeypatch.setattr(S, "RES", str(res))
-    monkeypatch.setattr(S, "DOCS", [str(doc)])
     monkeypatch.setattr(S, "LENGTHS", lambda: {})
     S.main([str(run)])
-    assert (res / "headline.tsv").read_text().startswith("judge\tpairs\t")
-    text = doc.read_text()
-    assert "old" not in text and "| D1 | 2 |" in text and text.startswith("x\n") and text.endswith("y\n")
-    assert "<!-- AUTO:e4_headline -->\n(no rows)\n" in text  # no E4 records yet
-    S.main([str(run)])
-    assert doc.read_text() == text  # idempotent
+    assert (res / "judge_headline.tsv").read_text().startswith("judge\tpairs\t")
+    assert (res / "judge_env.tsv").exists() and not (res / "env.tsv").exists()
+    assert all(p.name.startswith("judge_") for p in res.iterdir())
 
 
 def test_empty_run_folder(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "RES", str(tmp_path / "results"))
-    monkeypatch.setattr(S, "DOCS", [])
     monkeypatch.setattr(S, "LENGTHS", lambda: {})
     tables = S.main([str(tmp_path / "nothing")])
     assert tables["headline"][1] == [] and tables["e7_cost"][1] == []

@@ -28,7 +28,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import metrics as M  # noqa: E402
-import summary as S  # noqa: E402  (write_tsv, md_table, refresh_docs)
+import tables as S  # noqa: E402  (write_tsv, md_table, refresh_docs)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TYPES = ["hand", "action", "object", "absent"]

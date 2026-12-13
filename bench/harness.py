@@ -9,7 +9,7 @@ on CPU).
     save("e1_chain_small", {"first_ms": t_first, **t}, run={"size": "small"})
 
 Every result file carries ``_meta``: git SHA, time, platform, Python, package versions and the env
-vars that change behavior (never host names, local paths or anything that looks like a secret). ``analysis/summary.py`` turns those into ``results/env.tsv``.
+vars that change behavior (never host names, local paths or anything that looks like a secret). ``analysis/labels.py`` turns the label runs' meta files into ``results/env.tsv``.
 """
 from __future__ import annotations
 

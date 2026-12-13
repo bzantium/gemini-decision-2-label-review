@@ -1,14 +1,14 @@
-"""Raw run JSONL -> results/*.tsv -> the AUTO tables in docs/results.md and docs/checks.md.
-Nothing is typed by hand, and any partial state of a run folder works (the tables say how many
-pairs they cover).
+"""Decision 1 pairwise-judge analysis, carried over from the Decision 1 repo
+(github.com/bzantium/gemini-decision-judge). No number in the post comes from it: the label review
+is analysis/labels.py, and section D of docs/results.md is analysis/d_compare.py. It stays for the
+judge records in results/raw/d*-* and its tests; it writes judge_*.tsv files only, so it never
+touches the label tables or results/env.tsv.
 
     python analysis/summary.py results/raw/<RUN_TAG> [results/raw/<RUN_TAG2> ...]
-    bash scripts/summarize.sh <RUN_TAG>          # the same, then the figures
 
 Each table is a function in TABLES that takes the loaded records and returns (header, rows). Rows
-carry a ``source`` column (run tag and file) where a row comes from one file. Each docs file holds
-a table between ``<!-- AUTO:<name> -->`` and ``<!-- /AUTO:<name> -->``; a rerun replaces exactly
-that block and leaves the hand-written text around it. Definitions (docs/plan.md):
+carry a ``source`` column (run tag and file) where a row comes from one file; each table goes to
+results/judge_<name>.tsv. Definitions (the Decision 1 repo's docs/plan.md):
 
 - p1 = P(response 1 better): order "12" uses the call's P(Response A better), order "21" uses
   1 - P(A). D1's P(A) is ``probabilities["A"]``; FL's is its ``p_a`` field (0-100) / 100.
@@ -21,7 +21,6 @@ that block and leaves the hand-written text around it. Definitions (docs/plan.md
 """
 from __future__ import annotations
 
-import csv
 import glob
 import json
 import os
@@ -32,10 +31,10 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import metrics as M  # noqa: E402
+from tables import md_table, write_tsv  # noqa: E402,F401  (md_table re-exported for the tests)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results")
-DOCS = [os.path.join(ROOT, "docs", "results.md"), os.path.join(ROOT, "docs", "checks.md")]
 
 D1, FL = "D1", "FL"
 EXP_JUDGE = {"E1": D1, "E2": FL, "E5": D1, "E8": FL, "E3": FL, "E4_d1": D1, "E4_fl": FL}
@@ -564,7 +563,7 @@ TABLES = {  # name -> function; the name is the TSV file and the AUTO key
 
 # ------------------------------------------------------------------------------------ plumbing
 def env(R):
-    """results/env.tsv: provenance of every runner process, from <exp>.meta.jsonl."""
+    """results/judge_env.tsv: provenance of every runner process, from <exp>.meta.jsonl."""
     header = ["source", "git_sha", "time", "platform", "python", "versions", "env"]
     rows = []
     for tag, name, m in R.meta:
@@ -574,55 +573,13 @@ def env(R):
     return header, rows
 
 
-def write_tsv(name, header, rows):
-    os.makedirs(RES, exist_ok=True)
-    path = os.path.join(RES, f"{name}.tsv")
-    with open(path, "w", newline="") as f:
-        w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(header)
-        w.writerows(["" if v is None else v for v in r] for r in rows)
-    return path
-
-
-def md_table(header, rows):
-    def cell(v):
-        if v is None:
-            return ""
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
-            return f"{v:,}"  # thousands with commas, ints and floats alike
-        return " ".join(str(v).split()).replace("|", "\\|")  # one line, no stray column breaks
-    num = [bool(rows) and all(isinstance(r[i], (int, float)) or r[i] is None for r in rows) for i in range(len(header))]
-    out = ["| " + " | ".join(header) + " |",
-           "|" + "|".join("---:" if n else "---" for n in num) + "|"]  # fmt: skip
-    out += ["| " + " | ".join(cell(v) for v in r) + " |" for r in rows]
-    return "\n".join(out)
-
-
-def refresh_docs(tables, docs=None):
-    """Replace each AUTO block found in the docs files; returns the names refreshed."""
-    done = []
-    for doc in docs or DOCS:
-        if not os.path.exists(doc):
-            continue
-        text = open(doc).read()
-        for name, (header, rows) in tables.items():
-            pat = re.compile(rf"(<!-- AUTO:{re.escape(name)} -->).*?(<!-- /AUTO:{re.escape(name)} -->)", re.S)
-            if pat.search(text):
-                table = md_table(header, rows) if rows else "(no rows)"
-                text = pat.sub(lambda m: f"{m.group(1)}\n{table}\n{m.group(2)}", text)
-                done.append(name)
-        open(doc, "w").write(text)
-    return done
-
-
 def main(dirs):
     if not dirs:
         sys.exit("usage: python analysis/summary.py results/raw/<RUN_TAG> [...]")
     R = Records(dirs)
     tables = {name: fn(R) for name, fn in TABLES.items()}
     for name, (header, rows) in {**tables, "env": env(R)}.items():
-        print("wrote", write_tsv(name, header, rows), f"({len(rows)} rows)")
-    print("refreshed AUTO blocks:", ", ".join(refresh_docs(tables)) or "none")
+        print("wrote", write_tsv(f"judge_{name}", header, rows, RES), f"({len(rows)} rows)")
     return tables
 
 

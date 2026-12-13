@@ -628,7 +628,7 @@ wheels = [
 ]
 
 [[package]]
-name = "gemini-decision-2-eap"
+name = "gemini-decision-2-label-review"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

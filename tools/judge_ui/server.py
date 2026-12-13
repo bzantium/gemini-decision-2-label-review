@@ -1,9 +1,10 @@
 """Blind judging page for the owner's E6 verdicts (stdlib only).
 
-    python3 tools/judge_ui/server.py [--manifest results/human_judge/manifest.json] [--port 8796] [--bind <tailnet-ip>]
+    python3 tools/judge_ui/server.py [--manifest results/human_judge/manifest.json] [--port 8796] [--bind 127.0.0.1]
 
 manifest.json: {"items": [{"id": str, "clip": path to mp4 (absolute or repo-relative), "label": str}]}, already
-shuffled, with no model scores in it. Verdicts append to results/human_judge/verdicts.jsonl (last one per id wins).
+shuffled, with no model scores in it. --bind (or JUDGE_BIND) picks the interface; the default
+serves this machine only. Verdicts append to results/human_judge/verdicts.jsonl (last one per id wins).
 """
 import argparse, json, os, time
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -13,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument("--manifest", default="results/human_judge/manifest.json")
 ap.add_argument("--port", type=int, default=8796)
-ap.add_argument("--bind", default="<tailnet-ip>")
+ap.add_argument("--bind", default=os.environ.get("JUDGE_BIND", "127.0.0.1"))
 a = ap.parse_args()
 MAN = os.path.join(ROOT, a.manifest)
 OUT = os.path.join(os.path.dirname(MAN), "verdicts.jsonl")
@@ -83,5 +84,5 @@ class H(SimpleHTTPRequestHandler):
         with open(OUT, "a") as f: f.write(json.dumps(rec) + "\n")
         self._json({"ok": True})
 
-print(f"judging page: http://<tailnet-host>:{a.port}/  ({len(manifest()['items'])} clips)", flush=True)
+print(f"judging page: http://{a.bind}:{a.port}/  ({len(manifest()['items'])} clips)", flush=True)
 ThreadingHTTPServer((a.bind, a.port), H).serve_forever()

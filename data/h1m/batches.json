@@ -1,0 +1,2727 @@
+{
+ "batch_00977803a81f62b466e120f99eb1c2af": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 31
+ },
+ "batch_00b8dbadfcd1b37746c6a36c85a6df93": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 8
+ },
+ "batch_00ca988ba69d397ba5ec9bdf42372728": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260816",
+  "hours": 36
+ },
+ "batch_0134b92df702b9e94e20b7c30a4c1b0f": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260802",
+  "hours": 2244
+ },
+ "batch_0153d847d332b4afcd9b2ed7dd1936a8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 96
+ },
+ "batch_01da5e62e301a7f5c0ad13ab77c72b5b": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260413",
+  "hours": 101
+ },
+ "batch_023b48c480bdd2c9a5105b5396edbf76": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 7
+ },
+ "batch_029bde43bacfedea89c27bdfdc7f44f0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 14
+ },
+ "batch_02cd2c23483f994c3adff8f6feca12b3": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260816",
+  "hours": 2654
+ },
+ "batch_0380eb888878fbb04196a862d2f86940": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 8
+ },
+ "batch_04531da816f3c7a31e89fde409a4f783": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 248
+ },
+ "batch_056f1336f4ddd77513e0332a660cd0fe": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 499
+ },
+ "batch_062fcf8344cb038dad166dcf4654ec40": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 5
+ },
+ "batch_064ea0c1db6b451a4c6c29d44d65f980": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 2
+ },
+ "batch_08145f9c4842a72b288bb87459dbeccd": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260918",
+  "hours": 62
+ },
+ "batch_0843d9fbef4cf472b04478fa11d77456": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 44
+ },
+ "batch_09437b1ffbc5ee373d1e3e990a6f21ba": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 160
+ },
+ "batch_0abca0ec68de7112d3d85dce73705c70": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260812",
+  "hours": 2119
+ },
+ "batch_0b6ecd7d31a6540aed92d84bda1a17f1": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 38
+ },
+ "batch_0bf486d7dcebb343ae811d59abaa4f01": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 5
+ },
+ "batch_0c566511fe7ed53e1b552d3f45a0653a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 348
+ },
+ "batch_0c6737c862a5903e9261509fe5431603": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261011",
+  "hours": 78
+ },
+ "batch_0dbc0846f4b869e67d55734ade4da038": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 36
+ },
+ "batch_0de2794f32b0ecc6fda3b8eaa87d444c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261015",
+  "hours": 2
+ },
+ "batch_0f8f5e3b1215a46d310d2af384aa75a1": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_0fae81344eccc94101cec354fa8e8eff": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 6
+ },
+ "batch_1000fddc76902536f32a1ee045d1b057": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 18
+ },
+ "batch_10cbaa27f277e8e723bda463b113736d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 2
+ },
+ "batch_1328459ed965c8f5ea129bdf03ce3e37": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 41
+ },
+ "batch_13a639e76877e273560908b7b47a8c5b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 49
+ },
+ "batch_14882da429aa2fb9be5a659a00d408eb": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 88
+ },
+ "batch_148cd486b3222b4a91e056bcf36dcd9a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 117
+ },
+ "batch_15136f375eea00b51212dbd074a74d7e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260809",
+  "hours": 43
+ },
+ "batch_15a3f6f7ad27297c9caa47eecb81a26e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 2
+ },
+ "batch_15ad83ca346ec13420a3a14619797e3b": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260515",
+  "hours": 721
+ },
+ "batch_15c282ea95da7b159e2b4a50fd4a3548": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260926",
+  "hours": 2
+ },
+ "batch_161726fd35f2ee66c44db668f5d2f7df": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 1
+ },
+ "batch_16a2b747f1b11602aa060c1718979756": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 9
+ },
+ "batch_1774269078634837b1873c0bdb21bdb3": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 36
+ },
+ "batch_17c7e157d6f9334ec94808809a754f74": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 1
+ },
+ "batch_17cddd11b9c40855df79344d0c9f0d29": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 15
+ },
+ "batch_1862104a22efb7bbea44bfbfbbbf92a5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 20
+ },
+ "batch_18ee62145e4ff201cf371852e68b334c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 33
+ },
+ "batch_193607938a468462630a772ca5d19f27": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 7
+ },
+ "batch_195513ed3324ab0a21585ecad16fc98e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 0
+ },
+ "batch_19963611d36c1c504ff2bcc5b978a2ac": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 26
+ },
+ "batch_199b6401ee6d70526df32064442a6442": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 25
+ },
+ "batch_1be74c405d01c8ef928bad7702a58d00": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 35
+ },
+ "batch_1c5bb1288dbb355200ab51a8fe922c84": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_1c701f2f6bfe57163e45b1bf678e1385": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 70
+ },
+ "batch_1c9c974f83b392906de8ae93de9ea121": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 6
+ },
+ "batch_1cb74a9b5f0261e92dbacfa8de447918": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260930",
+  "hours": 19
+ },
+ "batch_1cf4c6305640454a63cac0de44667717": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_1d00d8f5073fdba62adea6409ce2b355": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 13
+ },
+ "batch_1e10a2bbf812c2c12bbd1968693dd1f6": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 51
+ },
+ "batch_1e684942843b5dd123623858cb93df39": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 19
+ },
+ "batch_1e9ae34b30b139c89e7d44d1bdd59edc": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 1
+ },
+ "batch_1eb86edcbfad6f24208987c82ca1e968": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 332
+ },
+ "batch_1ee6f65ef25b3b896353d0ad3aca48d8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 11
+ },
+ "batch_1eeb2584e1ccefb136c634ffaa8acccc": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 33
+ },
+ "batch_1f64872ee11bdd912ee03c3172cfb0b2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 4
+ },
+ "batch_1f947a5931cb492860aa270431db1525": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 0
+ },
+ "batch_20102224a90d16f950236510eab12dac": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260810",
+  "hours": 13
+ },
+ "batch_202ae378af915b8927acbfc212613854": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 2
+ },
+ "batch_208936433aac11c499a168ca3ab10d1c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 63
+ },
+ "batch_20dd6f0c50f5e7d6d806a691823f3aaa": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260926",
+  "hours": 9
+ },
+ "batch_20f4c31ec5c8c66ba859676f777ed46d": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260816",
+  "hours": 1342
+ },
+ "batch_2194f7a4bd07f45ac91fa21255a0be8b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 30
+ },
+ "batch_21fc5bba78740240a46f7b3ea0b83d15": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 98
+ },
+ "batch_220e4ed9da5e131f6621d27d0c71d275": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 45
+ },
+ "batch_22b18eb480b09af6f11d1697be9d0973": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_22f9d1365336c37f8215b0e1564d9579": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 9
+ },
+ "batch_23fd7dec523a3c42fa16d86879c1631b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 27
+ },
+ "batch_24035d0845b6e3a2bfb2266f5a050506": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 86
+ },
+ "batch_244619a4d97aabc90d4454dff17353ad": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 52
+ },
+ "batch_25153c2aa2c79f9a597770680c2ba254": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 499
+ },
+ "batch_25fd1c2ddd2ede97912202e86bfa4f14": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 117
+ },
+ "batch_267865e6eb094627d8b57c31f39c51a8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 15
+ },
+ "batch_26f3fe1e999684b2cd1458cea9ba466f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260926",
+  "hours": 2
+ },
+ "batch_275e4f9db89033b23de9bdc937191d41": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 15
+ },
+ "batch_27a495de795ef4f52da5577c8f375844": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 15
+ },
+ "batch_2829fdeca7f11b9862c7147d042e89ae": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 128
+ },
+ "batch_28530cc720e275d78f7ed7a3efce4731": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260814",
+  "hours": 5052
+ },
+ "batch_2892281568a62292fce12afb92392a0c": {
+  "vendor_id": "vendor_dc2746cb33e598bfc0a5d1c57eaa6fc1",
+  "date": "20260814",
+  "hours": 484
+ },
+ "batch_28d99912cc512adc26d4c4468d4d3662": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 5
+ },
+ "batch_2a41fd6baa7a08d289c4002e3b945d06": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 2
+ },
+ "batch_2a94a12a4bcb1a03db19747e6e08dc88": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 3
+ },
+ "batch_2bad76abff14529f5fe7678c274702c6": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 106
+ },
+ "batch_2be017e61be2bcc94436123eef06131b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 8
+ },
+ "batch_2c6c883df5c146c228ff8db43e327ae8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 23
+ },
+ "batch_2cb025d5fb87c0b84add563e2bc6ec0a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 115
+ },
+ "batch_2cf26d5ce9c6036424e4870f04332a86": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 57
+ },
+ "batch_2e2afbec974bf64519212dd9486ee0bc": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 4
+ },
+ "batch_2eb913431003b8eb7d6735eea2a5ff6e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 11
+ },
+ "batch_2f0f41295f9dbad84e40f22aac47bbb0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 4
+ },
+ "batch_2f33b029e2750138eb6179860dcc864d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 5
+ },
+ "batch_2f58c2f7ae06da2eac4538ba9118ca97": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 51
+ },
+ "batch_2f5a6ebaa620f6a547cb3ae9af63b230": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 1
+ },
+ "batch_2f5e0ab0a8c998f3015b255394f83b65": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_2f894ff5596e2697e4abf9929208bd3c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260926",
+  "hours": 4
+ },
+ "batch_2f8c4d679296f2c4a5a1b57fbe9b751e": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260810",
+  "hours": 989
+ },
+ "batch_2fb8c82c3754251163627fe2da4543e7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 13
+ },
+ "batch_301bcaed736fb7064de03a3b103bf8ca": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 58
+ },
+ "batch_308f34b36d2f2e838e652f1f43fd2a80": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 10
+ },
+ "batch_309e1503c28f4f0e9bf2f9b7ba8c49dc": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 499
+ },
+ "batch_3156d0ebd5cb835652590bd3a558b2b1": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260901",
+  "hours": 101
+ },
+ "batch_318e5324fe0cc929a15312b53bcb4a9e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260930",
+  "hours": 23
+ },
+ "batch_31fd652364a754ce6afefe3f6627263a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 13
+ },
+ "batch_32fffd5d1ca9acf7f7af33ed8aff550e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 15
+ },
+ "batch_332111a7139ec5339f58f49dc3cb813d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 95
+ },
+ "batch_3351d170c6fa3dc61f8a97bf643beac0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260930",
+  "hours": 6
+ },
+ "batch_33f0b013afa785bf98e97035e65ea805": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 106
+ },
+ "batch_3466c1b6426f1f9a7a9ed950f371391a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 29
+ },
+ "batch_348a4e26259cadefeee881c618371b55": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 40
+ },
+ "batch_34b2cb6734c4310aed1d051e85a4967a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_3597a17e6f5aabc14f6bc623931ed3e7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 43
+ },
+ "batch_35ca7a8f96c5b682de92b28e812c0fc0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 3
+ },
+ "batch_37efb900248fca929e62964442708225": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 94
+ },
+ "batch_385d66360c32ab0cd7fc63662935bf7e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 0
+ },
+ "batch_38b37902d09afabc52534dedf41fb5ef": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 5
+ },
+ "batch_38d79f28b08c090f6ee8d7da782a972f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_38e00a9ba8180c93cc96be0dbb8a6d82": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 145
+ },
+ "batch_38e21b560a1bc41f8812a4cf51469a68": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260904",
+  "hours": 3
+ },
+ "batch_39e8bb6ea5d17a843bf404d46645adb7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 129
+ },
+ "batch_3ad3269ade62daa53b1047c215296371": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260802",
+  "hours": 0
+ },
+ "batch_3b762d6a5a57b46724043b5639b7de6c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 30
+ },
+ "batch_3bbe0e5d3ea2fdecb02022978bf36f10": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 11
+ },
+ "batch_3be94c875560e5d733279d449b5ffce8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 18
+ },
+ "batch_3d05ef002c05b16066a02787cec2d636": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 6
+ },
+ "batch_3d29860e1bfb8a461fbaf2cecab3c424": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 139
+ },
+ "batch_3e5b648d4a0e48c458adaa2bfd41f402": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 63
+ },
+ "batch_3e838ad7b17afe80a478caa8c5566c6e": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 325
+ },
+ "batch_3e9ed465068a9c122052af6d63473bcd": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 4
+ },
+ "batch_3ed5eef85096c1e67cbbedf75c5e11ee": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 9
+ },
+ "batch_3fd6500d529d6c993c32de87a94d67d3": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 265
+ },
+ "batch_40ff0c7fc8eaaf58c7736ba0c83a6cfa": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 18
+ },
+ "batch_4249902a540079984bb517b20939cf9f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 61
+ },
+ "batch_42f4e7fedb63609c37fb8ce6f06deadc": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 73
+ },
+ "batch_435d589ef03e4b3de7fca9f267e80794": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260919",
+  "hours": 578
+ },
+ "batch_43b10053163e7acc61a2645649520114": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 6
+ },
+ "batch_43e5fc072666f989a59b8a7afcdf9096": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261015",
+  "hours": 8
+ },
+ "batch_442a00b2f005a2017a98baab1375a9e6": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 9
+ },
+ "batch_45af14bb2f4b5ffed160b704ccf9054a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 12
+ },
+ "batch_45f04937875897459884bee154ff5292": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 1078
+ },
+ "batch_46678f534023bb2483aae980dbd17eda": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260926",
+  "hours": 3
+ },
+ "batch_46e84e0448557f0f2ec4a6e87d464783": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 4
+ },
+ "batch_4763ec9e6977f6118f49e30ba84f773b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_4789bc1576eb4ffa2d9bab3dc1e5df3f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 286
+ },
+ "batch_482158a69622ba43b9668abe7b64828c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 10
+ },
+ "batch_498856e93b07b51bf56e4891f1d2de8a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 39
+ },
+ "batch_49908d74e51c52f5e798dccf3cde1dd1": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 15
+ },
+ "batch_49b9b661030240af0e5384a4d113e0e8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 4
+ },
+ "batch_4a1735427d9143347ff4545615494881": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 8
+ },
+ "batch_4a1d7d2f7e50fb864a8e593e56770fb4": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 57
+ },
+ "batch_4a763636c6dabe9553c3ece287309e48": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260929",
+  "hours": 15
+ },
+ "batch_4ae21db9e1322829c1dc5a59f52f437d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 131
+ },
+ "batch_4b04cd1be706be1dfa59399ac046f6c9": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261018",
+  "hours": 6
+ },
+ "batch_4ba66ea0b2739457138f54af81278259": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 18
+ },
+ "batch_4cf94de65295aedad985746c70e8c948": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260426",
+  "hours": 569
+ },
+ "batch_4d2ad60a35fcec56d1db860011ef6983": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260929",
+  "hours": 9
+ },
+ "batch_4e74e114b852093d769058d3293f1e6d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 144
+ },
+ "batch_4e90c37ca41ce48056800f9a8edcc8f8": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260816",
+  "hours": 14979
+ },
+ "batch_4ed6391968536fb0f41da529e1642d2c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 4
+ },
+ "batch_4fb10ab5aa5c0627aa12d89f57d7cb0d": {
+  "vendor_id": "vendor_dc2746cb33e598bfc0a5d1c57eaa6fc1",
+  "date": "20260908",
+  "hours": 364
+ },
+ "batch_5025d6e7cfac29c57d752b1ee8dd18cc": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 8
+ },
+ "batch_503b520604ec642905356ec5f6363e92": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 2
+ },
+ "batch_5058b97010827c4e032a7ff84ffccd6e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 4
+ },
+ "batch_515fd6145fe0500a5a49dbc85c53b21e": {
+  "vendor_id": "vendor_dc2746cb33e598bfc0a5d1c57eaa6fc1",
+  "date": "20260905",
+  "hours": 82
+ },
+ "batch_519926b8436d1ff66ee05e1196305628": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 1251
+ },
+ "batch_5261123d2031760c1b4801663280d5e0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 37
+ },
+ "batch_5289fdffd7dc28a0ee8df6aaa270bf55": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 2
+ },
+ "batch_548d2652a19ec9472e47a9dba8831485": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261015",
+  "hours": 2
+ },
+ "batch_5502572b61392cd08460663290be52b3": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 13
+ },
+ "batch_556a6786de27c38c3d70348615378769": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 36
+ },
+ "batch_55db5df028074ae5373c285ca4f22b04": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 5
+ },
+ "batch_563ea2414e0758e65a70deea1287bf8d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 16
+ },
+ "batch_566bfb155e5a9fc5f6380f56d2b65512": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 60
+ },
+ "batch_56889e7af5de9a25ce23589894f04c88": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260811",
+  "hours": 26
+ },
+ "batch_568c13431b7317712a76d526000b8dc7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 6
+ },
+ "batch_569bf25b7185b3077de3a90acdf15ddb": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 499
+ },
+ "batch_56c35a4eca73e8aff6e36c2ba2af97ae": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 0
+ },
+ "batch_5737ee01e50bab06823b247ec4e78bc2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 10
+ },
+ "batch_575f9384a73309f03cfdc8a65fffdb9f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 108
+ },
+ "batch_57b22cb1408980e0911b22301e30207b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260812",
+  "hours": 10
+ },
+ "batch_5887e0d7e5e3ccbb335eb1b34652c389": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 8
+ },
+ "batch_5a99ad4f943c09485afe8fd80b6c7168": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 1
+ },
+ "batch_5b7831a06e9bfa44cdb8271b06030806": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260904",
+  "hours": 1466
+ },
+ "batch_5bda7a68d78e317a72b903343066247c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 31
+ },
+ "batch_5c073494ce93c0ab0a8683ddcdb8dfb1": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 131
+ },
+ "batch_5c09517ae5f0af253512e454f4c6ed47": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 15
+ },
+ "batch_5d304917718dcca8fd857d3fc2d28659": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 79
+ },
+ "batch_5e2433d0584d2fcf31c83cf9e0dff2de": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 154
+ },
+ "batch_5e6ecaf892019828fc23cb99adaa4201": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 334
+ },
+ "batch_5ed085aa0fc0c32531bb7200aca0b6b2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 4
+ },
+ "batch_5ed7baa1e7ead53690c4c5db94c4a1e0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 11
+ },
+ "batch_5efcdf112c9c3010fae000b2c85652dd": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 120
+ },
+ "batch_5f353557a9b53c7f71ec4aaefacf2868": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260930",
+  "hours": 14
+ },
+ "batch_5f386eea14c0c08fa2b5c58989dd0a03": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260919",
+  "hours": 761
+ },
+ "batch_60546111f61154cf186f5734a8b9c3a8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260929",
+  "hours": 13
+ },
+ "batch_60c0114a14c587238158f481ba40dd34": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260817",
+  "hours": 38
+ },
+ "batch_613a92ba6b93ec946968b25fcfcf8eca": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 141
+ },
+ "batch_61bd9c2e8592f5072c4796658dea4aea": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 1
+ },
+ "batch_629571ba7b0a8ca06920885c7ce2f55d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 4
+ },
+ "batch_62ad4fa58c6dc3027e88ae13b48f79eb": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260929",
+  "hours": 19
+ },
+ "batch_62e890c39b9c628077617df36e1a5753": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 49
+ },
+ "batch_6315a661c6f198ef1e5f8cbbb20a806a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 15
+ },
+ "batch_63d1c9abcb216cfa8aaac8b33c5ef329": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 30
+ },
+ "batch_657b69c2e07c2a76cce9642e3625d804": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 4
+ },
+ "batch_659d4e567eb87b5cf4281f4974263f04": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 30
+ },
+ "batch_65bd1d5322fb44ac917544341fcc485e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 89
+ },
+ "batch_662555ac12e372faf7312cda30cbcc3d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 1
+ },
+ "batch_66c5163790204ca28a907561ad34ec3a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 8
+ },
+ "batch_689771f3f4dc6c6d4a48e13ddc55e973": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 0
+ },
+ "batch_6a19c1ebdd0710026c1ba5f27b6ca328": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 33
+ },
+ "batch_6a646cb18430e87ea909769a46bcd23a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 7
+ },
+ "batch_6ab36df371c389577feeeeb1855bf097": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260930",
+  "hours": 14
+ },
+ "batch_6adec6ec54cbb8da0d5f755cbf8ade7f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260814",
+  "hours": 96
+ },
+ "batch_6ae8389388c0d9d99cc3b311f8ff91cf": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260926",
+  "hours": 3
+ },
+ "batch_6b4a0b63fc0df99271082accf4b35d85": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 4
+ },
+ "batch_6b68e4a65c7b6b03ec525755a016fd5d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 261
+ },
+ "batch_6b9b39bc15c069414bc4715213fc0c1f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_6c1ad98df0cd1ed6599fa7ad9fed978c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 37
+ },
+ "batch_6c32d5368de6b4d933656e7dc93d40c1": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 15
+ },
+ "batch_6c6a4055086c7bd6bfe7b3bf5324517b": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 1253
+ },
+ "batch_6c8bfa05dccd08594d61889f64e94168": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 27
+ },
+ "batch_6cbbaefcdc3f4287085fbae9ec2c83a1": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 11
+ },
+ "batch_6ceddb492e7eabcd53b1e5d9e77e7aad": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 21
+ },
+ "batch_6d172e30a2f5a5ef885a44f9121547ce": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 95
+ },
+ "batch_6d17c6496873dfc9750b921921014602": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_6d4af44a3125b89cd1ac0147cad850c6": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 10
+ },
+ "batch_6ddb81203068179bcd7e53c42e9dcef3": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 4
+ },
+ "batch_6e69d8e8a1cfc88efae44717fa6ba4fa": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 18
+ },
+ "batch_6f409b4d5783304a2144e89d4bf84fbe": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_6f451a6439b59ed178db8081e3832f74": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 8
+ },
+ "batch_6fd93f3dfff67cf04280a89fe9c1adfb": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260929",
+  "hours": 10
+ },
+ "batch_70638bb09ca474980c07dd1b5bb0a0fe": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 12
+ },
+ "batch_70e8c28809ad57d168a79afdae2f338b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 1
+ },
+ "batch_7142a1eb14b160eda3a5ec68d394ab4f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 129
+ },
+ "batch_719e51d7094a8d6b1640d85b9affcd03": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 48
+ },
+ "batch_71bc23e62ecac69010c25a4ebdff2924": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 29
+ },
+ "batch_71ebfe4391040e6ce4890fb4f2988249": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 12
+ },
+ "batch_733087e7eb09552994f1c34c9486dd7b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 1
+ },
+ "batch_7332248b2dbcbc316519edf569c3a981": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 204
+ },
+ "batch_733a92607025b7d7d8c4933c18eb5fc5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 11
+ },
+ "batch_738746e6268eb2f6538e85f882ad7275": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 9
+ },
+ "batch_739bd51ebf79b4f32510028da51fe340": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 148
+ },
+ "batch_73eeaa028077199aff037ce6a9169e42": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 5
+ },
+ "batch_74182d32cad7bbb54097f78ade3d4e28": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 10
+ },
+ "batch_7499843de937d5a6f31f5e4da5547db4": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 0
+ },
+ "batch_753e288b8e3a80e0603a734cb8ba70a2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 22
+ },
+ "batch_75449c6d761707b2a07005bafea9edec": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 229
+ },
+ "batch_75cba1940c870960bd63e88098430e1b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 8
+ },
+ "batch_76339dd33a16c34630412d3f789caddd": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 13
+ },
+ "batch_7651f03cc4d5f44f0d917feab8455802": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260816",
+  "hours": 1504
+ },
+ "batch_77598edd417f87e779ab0ba764aca372": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 2
+ },
+ "batch_77c889e1c54ec40652b44b4bbe67c2e8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 15
+ },
+ "batch_77d8cd518264ef70f38dc81502cfac88": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260904",
+  "hours": 3
+ },
+ "batch_78229c79c9bba2767b86e5b92cb986c9": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 148
+ },
+ "batch_783eb6e985551f788baf6f87ba2e6a32": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 30
+ },
+ "batch_78cdb175fbd3ef81729269ac858e5d74": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 62
+ },
+ "batch_798a7ae2012e8d1c9923eb3d89df0367": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 9
+ },
+ "batch_7a3b220222281b2db90f3f2ef53e852a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 4
+ },
+ "batch_7b8713f8c51f3b66cc5579203ceba7c9": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 49
+ },
+ "batch_7b8e48340834554f620b5874b23c9e0e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 52
+ },
+ "batch_7bcb56df04f0a0eb0df443361690349e": {
+  "vendor_id": "vendor_dc2746cb33e598bfc0a5d1c57eaa6fc1",
+  "date": "20260828",
+  "hours": 792
+ },
+ "batch_7dfdf25819d739666d69fbcf3b1cba81": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 265
+ },
+ "batch_7e406ef6b0e167d05e6d849ff984b12d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 109
+ },
+ "batch_7e713eee45677c9dc86642473722b518": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 5
+ },
+ "batch_7ed82aad925eabccb20408aed7544d53": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 59
+ },
+ "batch_7fb12db356fa703d152b640c9d30e0b4": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 114
+ },
+ "batch_7feeb9c9c74f4fd83c7ea05a4f05062d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 10
+ },
+ "batch_8007a22e2a7e963a9256063984f3eeea": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260816",
+  "hours": 97
+ },
+ "batch_80f308e8dfdda5839d2a71885e781677": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 16
+ },
+ "batch_80f7f630b9d3a227f8a6556c456f6261": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260814",
+  "hours": 166
+ },
+ "batch_8182017c84b0d219a43d3a0793f97741": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 37
+ },
+ "batch_81c6671c89e38a045e203b8118dd78d8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 10
+ },
+ "batch_82100e88da2b007a667caa98be970a36": {
+  "vendor_id": "vendor_dc2746cb33e598bfc0a5d1c57eaa6fc1",
+  "date": "20260907",
+  "hours": 1206
+ },
+ "batch_834ae74fad39d424e85e30e721535950": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 3
+ },
+ "batch_83fd38b4ad83a9f7b9e952c09d5b5385": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 2
+ },
+ "batch_8437d5545ad6dd25fcf4b82a2c06cca2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 3
+ },
+ "batch_848ef1eb05e255c28ab3afc751841577": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 7
+ },
+ "batch_84b422c81a785e02e03384716aebee0e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 184
+ },
+ "batch_84bfad47c4be235dbbaeaf42d2415637": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 1122
+ },
+ "batch_84e8769ac50a2599683d769a574e4870": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 21
+ },
+ "batch_8521ae9916b49ca9888d0973787cf00f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 78
+ },
+ "batch_853dcf7bf7a8e9b0d2c64d7423692198": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 1
+ },
+ "batch_85537ff59cf341bf4a9c1ad4c17901ff": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 62
+ },
+ "batch_8695fa0982289487d10aed54e1e6687a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 152
+ },
+ "batch_86e20191ef0a3671216b12e67f6f2385": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 14
+ },
+ "batch_86e5bf2080b21900e5a0318657e6ef3f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 65
+ },
+ "batch_870e59fe528df994481580af79358142": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 14
+ },
+ "batch_872203fad5fa8ff5e7c7acfc5ce00d51": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 13
+ },
+ "batch_87b532113861aaa37aa7e65dd3a5fc7e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 42
+ },
+ "batch_8867a7d3d5aae503a5fab654c9087caa": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 12
+ },
+ "batch_8879bf55ba1eb6045a9ac70a4747de02": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260817",
+  "hours": 36
+ },
+ "batch_88a28c8b854b7174630f77803e921583": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 53
+ },
+ "batch_88c2993b6d7ade1cddb8aa8d114e7b26": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 10
+ },
+ "batch_88c2e415c126169989f77b59f847c164": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 5
+ },
+ "batch_8a197f54fdbc0135d6f52f12b1d8b601": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260830",
+  "hours": 5583
+ },
+ "batch_8a9a956975c9aeca200c5e283d9a025e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 13
+ },
+ "batch_8bcd44f9f1d9df791d9741a036e2209b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 7
+ },
+ "batch_8be02a2dc3e138c81600eafed9ef7dca": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 1
+ },
+ "batch_8cfb917c9bc3b42a902f1419ef2b270f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 43
+ },
+ "batch_8d56311a9f66dcd7cbc0de9bc489dd1b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 61
+ },
+ "batch_8d99bd5cfbaa54be4ed5d46ea38fd093": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 42
+ },
+ "batch_8e85fe992f9e42146e33c72b6797a9dd": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 4
+ },
+ "batch_8ed6472cb96afcc00a8be4783cf6697b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 22
+ },
+ "batch_8fb8d1b45c04b241f7e7f9782cf6b3c5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 6
+ },
+ "batch_910b7047451d6436abdd464f3169c2e6": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 24
+ },
+ "batch_91931566443fe996f9df79591dc894ad": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 13
+ },
+ "batch_92e6c5426fa5d3718a165448be100428": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260904",
+  "hours": 10
+ },
+ "batch_93be540a28dd78e1a3efd6ad8f929a41": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 58
+ },
+ "batch_943a7055bbd850952dc6d3cfdbfc47a5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 25
+ },
+ "batch_94bd75ee0152befb73cfc1c9363ad920": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 99
+ },
+ "batch_9526d1fe819bb08d225a2e8f86ac0ddf": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 14
+ },
+ "batch_95736f9dff7d0ec43671ad353a1fcc18": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 4
+ },
+ "batch_957bac7265f78ddff094d747c80669d0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 25
+ },
+ "batch_963312b345255240fd974047e91b3cc2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 0
+ },
+ "batch_965a651ea0b50843f497cae4e62105ea": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260814",
+  "hours": 5
+ },
+ "batch_971ef059428715ff4bd1ed952fcf860f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 90
+ },
+ "batch_97895caad5c8f0a636fce70c0bb33d99": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 6
+ },
+ "batch_9800bf7e304580bc35402d8be9932a8f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 4
+ },
+ "batch_98631ed68847069e58d3fc130bc80238": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 12
+ },
+ "batch_98805321ad14d963a0c54e6fb93f56de": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 234
+ },
+ "batch_98c70b1ad0725a3ade464740c847f593": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 10
+ },
+ "batch_98ee994a3e6b154989928cfe1fddd77d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 12
+ },
+ "batch_98fdf4f0460a946565b5c8ddbd518608": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 14
+ },
+ "batch_9956da2ad32855a1fec1ff25107edffe": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 15
+ },
+ "batch_998997d0585f57d6b9cd9b3f5e8d49a3": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 45
+ },
+ "batch_99b8f1d51455bfdad8b8e8f8bb8479e0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 13
+ },
+ "batch_9abb45bbd53b54441b4ea5d841acac11": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 136
+ },
+ "batch_9bb50c70cb95d543fa277925418dcae7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 23
+ },
+ "batch_9bc24cb814ba9d88951c5b867ff97e65": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 0
+ },
+ "batch_9c89c8967217390909af03c0ba985fb7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 16
+ },
+ "batch_9ca57c486d9b9ef81da25e4d30f9f308": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 21
+ },
+ "batch_9d4116fb14d614a40a300572c4f90c0d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 9
+ },
+ "batch_9db1d643d4f6ecb7c33a07025c4e655b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 21
+ },
+ "batch_9e8a2188ed1d897fa41e8fa27cdb761d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 4
+ },
+ "batch_9f99f59f49ac1f40e44846dd72d5da14": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 23
+ },
+ "batch_9fecca58c243ef6352fb7a67b6e5f2aa": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261015",
+  "hours": 8
+ },
+ "batch_a003359dea1b7d5f0a6f9eb662279280": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 132
+ },
+ "batch_a03acce68a580bb95d070b6e354e4126": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 0
+ },
+ "batch_a0b48304554533bf65cb8168af187596": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_a0e525c80fc34eaf874123d2c40d0b96": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 499
+ },
+ "batch_a10a020bb3c3a302f567ec886fd033bd": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 120
+ },
+ "batch_a21b48165c548d8a455e0eedf80858b9": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 499
+ },
+ "batch_a230213656d20a94d0c5180ac77d6393": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 7
+ },
+ "batch_a28f649328648d3acd29b92cfc6764df": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260926",
+  "hours": 5
+ },
+ "batch_a356174876b5eb7daf7689739e5ed2cb": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 8
+ },
+ "batch_a3c955831bb610a8ae26c5390bbc783e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 15
+ },
+ "batch_a429bbe87c7458e4eb19b66368aa1b1c": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260802",
+  "hours": 3114
+ },
+ "batch_a44dfc6c5c3cf41e8f67c61ac1dbc4e6": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 15
+ },
+ "batch_a50dc30adfaf916883e4a8ca91509e6e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261015",
+  "hours": 7
+ },
+ "batch_a5de2266d02708d647886687a1321650": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 19
+ },
+ "batch_a6658f37e3368b28d72be89efa76aefd": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 2
+ },
+ "batch_a704cb0ddfe9bf9ddb06cec1696fc995": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 119
+ },
+ "batch_a71ebfcdc155a8cf519a0cc11e260e3f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 5
+ },
+ "batch_a80cd812d2f5860a4bc3bbec63c2fec1": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 7
+ },
+ "batch_a90510dd6b20676c87ba072d24808730": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260814",
+  "hours": 24
+ },
+ "batch_ab818d04965a74f463967f33f094df35": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 99
+ },
+ "batch_ab976691f09863b48422e59700c8786b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 111
+ },
+ "batch_ac65320947657be5c60dba968d92191f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260904",
+  "hours": 18
+ },
+ "batch_ac75f7b0f81266b083335e2dd8fcca73": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 32
+ },
+ "batch_ac824f58649d675af6f6e708ca82ba9f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 15
+ },
+ "batch_ad343ea987a94b330f0dff20de9f6313": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 66
+ },
+ "batch_af1734859febe6f868757e14b9c5952b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 41
+ },
+ "batch_af19328b73e2dcf34840b63c06d23581": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 34
+ },
+ "batch_b0004adef0b4b11012dec6d88f34c7fc": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260930",
+  "hours": 9
+ },
+ "batch_b15e80984d3c9e46cc5c5115053f77a8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 24
+ },
+ "batch_b19862d98175befe2845150999899e62": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_b1aff62c6045a71c37c9280b52bd79fb": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 35
+ },
+ "batch_b1d2a739add6b7545da15e44464dc25b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260817",
+  "hours": 42
+ },
+ "batch_b283a45880ded055466c9e6de702eb1f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261018",
+  "hours": 18
+ },
+ "batch_b2f975a4ba78deaaba49ff3f984922c4": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 6
+ },
+ "batch_b300254ded0502978bb03f61649bf276": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260825",
+  "hours": 922
+ },
+ "batch_b3c6b3e7bf6e21cca2387b2e146f6f9c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 1
+ },
+ "batch_b53c1417bf27a17e3d4e5c969814cc1a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 31
+ },
+ "batch_b56d0a30f3e0d0bfcb4ae8d25dd095c5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 27
+ },
+ "batch_b5d56df1da07ccad99a23247329c62a5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 4
+ },
+ "batch_b5e6f9b7dc8f1dc98eaafaa8e2df4902": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 17
+ },
+ "batch_b6fbad286b7d614c2a00b02809275eac": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260813",
+  "hours": 31
+ },
+ "batch_b792409cd35755be03ff860a8c6df667": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 211
+ },
+ "batch_b7a7df4fe99aef57d83cf198e2772005": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260810",
+  "hours": 5223
+ },
+ "batch_b7c61b41cea88f23c795ee2af5f29c9f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 67
+ },
+ "batch_b87560857111ac148d72702108d7e991": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 102
+ },
+ "batch_b8f83e2f9aa32ad4d84c7653d35ef5aa": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 113
+ },
+ "batch_b9070ff8310b11a1c023f35cb9349b82": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 0
+ },
+ "batch_b99c5f6445651f515673dfba82dbd08b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 44
+ },
+ "batch_bb38416a04fdb47d0bbe09e478877a97": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 35
+ },
+ "batch_bba3e636353d8e6ca455b1e2361b32ed": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 4
+ },
+ "batch_bbe1f06da9381b0a275bbdc0ac296b1b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 3
+ },
+ "batch_bbef5102253455547184a1113e8eca3b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 270
+ },
+ "batch_bbfc90ae615cc9bb97f03f5366e268e2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 154
+ },
+ "batch_bd67f494bde9385850234f9f47172118": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 66
+ },
+ "batch_bd88acacff8ba8b649ca2e30cc6ce9ec": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 79
+ },
+ "batch_be394ad187bd27f46bbeae074e077119": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 3
+ },
+ "batch_befa5da39debd9890c2333247e293eca": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 42
+ },
+ "batch_beff4bb4ffdf524e3ef22d7ea3db9709": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 43
+ },
+ "batch_c064aeadc91e2f396fd7e6552219c008": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 28
+ },
+ "batch_c1af0cd12a6edea94bd31163241c59cf": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 30
+ },
+ "batch_c26e4db625eb6a11be0fb4c61b7641ff": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 16
+ },
+ "batch_c50086b2f35705e4fe6b33793186d84c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 62
+ },
+ "batch_c56852590a058969ac689e1640232aec": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 79
+ },
+ "batch_c5cc564d1c104804e6fd2609482ed683": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260816",
+  "hours": 4
+ },
+ "batch_c6283d68d80916e0be05e96c111e0f2e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 2
+ },
+ "batch_c7058427fe54e528b1e3f593378a099d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 86
+ },
+ "batch_c71e1dbf8ed2c08195ac7da9e030d337": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 13
+ },
+ "batch_c7ad15dce9d8401af9c3066f46b917f8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 4
+ },
+ "batch_c853f49831bdde3a2fd2d9ee3cad52b1": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 243
+ },
+ "batch_c87d61fdf8ae95c42122ae08cd7a631e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_c93e34477efbe27e54042c60895ed8c0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 5
+ },
+ "batch_c9b6d46835911bf81aa729a7643f7b28": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 13
+ },
+ "batch_c9cd658c6bad00580a1b1ed6f7b5841c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 250
+ },
+ "batch_ca1ec87305d37ec160fe894172d93e92": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 15
+ },
+ "batch_ca2b988ca3e87ee2b85fed04c81eb1ac": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 249
+ },
+ "batch_ca67dc8cec0e120aa8d50c95b5fadec2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 0
+ },
+ "batch_caa48ea40c0c030ab431ac3010397072": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 145
+ },
+ "batch_caf223743d423b1d0a14506193912555": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 145
+ },
+ "batch_cb085129798db34657a80c06af123aa1": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 499
+ },
+ "batch_cb1a4f5d36e39bdc3561c1ac4dc5b39f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 5
+ },
+ "batch_cb2ec94818bb7782695b2f8ee3557c51": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 1118
+ },
+ "batch_cb99b7230f7db6039cdd4b4078b2609e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 3
+ },
+ "batch_cc48832fdf8e158ce0a9bcbd7de4ca59": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260813",
+  "hours": 6
+ },
+ "batch_ccc51277c2820cfa74f1853f3cef1cbb": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 3
+ },
+ "batch_cd26318c4879abdf0776d0f15242d16b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 4
+ },
+ "batch_cd416eabd5f815102658ceca84d58d37": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 2
+ },
+ "batch_cd57386790aa3b176cb50c88561524e2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 22
+ },
+ "batch_cd5b415834b6fd6bac7b85e6e6da36d5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 0
+ },
+ "batch_cd8043fc38aaea5de63a7d3666fbd2fe": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 1
+ },
+ "batch_cd8edae201535641211ce15edcf04f4f": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 374
+ },
+ "batch_cda0ecde1a6fbb2e9e3de4c1df1b2235": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 9
+ },
+ "batch_cdb292daf0685626309fb6ca2653eb95": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 0
+ },
+ "batch_cdf746fb43b0c9f8587ee1278a580564": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 10
+ },
+ "batch_ce2b5ac4b90f69d3c9da5e98fff3c11f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 21
+ },
+ "batch_cf12be968ef324ea6bb6ce8990bfb989": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 10
+ },
+ "batch_cf434c70fb0a96b55e7f4832936013ab": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 37
+ },
+ "batch_d03aa38341426bdc4b21a91e86e905ff": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 5
+ },
+ "batch_d08ea5a918cbb8ddc356fa7306f889dd": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 64
+ },
+ "batch_d16d477264742dca2f0b71f28d15a225": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 12
+ },
+ "batch_d178e95a7be8ee14e5ef42809842d39f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 1
+ },
+ "batch_d1d6dff075b322ad9a33a8fae24cb546": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 15
+ },
+ "batch_d200dc3cf0a1ea4a77a56b1255009c9f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 5
+ },
+ "batch_d2531b40c8daf0b148f74820b1694d28": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 17
+ },
+ "batch_d2cc2b95ac5580b078211d09e9ff5e37": {
+  "vendor_id": "vendor_dc2746cb33e598bfc0a5d1c57eaa6fc1",
+  "date": "20260828",
+  "hours": 326
+ },
+ "batch_d3c3976faa902b0fc886a953c79f56dd": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 2
+ },
+ "batch_d47189ccde4f50d19dfedf8bff05e300": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 19
+ },
+ "batch_d4f3041628d40be459687fe3469c09e5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 4
+ },
+ "batch_d570bbb82f5cd52a8bb3d3932815ebb6": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 112
+ },
+ "batch_d589c47ac834cd2d33d6f04e74c79196": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 61
+ },
+ "batch_d5d14db2ded92c9431222f6b54cb995e": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 1252
+ },
+ "batch_d602b2b752d46552b42ec1fcf25c2c86": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 12
+ },
+ "batch_d620d8589b3813e894aeb5048d3ae4b4": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 13
+ },
+ "batch_d6529ea167efabbf75fcab6631e829f1": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260831",
+  "hours": 272
+ },
+ "batch_d70b2fdd46a032477a6254eda920b1cc": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 45
+ },
+ "batch_d74585dde36d98d08e820094c44ac869": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260930",
+  "hours": 11
+ },
+ "batch_d88e5fd6bee1cd6ffb7d6bf8031998bb": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 9
+ },
+ "batch_d8968b01c282877df7265e5eed2be776": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 132
+ },
+ "batch_d93d44a6e0bd6a54297a263ff964a12b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260904",
+  "hours": 3
+ },
+ "batch_d9b1554f9f97be00353237e88b745c78": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 211
+ },
+ "batch_da3264e647a0eba0c473faa406d1fee6": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 10
+ },
+ "batch_da47835f88bdfc2ad52834a39d5c9c2a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 5
+ },
+ "batch_da754a588deb8925aa33702fa7810f3f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260904",
+  "hours": 1
+ },
+ "batch_da9d5373631bcac628daf1032866d008": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 231
+ },
+ "batch_dab595230e15899f3a92718bc060ce13": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 438
+ },
+ "batch_dc0708fa431591e4cd91392a8eec913a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260910",
+  "hours": 7
+ },
+ "batch_dc26d204fb83e2d54d7430f9bf70aca0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 190
+ },
+ "batch_dcc78c74066f740ce855d5b56bcf9131": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 20
+ },
+ "batch_dd7232c9c681ad3f717655b4bbb52c53": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 176
+ },
+ "batch_dea6fab353be924a9adf43a71d3ec719": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 28
+ },
+ "batch_deb3171a538965607d0ce4a440c0a70d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 44
+ },
+ "batch_dfabd3cc74ea911e166ec4d5d5854472": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20260719",
+  "hours": 4144
+ },
+ "batch_dfe04d7c42730cb45214342a01d6221a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 61
+ },
+ "batch_e07529723fd8b374287809bb18bb50af": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260905",
+  "hours": 12
+ },
+ "batch_e0c513c7b19de3c2f3dd8c1d67050e53": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 2
+ },
+ "batch_e10b599c62f0a19c27cd0e03d2ae2323": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260930",
+  "hours": 9
+ },
+ "batch_e13278f48a69b0540c14a48b887e663d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 16
+ },
+ "batch_e15da6605c86a62fbc6efb1619ef7829": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 10
+ },
+ "batch_e176828065e0b20d6e16785a19e0186e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 2
+ },
+ "batch_e306b7fc9c240025524129e1bff911b7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 29
+ },
+ "batch_e36774367cbd90e249e948a1eb9c0999": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 19
+ },
+ "batch_e459fdcd29c4843d4c51856b4d96d5f7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260930",
+  "hours": 0
+ },
+ "batch_e47168463379d4d59c73b59685782859": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 34
+ },
+ "batch_e6169aef144b929fdaffdbf9cdd273d6": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 10
+ },
+ "batch_e66a9df9929ae63d549a474324db97d9": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 13
+ },
+ "batch_e707f75670428d43b4fa7444bfce17d8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 28
+ },
+ "batch_e71d2fe3d8b87b6ed0109477cd0e3f0e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 272
+ },
+ "batch_e762c3e0905d92da29cea5c0d685790d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 7
+ },
+ "batch_e7d290df42afb6fc00dbd3a31ae5c427": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 80
+ },
+ "batch_e805121a6208d7876c7b6404d9fdee44": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260813",
+  "hours": 4320
+ },
+ "batch_e8209647ce1020054e5efbd6f5f5059a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 136
+ },
+ "batch_e839b692b8a882c923de879c67c1f7b6": {
+  "vendor_id": "vendor_dc2746cb33e598bfc0a5d1c57eaa6fc1",
+  "date": "20260908",
+  "hours": 784
+ },
+ "batch_e8d5193c57c0ae504221452ecea7b01e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 58
+ },
+ "batch_ea34045c16397fb0882abcb503db11ca": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 39
+ },
+ "batch_ea55da7733a273e3af85ab5821c9839f": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 25
+ },
+ "batch_ec2dbe076006ae8ce2a44c5c25b11e22": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260929",
+  "hours": 11
+ },
+ "batch_ec2fba9689732c2ea2fdf348b4100a91": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_ec618dfe145ad67de87106c4d3b1936d": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260821",
+  "hours": 1045
+ },
+ "batch_ec6454dc25e914279fe908b68d1cb1ab": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 10
+ },
+ "batch_ec796ffa450d68a44a528c66e4e50119": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260829",
+  "hours": 51
+ },
+ "batch_ec9c1967906b53e3201caea7bf29d7c0": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 9
+ },
+ "batch_ec9efc00a8be30dbd58974de6ab42789": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 12
+ },
+ "batch_ece9f408c177b94b6bd0dd2b689523ad": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 78
+ },
+ "batch_ecf496395856fa84507fa7f5a68d4829": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 20
+ },
+ "batch_ecf57dea7a5db758745e00aa7eca297d": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 4
+ },
+ "batch_ed9884c30cdbe989b9024b627b0d9d80": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260928",
+  "hours": 499
+ },
+ "batch_eda42dfdbb4b050f1a7cd83761eb68b5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 36
+ },
+ "batch_edab5f91cd2959337bc5dc28a6e2ae57": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260927",
+  "hours": 11
+ },
+ "batch_ede7d1d1d842f7e48dec793bb7184239": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260721",
+  "hours": 14
+ },
+ "batch_ee7ee597fa98bd5c4aee8ef2d7617057": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 20
+ },
+ "batch_ef035a8844d713125c812e17ae53a8bc": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 6
+ },
+ "batch_ef50c4e5eda9bfe824ae1edb2675329e": {
+  "vendor_id": "vendor_22310db846ad639f6ab637c3b7068fa1",
+  "date": "20261013",
+  "hours": 324
+ },
+ "batch_ef52437fa0ae06e9630273202cc6f6f4": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 6
+ },
+ "batch_ef7b88ec098a501aee703387b3a61262": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 36
+ },
+ "batch_efabf13fd81c7434815e00e2af15b42e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260928",
+  "hours": 7
+ },
+ "batch_efd3487fcc6cb8cbbf9619e3459dd647": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260828",
+  "hours": 12
+ },
+ "batch_f066d56828560fe03cc9ed78c4b670ec": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260810",
+  "hours": 69
+ },
+ "batch_f0f3bb6dfcd1b59250b390b11d99b1d7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 143
+ },
+ "batch_f288a8e829734a4a20ada16a3b14f8d7": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 330
+ },
+ "batch_f2a1e23d82fd7f6c6a455e0986604a3a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260903",
+  "hours": 301
+ },
+ "batch_f331e63e4b08dc4bc615f1261226fc2c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 7
+ },
+ "batch_f357161cc23547adfdf166ce0ec9e49a": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 14
+ },
+ "batch_f375595c2741e884dba8a939e00451b2": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260826",
+  "hours": 15
+ },
+ "batch_f3daf5bece9a8a67268ff5731de98893": {
+  "vendor_id": "vendor_d0d4ed553c3357ed4c5a25627fec32df",
+  "date": "20260827",
+  "hours": 359
+ },
+ "batch_f4047841f504e927c1c7403eb380fe3c": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 90
+ },
+ "batch_f465884b8a52eeab9fe60e9d5a8efde5": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260907",
+  "hours": 18
+ },
+ "batch_f477c92f2c98649b3c31b0fe41ab0ff8": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 134
+ },
+ "batch_f4fb5ddda1910365593acdc2563dfce4": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 12
+ },
+ "batch_f59a8f88bb794e7d6e34180d2913d7ff": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 6
+ },
+ "batch_f60e0881729b74fe5a1f9fe8f615f98e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261016",
+  "hours": 3
+ },
+ "batch_f64f8d7dc681aad4b9cc834f716b2a08": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260819",
+  "hours": 56
+ },
+ "batch_f6b409fda8abae214c04ccb7f4658db9": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 211
+ },
+ "batch_f71145fe59cf959f111e5bd0e9039b8e": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260908",
+  "hours": 21
+ },
+ "batch_f81755b66335ba86c4d6e782e3e83c97": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260831",
+  "hours": 253
+ },
+ "batch_f842cbadff82c9cd5fad5703ea54bf26": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 159
+ },
+ "batch_f88b497177f71a457cefabb9a07b73b4": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260909",
+  "hours": 34
+ },
+ "batch_f8f7b01442e879dc5f6ad359c2bafc37": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260823",
+  "hours": 37
+ },
+ "batch_f9e151379c9827bc70e603ae6aa9c6d3": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260827",
+  "hours": 13
+ },
+ "batch_fa8885a0d98d4baa73c2b95f4f3e1344": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260816",
+  "hours": 28
+ },
+ "batch_fa89c90541db55df07ee27f1ed85d750": {
+  "vendor_id": "vendor_dc2746cb33e598bfc0a5d1c57eaa6fc1",
+  "date": "20260908",
+  "hours": 274
+ },
+ "batch_fa9092a4f30bb78c7e8a07f9c74d7136": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260814",
+  "hours": 6
+ },
+ "batch_fb45ca83aa5b9b9ad1165dbd50088b92": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260821",
+  "hours": 55
+ },
+ "batch_fe58ca9640baa4076cc278f188da469b": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260901",
+  "hours": 41
+ },
+ "batch_fe7fbeac6cd9dfcf03453f3a43a45afb": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 31
+ },
+ "batch_fe84478f3fea2a59ba11d6c3992bf181": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20260825",
+  "hours": 35
+ },
+ "batch_fe9f4d5a8e08999e930cd40fedfc6889": {
+  "vendor_id": "vendor_ee4c2f1e8a8c7b31e5903881ac5a000d",
+  "date": "20261017",
+  "hours": 3
+ }
+}
