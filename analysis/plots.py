@@ -52,7 +52,7 @@ def bar_sweep(size="blog"):
     fig, ax = pk.figure(size, title="At 0.5 it doubts four in ten correct labels",
                         subtitle="Share of labels flagged as the bar on P(\"not fully correct\") rises, "
                                  "200 Human-1M segments, Gemini Decision 2",
-                        note="Source: results/raw/label-2026-12-13/E1.jsonl (analysis/plots.py)")  # fmt: skip
+                        note="Source: 200 Human-1M segments, five labels each (companion repo)")  # fmt: skip
     pk.style_axes(ax, "Labels flagged", "Bar on P(\"not fully correct\")", yfmt="{:.0%}", xfmt="{:.2f}")
     ax.set_xlim(0.49, 1.0)
     ax.set_ylim(0, 1.0)
@@ -96,7 +96,7 @@ def catch_by_type(size="blog"):
     fig, ax = pk.figure(size, title="Missing actions need the clip; wrong verbs barely do",
                         subtitle="Share of wrong labels flagged at the bar where 9 in 10 correct labels pass, "
                                  "200 segments per kind, Gemini Decision 2",
-                        note="Source: results/lr_headline.tsv (cross-fitted bar; E1 with the clip, E2b label text only)")  # fmt: skip
+                        note="Source: 200 Human-1M segments, five labels each (companion repo)")  # fmt: skip
     pk.style_axes(ax, "Wrong labels flagged", yfmt="{:.0%}")
     pk.category_axis(ax, [TYPE_NAMES[k] for k in types])
     ax.set_ylim(0, 0.85)
