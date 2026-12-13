@@ -14,6 +14,7 @@ ap.add_argument("--tag", required=True)
 ap.add_argument("--configs", default="d2:low,d2:medium,d2:high,d1:default")
 ap.add_argument("--workers", type=int, default=6)
 ap.add_argument("--n", type=int, default=0)
+ap.add_argument("--alone", action="store_true", help="one call per question instead of per clip")
 a = ap.parse_args()
 c = genai.Client(http_options={"api_version": "v1beta"})
 ann = json.load(open(D / "mc_question_valid.json"))
@@ -26,7 +27,7 @@ done = set()
 if rec_f.exists():
     for l in rec_f.read_text().splitlines():
         r = json.loads(l)
-        if r.get("ok") or r.get("status") == 400: done.add((r["video_id"], r["config"]))
+        if r.get("ok") or r.get("status") == 400: done.add((r["video_id"], r["config"], r.get("only")))
 lock = threading.Lock()
 
 def upload(vid):
@@ -47,15 +48,18 @@ def _upload(vid):
         uploads[vid] = {"uri": f.uri, "t": time.time()}; up_f.write_text(json.dumps(uploads))
     return f.uri
 
-def call(vid, cfg):
+def mcq(vid, only):
+    return [q for q in ann[vid]["mc_question"] if only is None or q["id"] == only]
+
+def call(vid, cfg, only=None):
     m, res = cfg.split(":")
     qs = {f"q{q['id']}": {"type": "choice", "instructions": q["question"],
-                          "criteria": {str(i): o for i, o in enumerate(q["options"])}} for q in ann[vid]["mc_question"]}
-    gold = {f"q{q['id']}": str(q["answer_id"]) for q in ann[vid]["mc_question"]}
-    meta = {q_: {"area": q["area"], "reasoning": q["reasoning"]} for q_, q in zip(gold, ann[vid]["mc_question"])}
+                          "criteria": {str(i): o for i, o in enumerate(q["options"])}} for q in mcq(vid, only)}
+    gold = {f"q{q['id']}": str(q["answer_id"]) for q in mcq(vid, only)}
+    meta = {q_: {"area": q["area"], "reasoning": q["reasoning"]} for q_, q in zip(gold, mcq(vid, only))}
     v = {"type": "video", "uri": upload(vid), "mime_type": "video/mp4"}
     if res != "default": v["resolution"] = res
-    rec = {"video_id": vid, "config": cfg, "model": MODELS[m], "resolution": res, "n_questions": len(qs),
+    rec = {"video_id": vid, "config": cfg, "model": MODELS[m], "resolution": res, "n_questions": len(qs), "only": only,
            "gold": gold, "qmeta": meta, "t_start": dt.datetime.now(dt.timezone.utc).isoformat(),
            "duration_s": ann[vid]["metadata"]["num_frames"] / ann[vid]["metadata"]["frame_rate"]}
     for attempt in range(5):
@@ -76,7 +80,11 @@ def call(vid, cfg):
         with open(rec_f, "a") as f: f.write(json.dumps(rec) + "\n")
     return rec["ok"]
 
-jobs = [(v, cfg) for v in vids for cfg in a.configs.split(",") if (v, cfg) not in done]
+if a.alone:
+    jobs = [(v, cfg, q["id"]) for v in vids for cfg in a.configs.split(",") for q in ann[v]["mc_question"]]
+else:
+    jobs = [(v, cfg, None) for v in vids for cfg in a.configs.split(",")]
+jobs = [j for j in jobs if j not in done]
 print(len(jobs), "calls to go", flush=True)
 with ThreadPoolExecutor(a.workers) as ex:
     for i, ok in enumerate(ex.map(lambda j: call(*j), jobs)):

@@ -32,7 +32,7 @@
   | difference 1 | Decision 2 sees more in the same frames | H1 accuracy, by question area; main figure | 600 |
   | difference 2 | Confidence you can gate on | H2 kept-vs-accuracy curve | 500 |
   | difference 3 | Resolution: high pays, medium is low | H3, cost in tokens and latency | 350 |
-  | difference 4 | Questions in one call now talk to each other | H4 on video, plus the judge result in one paragraph | 400 |
+  | difference 4 | One call per clip, or one per question? | H4 on video (title after E4), the text-judge drift in one sentence | 350 |
   | when to use which | What I'd do with it | guidance, limits, how it was measured note | 300 |
 
 - **One post or a series:** one post.
@@ -41,6 +41,7 @@
   2. "Can Gemini Decision 2 Label My Video Clips?"
   3. "Gemini Decision 2 Watches Video: Accuracy, Confidence and the Resolution Knob"
 - **Cover idea:** a strip of film frames flowing through a sieve or sorting gate: clips the model is sure about drop into a "kept" tray, the unsure ones stay on top for a human. Message line: "Keep what it's sure of, look at the rest." No numbers. Palette differs from the last two covers (kitchen-scale kraft photo, agentic RL).
+- **Limits to state:** Perception Test is public and from DeepMind, so both models may have seen it; absolute accuracy may be optimistic, the D1/D2 gap less so.
 - **Out of scope:** generative Gemini baselines (unless approved, see plan E6), PDFs and images, open-ended answers, production cost claims (pricing not public), models other than Decision 1 and 2.
 - **Companion repo:** working folder `~/project/gemini-decision-2-eap` (local, private); public name proposed `gemini-decision-2-video` (no "EAP" in public names).
 - **Confidentiality terms:** "Confidential. Covered by your Trusted Tester Agreement and under embargo until further notice. Access is enabled ... for internal testing only (not production). Please don't share outputs, benchmarks, or details publicly before launch." (program email, 2026-12-11). The blog repo is public, so the post branch stays local (not pushed) until launch.
