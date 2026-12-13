@@ -1,0 +1,10 @@
+low true | correct: no 0.818 | reason: absent 0.319 | 1.2s
+low hand | correct: no 0.873 | reason: hand 0.512 | 0.8s
+low verb | correct: no 0.896 | reason: action 0.507 | 0.9s
+low object | correct: no 0.931 | reason: object 0.599 | 0.8s
+low absent | correct: no 0.969 | reason: absent 0.914 | 0.7s
+high true | correct: no 0.805 | reason: hand 0.316 | 0.8s
+high hand | correct: no 0.868 | reason: hand 0.597 | 0.7s
+high verb | correct: no 0.927 | reason: absent 0.415 | 0.8s
+high object | correct: no 0.947 | reason: object 0.652 | 0.7s
+high absent | correct: no 0.98 | reason: absent 0.953 | 0.8s

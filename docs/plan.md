@@ -1,20 +1,21 @@
 # Experiment plan
 
-All Decision 2 calls are free during the program; Decision 1 calls are billed (cheap). Run tags in results/raw/.
+Data: Human-1M T2 segments, 1-10 s, from 30 batches (different vendors), seed 20261213. Clips cut at 720p with ffmpeg from the remote shard videos (main_left camera). A label variant set per segment: true, hand (swap left/right/both in one clause), action (swap the verb with another verb from the same episode), object (swap the object with another object from the same episode), absent (label of a non-adjacent segment of the same episode with no shared clause). One call per (segment, variant, config): a reviewer sees one label per clip.
 
 | id | question (hypothesis) | serves | where | thread | setup | metric | repeats | est. calls | status |
 |---|---|---|---|---|---|---|---:|---:|---|
-| E1 | H1 accuracy D2 vs D1 | "Decision 2 sees more" + main figure | body | T1 | 150 Perception Test val clips (seed 20261213), 528 MCQ; d2 low/medium/high, d1 default/high; one call per clip, all questions | accuracy, paired diff + clip-bootstrap CI, by area | 1 (deterministic, see E5) | 750 | done (video-2026-12-13) |
-| E2 | H2 confidence gate | "Confidence you can gate on" | body | T1 | same records as E1 | risk-coverage curve with clip-bootstrap CI; coverage at matched accuracy 0.95; t=0.9 as the example; chance and human lines | - | 0 | analysis open |
-| E3 | H3 resolution | "Resolution" section | body | T1 | same records; tokens and latency per call | accuracy, tokens, latency p50/p90 | - | 0 | done |
-| E4 | H4 batching on video | batching section (title after the run) | body | T2 | d2:high, each of the 528 questions asked alone (150 clips); d1:high alone on the 30 E5 clips; pair with E1 batched on (video_id, q) | flipped choices, abs prob change, accuracy diff (clip-bootstrap CI), input tokens and latency per question | 1 | 633 | open |
-| E5 | determinism (noise floor for E4) | how-it-was-measured note | repo | T2 | rerun d2:high and d1:high batched on the first 30 clips; widen to 150 if D2 differs | bitwise equality, flip rate | 1 | 60 | open |
-| E6 | skeptic baseline (recommend park): prompted generative Gemini on the same MCQ | one sentence + repo table | repo | T3 | Gemini 3.5 Flash-Lite with the same clips and options, answer letter + logprobs if available | accuracy | 1 | 150 | needs approval (paid) |
-| E7 | judge rerun (text) D2 vs D1 | one paragraph in H4 section | repo | T2 | HelpSteer3 1,000 pairs both orders; E5 independence | accuracy, Brier, order flips, independence | - | 0 | done (d2/d1-2026-12-13) |
+| E1 | naive whole-label question | "The reviewer that doubted everything" | body | T1 | 200 segments x 5 variants, d2:high; Q "is the label fully correct?" + reason | AUROC, flag rate at 0.5, reason accuracy | 1 | 1,000 | open |
+| E2 | H4 per-clause questions | "Ask about each clause" + main figure | body | T1 | same clips; one choice question per clause ("does this happen?"), label score = min clause prob; plus reason question | AUROC vs E1 (paired clip bootstrap), catch rate by type at 90% true-pass | 1 | 1,000 | open |
+| E3 | H1 D2 vs D1, H5 resolution | comparison section | body | T1 | better design of E1/E2 on d2:low and d1:default | AUROC diff CI, catch rate, tokens, latency | 1 | 2,000 | open |
+| E4 | H2/H3 error types and reasons | "What it catches" | body | T1 | records of E2 | catch rate per type, reason confusion matrix | - | 0 | open |
+| E5 | determinism / noise floor | how-it-was-measured note | repo | T1 | repeat 30 segments x 5 variants on d2:high and d1 | bitwise equality | 1 | 300 | open |
+| E6 | real-label audit | "A reviewer in the loop" | body | T2 | 500 more segments, true labels only, d2:high best design; inspect the 30 most-doubted by frame strips | share judged real errors (with examples) | 1 | 500 | open |
+| E7 | Perception Test MCQ (done) | one sentence | repo | T0 | video-2026-12-13 | accuracy | - | 0 | done |
 
 ## Decision rules
 
-- **Labelable (P1-1):** Decision 2 is "good enough to label" if, at some confidence threshold, accuracy on the kept answers reaches the Perception Test paper's human MCQ accuracy (verify the figure in the paper) while keeping at least half of the answers. Chance is 1/3.
-- **H4 (P1-2):** if batched accuracy is no lower than alone (paired clip-bootstrap CI includes 0 or is positive), keep "one call per clip" and give its token saving. If lower, recommend one call per question. If only probabilities move, report that and keep the advice.
+- Threshold for "flag" is set on true labels only (90% of true labels pass), never on corrupted ones; catch rates are reported at that threshold.
+- H4: per-clause is the main design if its AUROC is higher with a paired CI excluding 0; otherwise the post uses the whole-label question with a tuned threshold and says per-clause didn't help.
+- E6 judgments are made from frame strips by me and listed with each clip id so the owner can check; each verdict is "real error", "label fine", or "unclear".
 
-Compute: about 700 new calls (E4 633, E5 60), about 130 of them Decision 1 (billed, cents). Cap proposal: 2,000 Decision 2 calls (free) and 500 Decision 1 calls. E6 only if the owner approves (at most USD 5).
+Compute: about 4,800 calls, of which about 1,150 Decision 1 (billed, about USD 1). Cap proposal: 8,000 Decision 2 calls (free) and 2,000 Decision 1 calls; clip cutting is local CPU.
