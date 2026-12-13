@@ -45,6 +45,8 @@ secret check now also greps home paths and tailnet host names):
    In history: 183a97d, 6642f4c, f39b57e, 131aa20, 969d0c3.
 7. History for 5 and 6 needs the same decision as 1 and 2: rewrite those files out, or publish from a
    squashed history. Owner's call.
+8. Run `bash scripts/check_secrets.sh` again at the commit that goes public (after the trim and any
+   rewrite); it writes `.cache/secret-scan.txt`, which the publish gate checks against HEAD (R6-6).
 
 Also noted (review R5-12, low): two raw blobs in history are just over 5 MB
 (`results/raw/d2-2026-12-13/E5.jsonl` 5.2 MB, `results/raw/d1-2026-12-03/E5.jsonl` 5.2 MB; `.git`
