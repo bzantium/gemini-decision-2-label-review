@@ -28,7 +28,9 @@ def verdicts():
     v = {}
     if os.path.exists(OUT):
         for l in open(OUT):
-            r = json.loads(l); v[r["id"]] = r
+            r = json.loads(l)
+            if r["verdict"] == "undo": v.pop(r["id"], None)
+            else: v[r["id"]] = r
     return v
 
 class H(SimpleHTTPRequestHandler):
@@ -46,7 +48,14 @@ class H(SimpleHTTPRequestHandler):
         if p == "/api/state":
             m = manifest(); v = verdicts()
             items = [{"id": it["id"], "label": it["label"], "n": i} for i, it in enumerate(m["items"])]
-            return self._json({"items": items, "verdicts": {k: {"verdict": r["verdict"], "note": r.get("note", "")} for k, r in v.items()}})
+            return self._json({"items": items, "verdicts": {k: {"verdict": r["verdict"], "note": r.get("note", ""), "clauses": r.get("clauses", [])} for k, r in v.items()}})
+        if p.startswith("/static/") and "/.." not in p:
+            f = os.path.join(HERE, p.lstrip("/"))
+            if not os.path.isfile(f): return self.send_error(404)
+            b = open(f, "rb").read(); self.send_response(200)
+            self.send_header("Content-Type", "font/woff2" if f.endswith(".woff2") else "application/octet-stream")
+            self.send_header("Cache-Control", "max-age=86400"); self.send_header("Content-Length", str(len(b)))
+            self.end_headers(); self.wfile.write(b); return
         if p.startswith("/clip/"):
             cid = p[len("/clip/"):]
             it = next((x for x in manifest()["items"] if x["id"] == cid), None)
@@ -64,9 +73,13 @@ class H(SimpleHTTPRequestHandler):
         if self.path != "/api/verdict": return self.send_error(404)
         r = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         ok = {"correct", "hand", "action", "object", "absent", "other", "unclear"}
+        if r.get("verdict") == "undo":
+            with open(OUT, "a") as f: f.write(json.dumps({"id": r.get("id"), "verdict": "undo", "t": time.time()}) + "\n")
+            return self._json({"ok": True})
         if r.get("verdict") not in ok or not any(x["id"] == r.get("id") for x in manifest()["items"]):
             return self._json({"error": "bad verdict"}, 400)
-        rec = {"id": r["id"], "verdict": r["verdict"], "note": str(r.get("note", ""))[:500], "t": time.time()}
+        clauses = [int(c) for c in r.get("clauses", []) if str(c).isdigit()][:20]
+        rec = {"id": r["id"], "verdict": r["verdict"], "clauses": clauses, "note": str(r.get("note", ""))[:500], "t": time.time()}
         with open(OUT, "a") as f: f.write(json.dumps(rec) + "\n")
         self._json({"ok": True})
 

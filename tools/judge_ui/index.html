@@ -1,62 +1,281 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <title>라벨 검수</title>
 <style>
-:root{--bg:#f6f5f2;--fg:#1d1d1b;--mut:#6b6a66;--card:#fff;--line:#e2e0da;--acc:#2f6f5e;--warn:#b5532f}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe7;--mut:#9a988f;--card:#1f1f1d;--line:#33322e;--acc:#6cc0a6;--warn:#e48a64}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
-main{max-width:860px;margin:0 auto;padding:16px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
-h1{font-size:18px;margin:0}#prog{color:var(--mut);font-size:14px}
-.bar{height:4px;background:var(--line);border-radius:2px;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--acc);border-radius:2px;width:0}
-video{width:100%;max-height:60vh;background:#000;border-radius:8px;display:block}
-.ctl{display:flex;gap:8px;margin:8px 0 14px;flex-wrap:wrap}
-.ctl button{font-size:13px;padding:4px 10px}
-.label{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px}
-.label small{color:var(--mut);display:block;margin-bottom:4px}.label div{font-size:17px}
-.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left}
-button:hover{border-color:var(--acc)}button.sel{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
-button.ok{font-weight:600}kbd{font-size:12px;color:var(--mut);float:right}
-textarea{width:100%;margin-top:10px;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px}
-.nav{display:flex;justify-content:space-between;margin-top:12px}.nav button{text-align:center;min-width:110px}
-.help{color:var(--mut);font-size:13px;margin-top:16px}
-#done{display:none;text-align:center;padding:40px 0}
-</style></head><body><main>
-<header><h1>라벨 검수</h1><span id="prog"></span></header>
-<div class="bar"><i id="barfill"></i></div>
-<div id="work">
-  <video id="v" controls playsinline loop muted></video>
-  <div class="ctl"><button data-rate="0.5">0.5배</button><button data-rate="1">1배</button><button data-rate="2">2배</button><button id="replay">처음부터</button></div>
-  <div class="label"><small>이 클립의 라벨</small><div id="lab"></div></div>
-  <div class="btns">
-    <button class="ok" data-v="correct">라벨이 맞음<kbd>1</kbd></button>
-    <button data-v="hand">손이 틀림<kbd>2</kbd></button>
-    <button data-v="action">동작이 틀림<kbd>3</kbd></button>
-    <button data-v="object">물체가 틀림<kbd>4</kbd></button>
-    <button data-v="absent">클립에 없는 행동<kbd>5</kbd></button>
-    <button data-v="other">다른 이유로 틀림<kbd>6</kbd></button>
-    <button data-v="unclear">판단 어려움<kbd>7</kbd></button>
-  </div>
-  <textarea id="note" placeholder="메모 (선택)"></textarea>
-  <div class="nav"><button id="prev">이전</button><button id="next">다음</button></div>
-  <p class="help">라벨에 동작이 여럿이면 하나라도 틀린 경우 틀림으로 골라 주세요. 고르면 자동 저장되고 다음 클립으로 넘어가요. 키보드: 1~7 선택, 좌우 화살표 이동, 스페이스 재생.</p>
-</div>
-<div id="done"><h2>모두 끝났어요</h2><p>판정이 저장됐어요. 고치고 싶으면 이전 버튼으로 돌아가면 돼요.</p><button id="back">마지막 클립으로</button></div>
-</main><script>
-let S={items:[],verdicts:{}},i=0;const $=id=>document.getElementById(id),v=$("v");
-async function load(){S=await (await fetch("/api/state")).json();i=S.items.findIndex(x=>!S.verdicts[x.id]);if(i<0){i=S.items.length-1;show();finish()}else show()}
-function show(){$("work").style.display="";$("done").style.display="none";const it=S.items[i];v.src="/clip/"+encodeURIComponent(it.id);v.play().catch(()=>{});
-$("lab").textContent=it.label;const cur=S.verdicts[it.id];$("note").value=cur?cur.note:"";
-document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("sel",!!cur&&cur.verdict===b.dataset.v));
-const n=Object.keys(S.verdicts).length;$("prog").textContent=`${i+1} / ${S.items.length} 클립, ${n}개 판정`;$("barfill").style.width=(100*n/S.items.length)+"%"}
-function finish(){$("work").style.display="none";$("done").style.display=""}
-async function pick(verdict){const it=S.items[i],note=$("note").value;const r=await fetch("/api/verdict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:it.id,verdict,note})});
-if(!r.ok){alert("저장 실패");return}S.verdicts[it.id]={verdict,note};if(i<S.items.length-1){i++;show()}else{show();finish()}}
-document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>pick(b.dataset.v));
-document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>v.playbackRate=+b.dataset.rate);
-$("replay").onclick=()=>{v.currentTime=0;v.play()};$("prev").onclick=()=>{if(i>0){i--;show()}};$("next").onclick=()=>{if(i<S.items.length-1){i++;show()}};$("back").onclick=()=>show();
-document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;const k=["correct","hand","action","object","absent","other","unclear"][+e.key-1];
-if(k){pick(k)}else if(e.key==="ArrowLeft")$("prev").click();else if(e.key==="ArrowRight")$("next").click();else if(e.key===" "){e.preventDefault();v.paused?v.play():v.pause()}});
+@font-face{font-family:"Pretendard";src:url("/static/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:swap}
+:root{
+  --bg:#f4f3ef;--panel:#ffffff;--ink:#1b1b19;--mut:#6f6d66;--faint:#a19f97;--line:#e4e2dc;--soft:#eeece6;
+  --ok:#1f7a5c;--ok-bg:#e3f1eb;--bad:#c2482b;--bad-bg:#fbe9e3;--unk:#8a6d1d;--unk-bg:#f6efd9;--focus:#2d5fd1;
+  --r:14px;--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121211;--panel:#1c1c1a;--ink:#eeede8;--mut:#a3a199;--faint:#6d6b64;--line:#2e2d2a;--soft:#252522;
+  --ok:#5cc79d;--ok-bg:#183328;--bad:#ef8a6c;--bad-bg:#3a1f17;--unk:#e0c46e;--unk-bg:#332b14;--focus:#7fa2ff;--shadow:none}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}
+.meter{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+.track{flex:1;height:6px;background:var(--soft);border-radius:99px;overflow:hidden;display:flex}
+.track i{display:block;height:100%;transition:width .3s}
+.track .t-ok{background:var(--ok)}.track .t-bad{background:var(--bad)}.track .t-unk{background:var(--unk)}
+.count{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut);white-space:nowrap}
+.count b{color:var(--ink);font-weight:650}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--mut)}
+
+/* layout */
+main{max-width:1180px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* video */
+.stage{overflow:hidden}
+.vwrap{position:relative;background:#000;aspect-ratio:16/9}
+video{width:100%;height:100%;object-fit:contain;display:block}
+.vbadge{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 8px;border-radius:99px;font-variant-numeric:tabular-nums}
+.vctl{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.play{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center;flex:none}
+.play svg{width:14px;height:14px;fill:currentColor}
+.scrub{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:99px;background:var(--soft);outline:none}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.scrub::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--ink)}
+.time{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:0;background:transparent;padding:5px 9px;font-size:12px;color:var(--mut)}
+.seg button.on{background:var(--soft);color:var(--ink);font-weight:600}
+
+/* decision panel */
+.panel{padding:18px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:12px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.clauses{display:flex;flex-direction:column;gap:8px}
+.clause{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.4;transition:border-color .15s,background .15s}
+.clause .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--mut);font-size:12px;font-weight:650;display:grid;place-items:center;margin-top:1px}
+.clause:hover{border-color:var(--faint)}
+.clause.x{border-color:var(--bad);background:var(--bad-bg)}
+.clause.x .n{background:var(--bad);color:#fff}
+.clause.x .txt{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+
+.main-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 12px;font-size:17px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .06s,background .15s,border-color .15s}
+.big:active{transform:scale(.98)}
+.big kbd{font:500 11px/1 inherit;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:3px 5px}
+.big.yes{color:var(--ok)}.big.yes:hover,.big.yes.on{background:var(--ok-bg);border-color:var(--ok)}
+.big.no{color:var(--bad)}.big.no:hover,.big.no.on{background:var(--bad-bg);border-color:var(--bad)}
+
+.reasons{display:none;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:14px}
+.reasons.show{display:flex}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:8px 14px;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.chip kbd{font:500 11px/1 inherit;color:var(--faint)}
+.chip:hover{border-color:var(--bad)}.chip.on{background:var(--bad);border-color:var(--bad);color:#fff}.chip.on kbd{color:#fff}
+.sub{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.link{border:0;background:none;color:var(--mut);font-size:14px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.link.unk.on{color:var(--unk);font-weight:650}
+textarea{width:100%;font:inherit;font-size:14px;background:var(--soft);color:var(--ink);border:1px solid transparent;border-radius:10px;padding:10px 12px;min-height:42px;resize:vertical}
+textarea:focus{background:var(--panel);border-color:var(--line)}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.nav button{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px;font-size:14px;color:var(--mut)}
+.nav button:disabled{opacity:.4;cursor:default}
+.state{font-size:13px;color:var(--mut);text-align:center;min-height:20px}
+.state.saved{color:var(--ok)}
+
+/* keyboard help */
+.keys{font-size:12px;color:var(--faint);display:flex;flex-wrap:wrap;gap:6px 14px}
+.keys kbd{font:500 11px/1 inherit;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--mut);margin-right:3px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 14px 10px 16px;border-radius:12px;font-size:14px;display:flex;gap:14px;align-items:center;transition:all .2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;padding:0}
+
+/* done */
+.done{grid-column:1/-1;padding:56px 24px;text-align:center}
+.done h2{margin:0 0 8px;font-size:24px}
+.done p{color:var(--mut);margin:0 0 20px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.stat{min-width:110px;padding:12px 16px;border-radius:12px;background:var(--soft)}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mut)}
+
+/* mobile */
+@media (max-width:860px){
+  main{grid-template-columns:1fr;padding:12px 12px 210px;gap:12px}
+  .top-in{padding:10px 14px}.brand{display:none}
+  .keys,.desk-only{display:none}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);padding:12px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:10px}
+  .big{padding:15px 10px}
+  .big kbd{display:none}.chip kbd{display:none}
+  .time{display:none}.vctl{gap:8px;padding:8px 10px}
+}
+@media (min-width:861px){.dock{display:flex;flex-direction:column;gap:12px}}
+</style></head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="brand">라벨 검수</div>
+  <div class="meter"><div class="track" id="track"><i class="t-ok"></i><i class="t-bad"></i><i class="t-unk"></i></div>
+    <div class="count" id="count"></div></div>
+  <button class="iconbtn" id="jump" title="안 한 클립으로">다음 미판정</button>
+</div></div>
+
+<main id="app">
+  <section class="card stage">
+    <div class="vwrap"><video id="v" playsinline loop muted preload="auto"></video><span class="vbadge" id="badge"></span></div>
+    <div class="vctl">
+      <button class="play" id="play" aria-label="재생/일시정지"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2l10 6-10 6z"/></svg></button>
+      <input class="scrub" id="scrub" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+      <span class="time" id="time">0.0 / 0.0초</span>
+      <div class="seg" id="rates"><button data-rate="0.5">0.5x</button><button data-rate="1" class="on">1x</button><button data-rate="2">2x</button></div>
+    </div>
+  </section>
+
+  <section class="card panel">
+    <div>
+      <p class="eyebrow">이 구간의 라벨</p>
+      <div class="clauses" id="clauses"></div>
+      <p class="hint">틀린 동작을 누르면 표시돼요. 표시하면 자동으로 "틀림"이 돼요.</p>
+    </div>
+    <div class="dock">
+      <div class="main-actions">
+        <button class="big yes" id="yes">맞음 <kbd>Y</kbd></button>
+        <button class="big no" id="no">틀림 <kbd>N</kbd></button>
+      </div>
+      <div class="reasons" id="reasons">
+        <div class="chips" id="chips">
+          <button class="chip" data-r="hand">손이 틀림 <kbd>1</kbd></button>
+          <button class="chip" data-r="action">동작이 틀림 <kbd>2</kbd></button>
+          <button class="chip" data-r="object">물체가 틀림 <kbd>3</kbd></button>
+          <button class="chip" data-r="absent">클립에 없는 행동 <kbd>4</kbd></button>
+          <button class="chip" data-r="other">다른 이유 <kbd>5</kbd></button>
+        </div>
+      </div>
+      <div class="sub">
+        <button class="link unk" id="unk">판단하기 어려워요 (U)</button>
+        <span class="state" id="state"></span>
+      </div>
+    </div>
+    <textarea id="note" placeholder="메모 (선택). 예: 손이 화면 밖이라 안 보임"></textarea>
+    <div class="nav desk-only"><button id="prev">이전 클립</button><button id="next">다음 클립</button></div>
+    <div class="keys"><span><kbd>Y</kbd>맞음</span><span><kbd>N</kbd>틀림</span><span><kbd>1</kbd>~<kbd>5</kbd>이유</span><span><kbd>U</kbd>판단 어려움</span><span><kbd>Space</kbd>재생</span><span><kbd>←</kbd><kbd>→</kbd>이동</span><span><kbd>Z</kbd>되돌리기</span></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="undo">되돌리기</button></div>
+
+<script>
+const $=id=>document.getElementById(id),v=$("v");
+let S={items:[],verdicts:{}},i=0,draft=null,lastSaved=null,toastT=null;
+
+async function load(){
+  S=await (await fetch("/api/state")).json();
+  const first=S.items.findIndex(x=>!S.verdicts[x.id]);
+  if(first<0){renderDone();return}
+  i=first;show();
+}
+function splitClauses(label){return label.split(/,\s*/).map(s=>s.trim()).filter(Boolean)}
+
+function show(){
+  const it=S.items[i];if(!it)return;
+  const cur=S.verdicts[it.id];
+  draft=cur?{verdict:cur.verdict,clauses:[...(cur.clauses||[])],note:cur.note||""}:{verdict:null,clauses:[],note:""};
+  v.src="/clip/"+encodeURIComponent(it.id);v.playbackRate=+document.querySelector("#rates .on").dataset.rate;v.play().catch(()=>{});
+  $("badge").textContent=`클립 ${i+1}`;
+  const cl=$("clauses");cl.innerHTML="";
+  splitClauses(it.label).forEach((t,k)=>{
+    const b=document.createElement("button");b.className="clause";b.dataset.k=k;
+    b.innerHTML=`<span class="n">${k+1}</span><span class="txt"></span>`;b.querySelector(".txt").textContent=t;
+    b.onclick=()=>toggleClause(k);cl.appendChild(b);
+  });
+  $("note").value=draft.note;$("prev").disabled=i===0;$("next").disabled=i===S.items.length-1;
+  paint();meter();setState(cur?"저장됨":"");
+}
+function paint(){
+  const d=draft,wrong=d.verdict&&!["correct","unclear"].includes(d.verdict);
+  $("yes").classList.toggle("on",d.verdict==="correct");
+  $("no").classList.toggle("on",!!(wrong||d.wantReason));
+  $("reasons").classList.toggle("show",!!wrong||!!d.wantReason);
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.r===d.verdict));
+  document.querySelectorAll(".clause").forEach(c=>c.classList.toggle("x",d.clauses.includes(+c.dataset.k)));
+  $("unk").classList.toggle("on",d.verdict==="unclear");
+}
+function meter(){
+  const vals=Object.values(S.verdicts),n=S.items.length||1;
+  const ok=vals.filter(x=>x.verdict==="correct").length,unk=vals.filter(x=>x.verdict==="unclear").length,bad=vals.length-ok-unk;
+  const [a,b,c]=$("track").children;a.style.width=100*ok/n+"%";b.style.width=100*bad/n+"%";c.style.width=100*unk/n+"%";
+  const left=S.items.length-vals.length;
+  $("count").innerHTML=`<b>${vals.length}</b> / ${S.items.length} 판정${left?`, 남은 ${left}개 약 ${Math.max(1,Math.round(left*25/60))}분`:""}`;
+}
+function setState(t,saved){const s=$("state");s.textContent=t;s.classList.toggle("saved",!!saved||t==="저장됨")}
+
+function toggleClause(k){
+  const c=draft.clauses,j=c.indexOf(k);j<0?c.push(k):c.splice(j,1);
+  if(c.length&&(!draft.verdict||draft.verdict==="correct"||draft.verdict==="unclear")){draft.verdict=null;draft.wantReason=true}
+  if(!c.length&&draft.wantReason&&!draft.verdict){draft.wantReason=false}
+  paint();
+  if(draft.verdict&&!["correct","unclear"].includes(draft.verdict))save(draft.verdict,false);
+  else setState("이유를 골라 주세요");
+}
+async function save(verdict,advance=true){
+  const it=S.items[i];draft.verdict=verdict;draft.note=$("note").value;
+  if(verdict==="correct")draft.clauses=[];
+  const body={id:it.id,verdict,clauses:draft.clauses,note:draft.note};
+  const r=await fetch("/api/verdict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok){setState("저장 실패, 다시 눌러 주세요");return}
+  const prev=S.verdicts[it.id];S.verdicts[it.id]={verdict,clauses:[...draft.clauses],note:draft.note};
+  lastSaved={idx:i,id:it.id,prev};paint();meter();
+  const names={correct:"맞음",hand:"손이 틀림",action:"동작이 틀림",object:"물체가 틀림",absent:"클립에 없는 행동",other:"다른 이유",unclear:"판단 어려움"};
+  toast(`클립 ${i+1}: ${names[verdict]}`);
+  if(advance)setTimeout(()=>next(true),160);
+}
+function next(auto){
+  if(auto){const k=S.items.findIndex((x,j)=>j>i&&!S.verdicts[x.id]);const any=S.items.findIndex(x=>!S.verdicts[x.id]);
+    if(k>=0){i=k;show()}else if(any>=0){i=any;show()}else renderDone();return}
+  if(i<S.items.length-1){i++;show()}
+}
+function toast(msg){$("toastMsg").textContent=msg;$("toast").classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("show"),3500)}
+async function undo(){
+  if(!lastSaved)return;const {idx,id,prev}=lastSaved;
+  if(prev){await fetch("/api/verdict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,...prev})});S.verdicts[id]=prev}
+  else{await fetch("/api/verdict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,verdict:"undo"})});delete S.verdicts[id]}
+  lastSaved=null;$("toast").classList.remove("show");
+  if(!document.querySelector("main .stage"))location.reload();else{i=idx;show()}
+}
+function renderDone(){
+  const vals=Object.values(S.verdicts),ok=vals.filter(x=>x.verdict==="correct").length,unk=vals.filter(x=>x.verdict==="unclear").length;
+  $("app").innerHTML=`<section class="card done"><h2>모두 끝났어요</h2><p>판정 ${vals.length}개가 저장됐어요. 고칠 게 있으면 되돌아가서 바꿀 수 있어요.</p>
+  <div class="stats"><div class="stat"><b>${ok}</b><span>맞음</span></div><div class="stat"><b>${vals.length-ok-unk}</b><span>틀림</span></div><div class="stat"><b>${unk}</b><span>판단 어려움</span></div></div>
+  <button class="big" style="margin:0 auto;max-width:260px" onclick="location.reload()">처음 클립부터 다시 보기</button></section>`;
+  meter();
+}
+
+/* controls */
+$("yes").onclick=()=>save("correct");
+$("no").onclick=()=>{if(draft.verdict&&!["correct","unclear"].includes(draft.verdict))return;draft.verdict=null;draft.wantReason=true;paint();setState("이유를 골라 주세요")};
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>save(c.dataset.r));
+$("unk").onclick=()=>save("unclear");
+$("prev").onclick=()=>{if(i>0){i--;show()}};$("next").onclick=()=>next(false);
+$("jump").onclick=()=>next(true);$("undo").onclick=undo;
+$("note").addEventListener("change",()=>{if(draft.verdict)save(draft.verdict,false)});
+$("play").onclick=()=>v.paused?v.play():v.pause();
+v.addEventListener("play",()=>$("playIcon").innerHTML='<path d="M4 2h3v12H4zM9 2h3v12H9z"/>');
+v.addEventListener("pause",()=>$("playIcon").innerHTML='<path d="M4 2l10 6-10 6z"/>');
+v.addEventListener("timeupdate",()=>{if(v.duration){$("scrub").value=1000*v.currentTime/v.duration;$("time").textContent=`${v.currentTime.toFixed(1)} / ${v.duration.toFixed(1)}초`}});
+$("scrub").addEventListener("input",e=>{if(v.duration)v.currentTime=v.duration*e.target.value/1000});
+document.querySelectorAll("#rates button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#rates button").forEach(x=>x.classList.remove("on"));b.classList.add("on");v.playbackRate=+b.dataset.rate});
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="TEXTAREA"){if(e.key==="Escape")e.target.blur();return}
+  const k=e.key.toLowerCase(),R=["hand","action","object","absent","other"];
+  if(k==="y")save("correct");else if(k==="n")$("no").click();else if(k==="u")save("unclear");
+  else if(/^[1-5]$/.test(k)){if(draft.wantReason||draft.verdict&&!["correct","unclear"].includes(draft.verdict))save(R[+k-1]);else toggleClause(+k-1)}
+  else if(k==="z")undo();else if(e.key==="ArrowLeft")$("prev").click();else if(e.key==="ArrowRight")$("next").click();
+  else if(e.key===" "){e.preventDefault();$("play").click()}
+});
 load();
-</script></body></html>
+</script>
+</body></html>
