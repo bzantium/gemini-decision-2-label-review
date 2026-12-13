@@ -18,7 +18,8 @@ import labels as L  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "docs", "figures")
-RAW = os.path.join(ROOT, "results", "raw", "label-2026-12-13")
+# LABEL_RUN picks the run folder (a fresh rerun's tag); default: the committed run.
+RAW = os.path.join(ROOT, "results", "raw", os.environ.get("LABEL_RUN", "label-2026-12-13"))
 TYPE_NAMES = {"hand": "Wrong hand", "action": "Wrong verb", "object": "Wrong object", "absent": "Not in the clip"}
 
 

@@ -34,7 +34,9 @@ import h1m  # noqa: E402
 import harness  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-MODELS = {"d2": "gemini-decision-2-eap", "d1": "gemini-decision-1"}
+# DECISION_MODEL overrides the "d2" model id (e.g. a Decision 1 name, or Decision 2's id after launch);
+# every record keeps the model it called.
+MODELS = {"d2": os.environ.get("DECISION_MODEL", "gemini-decision-2-eap"), "d1": "gemini-decision-1"}
 UPLOADS = ROOT / ".cache/uploads.json"
 
 YES_NO = {"yes": "It happens as described", "no": "It does not happen as described"}
@@ -123,6 +125,8 @@ def main() -> None:
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--rep", type=int, default=0, help="repeat index (E5)")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--resume", action="store_true",
+                    help="fill gaps in a run tag that already has records for this experiment (default: refuse)")
     ap.add_argument("--fresh-upload", action="store_true",
                     help="upload each clip again (new file URI) instead of reusing the cached one (E5b)")
     a = ap.parse_args()
@@ -136,8 +140,8 @@ def main() -> None:
     out = ROOT / "results/raw" / a.tag
     out.mkdir(parents=True, exist_ok=True)
     rec_f = out / f"{a.exp}.jsonl"
-    with open(out / f"{a.exp}.meta.jsonl", "a") as f:
-        f.write(json.dumps(harness.meta({"argv": sys.argv[1:]})) + "\n")
+    if rec_f.exists() and rec_f.stat().st_size and not a.resume:
+        sys.exit(f"{rec_f.relative_to(ROOT)} already has records. Pick a new --tag to rerun, or pass --resume to fill its gaps.")
     done = set()
     if rec_f.exists():
         for line in rec_f.read_text().splitlines():
@@ -190,6 +194,10 @@ def main() -> None:
     jobs = [(s, v, cfg) for s in segs for v in variants for cfg in a.configs.split(",")]
     jobs = [j for j in jobs if f"{a.exp}:{j[0]['seg_id']}:{j[1]}:{j[2]}:{'nv' if a.no_video else 'v'}:{a.rep}" not in done]
     print(a.exp, len(jobs), "calls to go", flush=True)
+    if not jobs:
+        return
+    with open(out / f"{a.exp}.meta.jsonl", "a") as f:
+        f.write(json.dumps(harness.meta({"argv": sys.argv[1:]})) + "\n")
     t0 = time.time()
     ok = 0
     with ThreadPoolExecutor(a.workers) as ex:

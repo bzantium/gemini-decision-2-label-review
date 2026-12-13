@@ -17,7 +17,8 @@ import labels as L  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "docs", "figures")
-RAW = os.path.join(ROOT, "results", "raw", "label-2026-12-13")
+# LABEL_RUN picks the run folder (a fresh rerun's tag); default: the committed run.
+RAW = os.path.join(ROOT, "results", "raw", os.environ.get("LABEL_RUN", "label-2026-12-13"))
 TITLE = "A Second Pair of Eyes for Egocentric Labels: Gemini Decision 2 on NVIDIA Human-1M"
 
 

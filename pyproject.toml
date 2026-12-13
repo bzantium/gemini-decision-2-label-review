@@ -10,6 +10,7 @@ dependencies = [
     "plotkit",
     "google-genai==3.9.0",
     "pyarrow>=18",
+    "remotezip>=0.12.6",
 ]
 
 [dependency-groups]
