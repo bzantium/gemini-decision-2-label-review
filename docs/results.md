@@ -88,7 +88,9 @@ true labels, 0.849, in the audit table):
 Questions per call: every run asked two questions in one call (`label_ok` and `reason`,
 `bench/label_review.py questions()`), so the bar near 0.85 and every catch rate belong to that
 two-question call. The post's code block asks `label_ok` alone; on the shirt clip
-(17742690-e195-s51, true label) it printed 0.069, the same as E1's two-question score. No other
+(17742690-e195-s51, true label) it printed 0.069, P(no) = 0.06918013698823693, bitwise the same as
+E1's two-question score (`bench/post_snippet.py`, record in `results/raw/snippet-2026-12-13/`,
+rerun at 1accb97 for review R5-6). No other
 clip was checked with one question, and Decision 2's answers can shift with the other questions in
 a call (section D: up to 0.054 with 99 other text questions), so the post tells readers to set the
 bar with the same questions they will ask (review D4-7, D4-8).

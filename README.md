@@ -27,7 +27,8 @@ the run it came from, is in [docs/results.md](docs/results.md) (section L).
 ## Reproduce
 
 Needs a Gemini API key with access to the Decisions API (Decision 2 is pre-release; set
-`DECISION_MODEL` to a Decision 1 model name to run the same code on Decision 1), Python 3.11,
+`DECISION_MODEL` to a Decision 1 model name to run the same code on Decision 1), Python 3.11 or
+later (every recorded run used 3.15.2, `results/env.tsv`),
 [uv](https://docs.astral.sh/uv/) and ffmpeg. All work runs on a laptop CPU; the clips are cut
 locally (about 40 minutes for 700 clips).
 
@@ -35,11 +36,14 @@ locally (about 40 minutes for 700 clips).
 git clone https://github.com/bzantium/gemini-decision-2-label-review && cd gemini-decision-2-label-review
 source scripts/env.sh && uv sync                  # venv and caches stay in .cache/
 export GEMINI_API_KEY=...
-uv run python bench/h1m.py build                  # sample 200 + 500 segments, write the label variants
+uv run python bench/h1m.py fetch                  # optional: subtasks.parquet of the 80 pool batches into .cache/
+uv run python bench/h1m.py build                  # optional: rebuild the segments and label variants, check them
+                                                  #   against the committed data/h1m/segments.jsonl (--write replaces it)
 uv run python bench/h1m.py clips                  # cut the 720p clips into .cache/clips/
 RUN_TAG=label-2026-12-13 STAGE=design bash scripts/run_labels.sh              # E1 whole-label, E2 per-clause
 RUN_TAG=label-2026-12-13 STAGE=rest DESIGN=whole bash scripts/run_labels.sh   # E2b text only, E3 Decision 1 and low resolution, E5 repeats, E6 real labels
 RUN_TAG=label-check-2026-12-13 STAGE=check bash scripts/run_labels.sh         # E1h clean-commit rerun, E5b fresh uploads
+uv run python bench/post_snippet.py               # the post's code block on the shirt clip (one call)
 uv run python analysis/labels.py results/raw/label-2026-12-13 results/raw/label-check-2026-12-13   # tables into docs/results.md
 uv run python analysis/plots.py                   # the post's figures in docs/figures/
 uv run python analysis/cover.py                   # the cover candidates (docs/figures/covers.png)
@@ -54,11 +58,12 @@ Where each number in the post comes from (all tables in [docs/results.md](docs/r
 | catch per kind with the clip and from the text alone (69/9, 65/41, 52/34, 29/26) | `lr_headline`, `lr_types`, `lr_type_overlap` | E1, E2b |
 | per-clause question 0.77 | `lr_headline`, `lr_paired` | E2 |
 | shirt example scores (0.07, 0.97, 0.87, 0.87, 0.24) | `results/raw/label-2026-12-13/E1.jsonl`, segment `17742690-e195-s51` | E1 |
+| the code block prints 0.069 on the shirt clip | `results/raw/snippet-2026-12-13/snippet.jsonl` | `bench/post_snippet.py` |
 | about 0.8 s per call at the median | `lr_cost` | E1 |
 | identical on repeat calls | `lr_repeat` | E5, E5b, E1h |
 | some broken labels still true of the clip | `lr_e0` | E0 (`bench/e0_sheets.py`, a model-assisted check of frame strips, not a human review) |
 | 67 of 500 real labels flagged (13%) | `lr_audit` | E6 |
-| 200 segments from 29 batches, most from one vendor | `lr_dataset` | `bench/h1m.py build` |
+| 200 segments from 29 batches, most from one vendor | `lr_dataset` | `data/h1m/segments.jsonl` (from `bench/h1m.py build`) |
 
 The example frames come from `uv run python analysis/example_frames.py`. The repo also holds
 checks the post leaves out: Decision 1 at high resolution (AUROC 0.735, table above), low vs high
@@ -69,9 +74,18 @@ The Perception Test check: `uv run python bench_video/fetch.py` downloads the 15
 videos, `uv run python bench_video/run.py --tag video-2026-12-13 --configs d2:low,d2:medium,d2:high,d1:default,d1:high`
 runs them, and `uv run python bench_video/analyze.py video-2026-12-13` prints section A.
 
+## Known issues
+
+The main ones: Decision 2 is pre-release, so its model id may change at launch; video refuses
+`ultra_high` and `medium` returns the same answers as `low`; the 200 segments are mostly one
+vendor's labels; the owner's verdicts on the 67 flagged real labels are still pending. The full
+list is in [docs/known_issues.md](docs/known_issues.md).
+
 ## Development
 
-`uv run pytest` runs the analysis and pipeline tests on fixture records (no API calls).
+`uv run pytest` runs CPU tests with no API calls: the label variant builder and exclusion rule, the
+committed segment set and the cross-fit bar (`tests/test_labels.py`), the timing harness and AUTO
+tables, and the Decision 1 judge code carried over from the earlier repo.
 
 ## Acknowledgments
 
@@ -82,8 +96,9 @@ NVIDIA's; the pairwise-judge harness comes from my
 ## References
 
 - [The blog post](https://bzantium.github.io/posts/gemini-decision-2-label-review/)
-- [NVIDIA PhysicalAI-Human-1M-100K](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K) (CC BY 4.0; not in this repo)
+- [NVIDIA PhysicalAI-Human-1M-100K](https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K) (CC BY 4.0). This repo carries, with attribution, the batch index and the 700 sampled segments' labels (`data/h1m/`) and a few frames (`docs/figures/example-shirt.jpg`, `results/probe/h1m_seg_strip.jpg`); the videos are not here.
 - [Perception Test](https://github.com/google-deepmind/perception_test) (CC BY 4.0; not in this repo)
+- [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL 1.1), the judging page's font in `tools/judge_ui/static/` with its license
 - [Gemini Decisions API](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/)
 - [google-genai](https://pypi.org/project/google-genai/) 3.9.0
 
