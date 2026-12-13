@@ -1,0 +1,1 @@
+{"git_sha": "758beb6", "code_hash": "21358cc266e0", "time": "2026-12-13T19:09:42+0900", "platform": "Linux-x86_64", "python": "3.15.2", "versions": {"google-genai": "3.9.0", "numpy": "2.5.5"}, "env": {"RUN_TAG": "label-check-2026-12-13"}, "argv": ["--tag", "label-check-2026-12-13", "--exp", "E5b", "--design", "whole", "--configs", "d2:high", "--n", "30", "--fresh-upload"]}

@@ -17,7 +17,7 @@
   - One segment, true label vs four corruptions (results/probe/h1m_probe.txt): the naive "is the label fully correct?" question says "no" to every variant (true 0.81, corrupted 0.87-0.98), so a fixed 0.5 cut is useless, but the order is right (true label lowest). The reason question picks the right error type for hand, verb (low res), object and absent. T2 labels hold several clauses per segment, so per-clause questions may work better.
   - Earlier: ultra_high refused for video; medium = low on video; no reasoning knob; Perception Test MCQ D2 0.854 vs D1 0.731 (docs/results.md, kept as a repo result).
 - **Narrative style:** Investigation (spine), because the first naive reviewer fails in an instructive way (it doubts everything) and the post finds the question design and threshold that work; one comparison section (D2 vs D1, resolution).
-- **Hypotheses:**
+- **Hypotheses** (pre-registered at Gate A; outcomes and the E3 review notes are in docs/results.md: H1's rule holds at 0.819 but the batch-cluster CI includes 0.80; H3 per type is read against each reason's default rate on true labels, and its object part fails):
   - H1: Decision 2 ranks true labels above corrupted ones (AUROC >= 0.80), and better than Decision 1 (paired CI excludes 0). False if AUROC < 0.80 or the CI includes 0.
   - H2: catch rate depends on the error type: absent and object errors are caught more often than hand and verb errors at the same threshold. False if hand or verb is caught at least as often as object.
   - H3: when it flags a corrupted label, its reason is right more often than chance (25%) and right on most absent and object errors. False if reason accuracy is <= 40%.
@@ -30,10 +30,10 @@
   | puzzle | Physical AI runs on human video, and someone checks the labels | build-up: Human-1M, its audit numbers, CoRL; my motive | 450 |
   | setup | A label, a clip, a question | Decisions API in brief; how a T2 segment and label go in; how corruptions are made | 450 |
   | first try | The reviewer that doubted everything | naive question says no to all; ranking is still right | 400 |
-  | the fix | Ask about each clause | per-clause questions, threshold from true labels; main figure (catch rate by error type) | 700 |
+  | the fix | Set the bar on true labels | threshold from true labels (90% pass), catch rate at it; main figure (catch rate by error type, E1); one sentence that per-clause questions did worse (0.77 vs 0.82) | 700 |
   | why | What it catches and why it misses | hand and verb vs object and absent; reason accuracy; examples | 500 |
   | comparison | Decision 1, and the resolution knob | D2 vs D1, low vs high, one line on Perception Test | 350 |
-  | what I'd do | A reviewer in the loop | review saved at a threshold, real labels it flagged, limits, how it was measured | 400 |
+  | what I'd do | A reviewer in the loop | review saved at a threshold, share of real labels it flags (model side only, E6 verdicts parked), limits, how it was measured | 400 |
 
 - **One post or a series:** one post.
 - **Title candidates:**

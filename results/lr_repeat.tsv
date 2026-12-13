@@ -1,2 +1,4 @@
 arm	what	calls paired	identical (all probabilities)	max abs diff	same top reason	source
 E1 vs E5, d2:high, whole	same request again (cached file URI)	150	150	0.0	150	label-2026-12-13/E5.jsonl
+E1 vs E1h, d2:high, whole	E1 rerun at a clean commit (provenance check, review E3-4)	150	150	0.0	150	label-check-2026-12-13/E1h.jsonl
+E1 vs E5b, d2:high, whole	same clip uploaded again (new file URI, review E3-8)	150	150	0.0	150	label-check-2026-12-13/E5b.jsonl

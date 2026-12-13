@@ -1,0 +1,145 @@
+{
+ "gaps": [
+  {
+   "kind": "experiment",
+   "severity": "medium",
+   "lens": "method",
+   "claim": "The data is described as '30 batches, 3 vendors', but 171 of the 200 main segments come from one vendor (the other two give 15 and 14). The bootstrap resamples segments as if they were independent, and segments from the same batch share a camera setup and label style. If you resample whole batches instead, the AUROC CI widens from [0.795, 0.842] to [0.782, 0.850]. The H1 bar of 0.80 then falls inside the CI, so 'H1 holds (narrowly)' does not survive. This threatens the comparison-section sentence that Decision 2 clears the bar on real Human-1M data, and any 'across vendors' wording.",
+   "evidence": "docs/results.md 'Setup: 30 batches (3 vendors)'; analysis/labels.py boot() resamples rows (segments). Recomputed from results/raw/label-2026-12-13/E1.jsonl plus data/h1m/segments.jsonl: vendor counts 171/15/14 over 29 batches; batch-cluster bootstrap (1,000 resamples, seed 0) AUROC 95% CI [0.782, 0.850]. Per vendor, the true-flag rate at the cross-fit threshold is 0.0, 0.143 and 0.111.",
+   "action": "Add a batch-cluster bootstrap next to the segment bootstrap in analysis/labels.py, for the headline AUROC and the paired D2 vs D1 diff. In results.md, state the vendor split (171/15/14). In the post, report the AUROC as 'about 0.82' without calling it a pass of the 0.80 bar, or report the clustered CI. No new calls are needed.",
+   "cost": "",
+   "where": "repo",
+   "verified": true,
+   "verdict": "Confirmed by recomputing from E1.jsonl and segments.jsonl. The 200 main segments split 171/15/14 across vendors and come from 29 batches, while results.md says 30 batches and 3 vendors. labels.py boot() resamples segments. A batch-cluster bootstrap (1,000 resamples, seed 0) gives an AUROC CI of [0.782, 0.850] against the segment CI of [0.795, 0.842]; 15% of the resamples fall below 0.80. Two parts of the claim go too far. First, the brief's H1 rule fails only if the AUROC point estimate is below 0.80, and the estimate is 0.819, so the pre-registered rule does not falsify H1. Second, the D2 vs D1 paired difference still excludes 0 under clustering ([-0.109, -0.059]), so the comparison headline stands. No 'H1 holds narrowly' or 'across vendors' wording exists in results.md or plan.md yet. The fix is a rigor check: add the clustered CI in labels.py, state the 171/15/14 split and the 29 batches in results.md, and in the post say 'about 0.82' rather than a clear pass of the bar. Medium because a careful reader would ask about vendor concentration and the batch-level CI; the promise and the comparison do not depend on it."
+  },
+  {
+   "kind": "text",
+   "severity": "medium",
+   "lens": "method",
+   "claim": "For action (verb) swaps, the clip adds almost nothing over the label text. With video, 29% are caught; with the label text alone (E2b), 26% are. Only 26 of the 58 video-flagged verb swaps are among the 52 text-only flags, so the two arms mostly flag different labels at a similar rate. results.md calls out the label-only effect for hand swaps only. The 'What it catches' section would credit the 29% verb catch to watching the clip, when the data show the video does not help with verb errors.",
+   "evidence": "docs/results.md lr_headline: E1 catch action 0.29 vs E2b catch action 0.26. Recomputed cross-fit flags on the same 200 segments: action flagged with video 58, text-only 52, both 26. E0 has 12 of 20 verb swaps 'unclear' from stills.",
+   "action": "In results.md's label-only paragraph, add the action row next to the hand one. In the post, say verb errors are caught about as often without the video as with it. Do not present the 29% as visual verification.",
+   "cost": "",
+   "where": "repo",
+   "verified": true,
+   "verdict": "Confirmed in docs/results.md lr_headline: catch action is 0.29 with video (E1) and 0.26 from the label text alone (E2b), each at its own 90%-true-pass threshold. The label-only paragraph covers hand swaps only. E0 also marks 12 of 20 verb swaps 'unclear' from stills. So crediting the verb catch to watching the clip says more than the data show. I did not recompute the overlap counts (58/52/26), but the rate comparison alone is enough. The headline (AUROC 0.819 vs 0.641 label-only, overall catch rate) still holds, so the fix is the action row in results.md and one sentence in the post. Medium, repo."
+  },
+  {
+   "kind": "text",
+   "severity": "medium",
+   "lens": "method",
+   "claim": "The per-type reason accuracy is measured against a 25% chance rate, but the reason question has a strong default. On true labels, where nothing is wrong, it answers 'action' 102 of 200 times (51%). So the action reason being right 61.5% of the time is barely above the model's default answer. The object reason (42%, against a 15% default) and the hand reason (74%, against 9%) carry the real signal. This threatens the 'why' section if it says reasons are right for verb errors, and the promise's 'usually why' when applied per type.",
+   "evidence": "docs/results.md lr_reasons: (true label) row hand 18, action 102, object 30, absent 50. lr_types: reason right (all) action 0.615, hand 0.74, object 0.42, absent 0.565. The H3 text in docs/brief.md compares against 'chance (25%)'.",
+   "action": "For each type, report reason accuracy beside the rate at which that reason is chosen on true labels (lift over the default). Reword H3 to 'right more often than its default rate', and drop any claim that it explains verb errors.",
+   "cost": "",
+   "where": "repo",
+   "verified": true,
+   "verdict": "Confirmed in lr_reasons: on true labels the reason question picks 'action' 102 of 200 times (51%), and on action corruptions it picks action 123 of 200 (61.5%). Reason right for flagged action errors is 0.466, below that default. So per-type reason accuracy against a flat 25% chance rate overstates the verb case. Hand (148/200 against 18/200 on true labels) and object (84 against 30) show real lift. H3's overall bar (more than 40%; 0.585 all, 0.633 flagged) still passes, so the promise's 'usually why' holds overall. The fix is a lift-over-default column and a reworded per-type claim in the why section, not a headline change. Also, H3's 'right on most object errors' already fails (0.42 all, 0.476 flagged), which the repo should state. Medium, repo."
+  },
+  {
+   "kind": "code",
+   "severity": "medium",
+   "lens": "repro",
+   "claim": "No results/env.tsv exists, and the provenance in the label run's meta files does not point to the code that made it. E1 and E2 (the headline arms) record git_sha 183a97d, and E2b, E3, E5 and E6 record 3f1c282-dirty. Neither commit contains bench/label_review.py or bench/h1m.py. Both files first appear in 8bc024b. Because the dirty check ignores untracked files, E1 and E2 do not even show -dirty. So the prompts behind AUROC 0.819 cannot be tied to a commit.",
+   "evidence": "results/raw/label-2026-12-13/*.meta.jsonl (git_sha fields); `git show 183a97d:bench/label_review.py` and `git show 3f1c282:bench/label_review.py` both fail; bench/harness.py:94 uses --untracked-files=no; analysis/labels.py main() writes lr_*.tsv but never env.tsv (only analysis/summary.py:566 env() does); `find . -name env.tsv` finds nothing",
+   "action": "Have analysis/labels.py write results/env.tsv from the meta files, and make the harness record a hash of the runner and prompt files, or count untracked bench/ files as dirty. Add one line to results.md saying the code for label-2026-12-13 is bench/label_review.py as committed in 8bc024b. To confirm that cheaply, rerun E1 on 30 segments at HEAD and check that the probabilities match bitwise. E5 shows d2:high is deterministic, so a match proves the prompts are the same.",
+   "cost": "about 150 Decision 2 calls (free), under 5 min",
+   "where": "repo",
+   "verified": true,
+   "verdict": "Confirmed. The label-2026-12-13 meta files record git_sha 183a97d (x2) and 3f1c282-dirty (x5). bench/label_review.py does not exist at 183a97d or 3f1c282 and first appears in 8bc024b. bench/harness.py _git_sha uses --untracked-files=no, so the new untracked runner never marks a run dirty. No results/env.tsv exists outside .cache/pytest, and analysis/labels.py never writes one. The numbers are not wrong, but the repo's 'every number traces to a run' promise breaks for the headline AUROC prompts. The fix is all in the repo: record a runner/prompt hash or count untracked files as dirty, write env.tsv, add a one-line note naming 8bc024b, and optionally rerun a deterministic E1 subset to check it. Nothing changes in the post, so this stays medium."
+  },
+  {
+   "kind": "code",
+   "severity": "medium",
+   "lens": "repro",
+   "claim": "results.md says every number in section L comes from analysis/labels.py, but two prose lines are typed by hand: '77 of 121 left/right swaps ... 12 of 79 both-to-one' and '4 of 48, 8 of 114, 8 of 38'. No script prints them. They also use the full-sample threshold (0.849), while every table uses cross-fit flags. With cross-fit flags the counts are 73/121, 9/79 and 9/38 (three-clause true labels). The label-only hand result is one of the stated threats to a headline sentence.",
+   "evidence": "docs/results.md 'By error type' and 'Clause count' prose; recomputed with labels.arm/matrix/crossfit_flags on results/raw/label-2026-12-13: E2b lr 73 (full 77), both 9 (full 12); E1 true flagged by clauses 4/48, 8/114, 9/38 (full 4, 8, 8); grep finds no analysis code for these counts",
+   "action": "Add an AUTO table to labels.py, for example lr_hand_kinds plus true-flag counts per clause count, using the same cross-fit flags as the tables, and replace the prose numbers with it (or name the threshold used).",
+   "cost": "",
+   "where": "repo",
+   "verified": true,
+   "verdict": "Confirmed. docs/results.md lines 9-10 say every number comes from analysis/labels.py, yet lines 75-76 (77 of 121 left/right, 12 of 79 both-to-one) and lines 114-115 (4/48, 8/114, 8/38) are typed prose outside any AUTO block, and no code in analysis/ prints them. They use a full-sample threshold ('its own 90%-pass threshold'), while the tables use crossfit_flags. The reviewer's cross-fit recount (73, 9, 9) is close, so both qualitative points still hold: text priors drive part of the hand catch rate, and longer labels get flagged more. The headline does not change. But the hand-catch caveat is likely to become a post sentence in the 'why' section, so the numbers should come from an AUTO table using the same cross-fit flags."
+  },
+  {
+   "kind": "scope",
+   "lens": "scope",
+   "severity": "medium",
+   "claim": "E2 (per-clause) failed its rule, but the outline still gives it a 700-word body section and the main figure. A negative design comparison is getting the biggest share of the post. The only thing that needs to survive from it is one sentence saying per-clause did worse.",
+   "evidence": "brief.md Structure row 'the fix | Ask about each clause | per-clause questions... main figure | 700'; plan.md E2 serves '\"Ask about each clause\" + main figure', where body; results.md lr_paired per-clause vs whole -0.05 [-0.064, -0.036]; journal round-1 reading: 'the \"Ask about each clause\" section goes'.",
+   "action": "Change E2's serves to one sentence in the first-try or fix section ('asking about each clause did worse, AUROC 0.77 vs 0.82'). Set where to repo and leave the per-clause row in results.md. Rename the 700-word section around the threshold set on true labels, and move the main figure (catch rate by type at the 90%-pass threshold, E1) there. The post loses nothing; H4 stays in the repo.",
+   "cost": "",
+   "where": "body",
+   "verified": true,
+   "verdict": "The gap is real. brief.md Structure still lists 'Ask about each clause' (700 words, main figure), and plan.md E2 still serves that section in the body. But H4 is false: per-clause minus whole-label is -0.05 [-0.064, -0.036] in lr_paired.tsv. The round-1 journal already decided the section goes and the fix becomes the threshold set on true labels, so the gap is the brief and plan not catching up to that decision, not a live risk to the story. Still, the outline and the main figure's placement have to change: E2 becomes one sentence (0.769 vs 0.819), and the E1 catch-by-type figure at the 90%-pass threshold goes to a section built around that threshold. I put it at medium, not high, because the decision is already made and only the documents lag."
+  },
+  {
+   "kind": "scope",
+   "lens": "scope",
+   "severity": "low",
+   "claim": "E6 (thread T2) can't produce a result until the owner gives verdicts, and the owner can't label for now. Its serves entry still puts it in the body, in 'A reviewer in the loop' (400 words). Without a change, the post either stalls waiting on it or carries a section with no result. It belongs in Parked threads, and the closing section should stand on E1 plus the E6 flag rate alone.",
+   "evidence": "plan.md E6 row status 'owner verdicts pending', serves 'A reviewer in the loop', where body; decision rule 'the post states no E6 result until then'; brief Gate A owner quote '지금 당장은 내가 직접 레이블링할 수 없어서'; results.md lr_audit 67/500 flagged.",
+   "action": "Move E6 verdicts to 'Parked threads' with an un-park condition: the owner judges the manifest. Keep one model-side sentence in the post (13% of 500 real labels flagged, not yet checked by a human) and one limit line. Write the closing section without E6 so Gate B doesn't wait on it. The post loses the real-error check until the owner judges, and it can't state that anyway.",
+   "cost": "",
+   "where": "repo",
+   "verified": true,
+   "verdict": "The gap is partly real. plan.md E6 still serves 'A reviewer in the loop' in the body, and owner verdicts are pending (the owner can't label yet). But the plan's decision rule already says the post states no E6 result until the owner judges. The closing section also has other content that doesn't need E6: review saved at the threshold, limits, and how it was measured. The model-side flag rate is in lr_audit.tsv (67/500, 13.4% [10.7, 16.7]). So the post doesn't stall and won't carry an empty section. The fix is bookkeeping: put E6 verdicts under parked threads with the un-park condition (the owner judges the manifest), and keep the flag-rate sentence plus one limit line. That matches the owner's 'do the rest first'."
+  },
+  {
+   "kind": "experiment",
+   "severity": "low",
+   "lens": "method",
+   "claim": "The E5 noise floor (150 of 150 repeats bitwise identical) disagrees with the repo's own same-day Decision 2 text runs. There, repeat calls differed by up to 0.054. The video repeats were also faster (p50 724 ms vs 811 ms). This fits a cache on identical requests (same file URI, same questions) as well as true determinism. A 'repeat calls are identical' note in the how-it-was-measured section may describe caching rather than run-to-run stability.",
+   "evidence": "docs/results.md lr_repeat: 150/150 identical, max diff 0.0. Section D: 'E5 d2-2026-12-13 ... c: (100, 0.054...)', meaning nonzero Decision 2 differences on text. lr_cost: E5 latency p50 724 ms vs E1 811 ms.",
+   "action": "Run 30 E5 repeats with a fresh upload of the same clip (new file URI) or a whitespace change to the instruction. Note the text vs video difference in results.md, and word the post note as 'identical on repeat calls with the same request'.",
+   "cost": "30 to 150 Decision 2 calls (free), under 10 minutes",
+   "where": "repo",
+   "verified": false
+  },
+  {
+   "kind": "code",
+   "severity": "low",
+   "lens": "repro",
+   "claim": "The command in the header of the run script runs the wrong design. Its 'rest' example passes DESIGN=clause, but the H4 rule picked the whole-label question, and the recorded runs used --design whole. A reader who copies the documented command reruns E2b, E3, E5 and E6 with the per-clause question.",
+   "evidence": "scripts/run_labels.sh line 5 (`STAGE=rest DESIGN=clause`); meta argv for E2b, E3, E5 and E6 shows `--design whole`; analysis/labels.py CHOSEN defaults to whole",
+   "action": "Change the example to DESIGN=whole and cite the H4 result next to it.",
+   "cost": "",
+   "where": "repo",
+   "verified": false
+  },
+  {
+   "kind": "code",
+   "severity": "low",
+   "lens": "repro",
+   "claim": "Section D (pairwise judge) of results.md is pasted console output. It names no command, has no AUTO block and no TSV, and shows raw Python tuples and float noise (for example 'CI (-0.0040000000000000036, ...)' and an E5 dict). It is repo-only, but it does not meet the same trace rule as section L.",
+   "evidence": "docs/results.md, last section ('## D. Pairwise judge'); analysis/d_compare.py prints these lines, but results.md does not say so",
+   "action": "State the command (python analysis/d_compare.py ...), and write its output as a TSV with an AUTO table and rounded numbers, or move it to an archive note.",
+   "cost": "",
+   "where": "repo",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "lens": "scope",
+   "severity": "low",
+   "claim": "The E6 judging manifest grew from the planned 40 flagged + 40 unflagged (80 clips) to all 67 + 67 (134 clips). That is about 70% more work for the owner, the one resource that is short. The extra clips narrow a Wilson CI that feeds at most one post sentence.",
+   "evidence": "plan.md decision rule 'picks the 40 flagged + 40 unflagged clips'; plan.md E6 row '67 + 67 because 67 were flagged'; journal '80 flagged + 80 unflagged ... the owner may stop early'; results.md E6 'all 67 flagged and 67 unflagged'.",
+   "action": "Tell the owner that the first 80 clips of the shuffled manifest are enough, since the journal already says a prefix is a random subsample, and the rest are optional. No rerun needed.",
+   "cost": "",
+   "where": "repo",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "lens": "scope",
+   "severity": "low",
+   "claim": "The 30-segment resolution arms (d2:low, d1:default) add three paired rows. None of their CIs settles anything except D1 default vs D2 low, and the comparison section only needs 'low resolution costs little at 40% of the tokens'. The D1 default vs high and D1 default vs D2 low rows feed no post sentence.",
+   "evidence": "results.md lr_paired: low vs high -0.007 [-0.065, 0.035]; D1 default vs high -0.031 [-0.074, 0.016]; D1 default vs D2 low -0.118 (n=30); brief comparison section 350 words covering D1, resolution and Perception Test.",
+   "action": "Keep at most one resolution sentence in the post (d2 low vs high, n=30, with tokens). Leave the D1 default rows in the repo only, and don't expand the 30-segment arms. The post loses nothing.",
+   "cost": "",
+   "where": "repo",
+   "verified": false
+  }
+ ],
+ "dropped": 0,
+ "unverified": 0
+}

@@ -1,21 +1,33 @@
 # Gap ledger
 
-| id | stage | kind | sev | where | claim | action | status |
-|---|---|---|---|---|---|---|---|
-| P1-1 | plan | text | medium | body | No bar for "well enough to label": no chance or human row | add chance (1/3) and the paper's human MCQ accuracy as reference lines; decision rule in plan | superseded (plan v2) |
-| P1-2 | plan | text | medium | body | Promise and H4 section title assume E4's result | H4 decision rule written before E4; section title after the run | superseded (plan v2) |
-| P1-3 | plan | code | medium | repo | E4 analysis missing: pair alone vs batched, tokens and latency per question | write analysis, own run tag | superseded (plan v2) |
-| P1-4 | plan | scope | medium | repo | E4's d1 arm (528 billed calls) only reconfirms D1 independence | d2:high on all 150 clips; d1:high alone only on the 30 E5 clips | superseded (plan v2) |
-| P1-5 | plan | experiment | medium | repo | E5 noise floor covers only d2 batched | add d1:high to E5; widen if D2 is not bitwise stable | superseded (plan v2) |
-| P1-6 | plan | experiment | medium | repo | Gate compared at one raw threshold, no CI | risk-coverage curve with clip-bootstrap CI, coverage at matched accuracy 0.95; t=0.9 as the reader example | superseded (plan v2) |
-| P1-7 | plan | text | medium | repo | Contamination risk (public DeepMind benchmark) unmentioned | one limits sentence in the post, note in repo | superseded (plan v2) |
-| P1-8 | plan | experiment/scope | medium | repo | Prompted generative baseline (E6) missing vs out of scope | owner decides at Gate A; recommend park | superseded (plan v2) |
-| P1-9 | plan | scope | low | repo | Judge paragraph off the video promise | one sentence with link | superseded (plan v2) |
-| P2-1 | plan | experiment | high | body | E3 mixes model and resolution (d2:high vs d1:default) | H1 = d2:high vs d1:high on all 200; d2:low and d1:default on 30 segments only; design picked on D2, said so | accepted |
-| P2-2 | plan | experiment | high | repo | No label-only control: text alone may reveal corruptions | E2b: chosen design, same variants, no video; AUROC by type; one sentence in post | accepted |
-| P2-3 | plan | experiment | high | repo | Corrupted labels may still be true of the clip | exclusion rule (swap not in own or adjacent labels); audit 20 per type from frame strips; invalid rate in repo | accepted |
-| P2-4 | plan | experiment | high | body | E6 has no comparison group, not blind | at the fixed threshold, 40 flagged + 40 unflagged real labels, shuffled, judged blind; real-error rate per group with Wilson CI | accepted |
-| P2-5 | plan | experiment | medium | repo | Min over clauses depends on clause count | absent donor with the same clause count; AUROC by clause count; mean-score check | accepted |
-| P2-6 | plan | code | medium | repo | Per-clause call count unclear | all clause questions go in one call per variant (calls unchanged); tokens recounted | accepted |
-| P2-7 | plan | text | medium | repo | H2/H5 rules ignore noise; threshold fit on the same labels | clip-bootstrap CIs on type differences; 2-fold cross-fit threshold | accepted |
-| P2-8 | plan | scope | low | repo | E5 D1 arm and judge results add nothing to the post | E5 on d2 only; judge results repo-only, zero post sentences | accepted |
+| id | stage | kind | sev | where | claim | verified | action | status |
+|---|---|---|---|---|---|---|---|---|
+| P1-1 | plan | text | medium | body | No bar for "well enough to label": no chance or human row | - | add chance (1/3) and the paper's human MCQ accuracy as reference lines; decision rule in plan | superseded (plan v2) |
+| P1-2 | plan | text | medium | body | Promise and H4 section title assume E4's result | - | H4 decision rule written before E4; section title after the run | superseded (plan v2) |
+| P1-3 | plan | code | medium | repo | E4 analysis missing: pair alone vs batched, tokens and latency per question | - | write analysis, own run tag | superseded (plan v2) |
+| P1-4 | plan | scope | medium | repo | E4's d1 arm (528 billed calls) only reconfirms D1 independence | - | d2:high on all 150 clips; d1:high alone only on the 30 E5 clips | superseded (plan v2) |
+| P1-5 | plan | experiment | medium | repo | E5 noise floor covers only d2 batched | - | add d1:high to E5; widen if D2 is not bitwise stable | superseded (plan v2) |
+| P1-6 | plan | experiment | medium | repo | Gate compared at one raw threshold, no CI | - | risk-coverage curve with clip-bootstrap CI, coverage at matched accuracy 0.95; t=0.9 as the reader example | superseded (plan v2) |
+| P1-7 | plan | text | medium | repo | Contamination risk (public DeepMind benchmark) unmentioned | - | one limits sentence in the post, note in repo | superseded (plan v2) |
+| P1-8 | plan | experiment/scope | medium | repo | Prompted generative baseline (E6) missing vs out of scope | - | owner decides at Gate A; recommend park | superseded (plan v2) |
+| P1-9 | plan | scope | low | repo | Judge paragraph off the video promise | - | one sentence with link | superseded (plan v2) |
+| P2-1 | plan | experiment | high | body | E3 mixes model and resolution (d2:high vs d1:default) | - | H1 = d2:high vs d1:high on all 200; d2:low and d1:default on 30 segments only; design picked on D2, said so | accepted |
+| P2-2 | plan | experiment | high | repo | No label-only control: text alone may reveal corruptions | - | E2b: chosen design, same variants, no video; AUROC by type; one sentence in post | accepted |
+| P2-3 | plan | experiment | high | repo | Corrupted labels may still be true of the clip | - | exclusion rule (swap not in own or adjacent labels); audit 20 per type from frame strips; invalid rate in repo | accepted |
+| P2-4 | plan | experiment | high | body | E6 has no comparison group, not blind | - | at the fixed threshold, 40 flagged + 40 unflagged real labels, shuffled, judged blind; real-error rate per group with Wilson CI | accepted |
+| P2-5 | plan | experiment | medium | repo | Min over clauses depends on clause count | - | absent donor with the same clause count; AUROC by clause count; mean-score check | accepted |
+| P2-6 | plan | code | medium | repo | Per-clause call count unclear | - | all clause questions go in one call per variant (calls unchanged); tokens recounted | accepted |
+| P2-7 | plan | text | medium | repo | H2/H5 rules ignore noise; threshold fit on the same labels | - | clip-bootstrap CIs on type differences; 2-fold cross-fit threshold | accepted |
+| P2-8 | plan | scope | low | repo | E5 D1 arm and judge results add nothing to the post | - | E5 on d2 only; judge results repo-only, zero post sentences | accepted |
+| E3-1 | experiments | experiment | medium | repo | Main split is 171/15/14 across vendors from 29 batches; segment bootstrap ignores batch clustering; clustered AUROC CI [0.782, 0.850] includes the 0.80 bar | yes | batch-cluster CI in labels.py (headline, paired); vendor split in results.md; post says 'about 0.82' | done (f4c34e3, results.md); post wording carried to the draft |
+| E3-2 | experiments | text | medium | repo | Verb swaps are caught about as often from the label text alone (0.26 vs 0.29; 26 of 58 overlap); results.md credited only hands to text | yes | lr_type_overlap + action sentence in results.md; post says verb errors are caught about as often without the video | open: post sentence waits for the draft (repo part done, lr_type_overlap) |
+| E3-3 | experiments | text | medium | repo | Per-type reason accuracy read against 25% chance, but the reason question defaults to 'action' (51% on true labels) | yes | lift-over-default column in lr_types; H3 per-type note; object part of H3 fails; no claim that it explains verb errors | open: why-section wording waits for the draft (repo part done, lr_types lift column) |
+| E3-4 | experiments | code | medium | repo | Label-run meta SHAs predate the runner; untracked files never mark dirty; no results/env.tsv | yes | harness marks untracked bench/ dirty + code_hash; labels.py writes env.tsv; results.md names 8bc024b; E1h rerun at 758beb6 | done (f4c34e3; E1h 150/150 bitwise identical) |
+| E3-5 | experiments | code | medium | repo | Hand-kind and clause-count prose numbers typed by hand with the full-sample threshold | yes | AUTO lr_hand_kinds, lr_clause_flags from cross-fit flags; prose rewritten | done (f4c34e3, results.md) |
+| E3-6 | experiments | scope | medium | body | Outline still gives the failed per-clause design a 700-word section and the main figure | yes | E2 -> one sentence, where repo; section renamed 'Set the bar on true labels' with the E1 catch-by-type figure | done (brief.md Structure, plan.md E1/E2) |
+| E3-7 | experiments | scope | low | repo | E6 verdicts pending but E6 still serves a body section | yes | E6 verdicts parked with un-park condition; post keeps the model-side flag rate + one limit line | done (notes.md, plan.md E6) |
+| E3-8 | experiments | experiment | low | repo | E5 bitwise identity may be a cache on identical requests | unverified | E5b with fresh uploads (new file URIs); results.md note (text judge 'same request again' is also 0.000, so the premise was partly off) | done (E5b 150/150 identical, label-check-2026-12-13) |
+| E3-9 | experiments | code | low | repo | run_labels.sh header example uses DESIGN=clause | unverified | DESIGN=whole with the H4 note | done (f4c34e3) |
+| E3-10 | experiments | code | low | repo | Section D is pasted console output with no command and raw tuples | unverified | command stated, d_compare.py prints rounded tables, E5 conditions named | done (d_compare.py, results.md D) |
+| E3-11 | experiments | scope | low | repo | E6 manifest grew to 134 clips, 70% more owner work | unverified | tell the owner at Gate B that the first 80 shuffled clips suffice | done (notes.md parked thread; Gate B message) |
+| E3-12 | experiments | scope | low | repo | 30-segment D1 default rows feed no post sentence | unverified | at most one resolution sentence; D1 default rows repo only; no expansion | done (plan.md E3 serves) |

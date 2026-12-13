@@ -1,4 +1,7 @@
-"""Candidate D: Decision 2 vs Decision 1 as a pairwise judge on the same 1,000 HelpSteer3 pairs."""
+"""Candidate D: Decision 2 vs Decision 1 as a pairwise judge on the same 1,000 HelpSteer3 pairs.
+
+    python analysis/d_compare.py [d2-2026-12-13 d1-2026-12-13 d1-2026-12-03]   # output pasted in docs/results.md D
+"""
 import json, sys, statistics as st
 from collections import defaultdict
 import numpy as np
@@ -15,7 +18,7 @@ def judge(tag):
         if r.get("condition") != "main": continue
         by[r["pair_id"]][r["order"]] = M.p_first(r["parsed"]["p_a"], r["order"]); lab[r["pair_id"]] = r["label"]; lat.append(r["latency_ms"])
     return by, lab, lat
-tags = sys.argv[1:] or ["d2-2026-12-13", "d1-2026-12-03", "d1-2026-12-13"]
+tags = sys.argv[1:] or ["d2-2026-12-13", "d1-2026-12-13", "d1-2026-12-03"]
 J = {t: judge(t) for t in tags}
 common = set.intersection(*[{p for p, o in J[t][0].items() if len(o) == 2} for t in tags])
 ids = sorted(common); print("pairs with both orders in every run:", len(ids))
@@ -32,8 +35,9 @@ t0, t1 = tags[0], tags[1]
 (p0, y, *_), (p1, _, *_) = P[t0], P[t1]
 for name, f in [("accuracy", M.accuracy), ("Brier", M.brier)]:
     d = M.bootstrap(lambda x0, x1, yy: f(x0, yy) - f(x1, yy), p0, p1, y)
-    print(f"{t0} minus {t1} {name}: {f(p0,y)-f(p1,y):+.4f}, 95% CI {d}")
-# E5: multi-question independence (answer for the judged pair alone vs beside other questions)
+    print(f"{t0} minus {t1} {name}: {f(p0,y)-f(p1,y):+.4f}, 95% CI [{d[0]:+.4f}, {d[1]:+.4f}]")
+# E5: the judged pair alone (a) vs a2 = the same request again, c/d/f = beside other questions in one call
+E5_NAMES = {"a2": "same request again", "c": "beside c", "d": "beside d", "f": "beside f (big)"}
 def e5(tag):
     g = defaultdict(dict)
     for r in load(tag, "E5"): g[r["pair_id"]][r["condition"]] = r["parsed"]["p_a"]
@@ -42,6 +46,9 @@ def e5(tag):
         diffs = [abs(v[c] - v["a"]) for v in g.values() if c in v and "a" in v]
         if diffs: out[c] = (len(diffs), max(diffs), float(np.mean(diffs)))
     return out
+print("\nE5: abs difference of p_a vs the pair asked alone (calls, max, mean)")
+print("| run | " + " | ".join(E5_NAMES.values()) + " |"); print("|---|" + "---|" * len(E5_NAMES))
 for t in tags:
-    try: print("E5", t, e5(t))
-    except FileNotFoundError: print("E5", t, "not run")
+    try: o = e5(t)
+    except FileNotFoundError: print(f"| {t} | not run |"); continue
+    print(f"| {t} | " + " | ".join(f"{o[c][0]}, {o[c][1]:.3f}, {o[c][2]:.4f}" if c in o else "" for c in E5_NAMES) + " |")
