@@ -4,10 +4,10 @@
 - rounds: P E D R
 - cycle: initial
 - post-branch: <blog branch, written before the branch is created>
-- github: <owner/name of the companion repo, once pushed>
+- github: not created (run constraints: local only); planned bzantium/gemini-decision-2-label-review
 
 - [x] plan-review: Phase 1 plan review | evidence: docs/reviews/P2/
-- [ ] gate-a: the owner approved brief, plan and cap | evidence: docs/brief.md approved <YYYY-MM-DD>
+- [x] gate-a: the owner approved brief, plan and cap | evidence: docs/brief.md approved 2026-12-13
 - [ ] exp-review-1: Phase 2 round 1 ran and was reviewed | evidence: docs/reviews/E<n>/
 - [ ] exp-review-2 (optional): round 2 ran and was reviewed | evidence: docs/reviews/E<n>/
 - [ ] draft-review-1: Phase 3 draft written and reviewed, round 1 | evidence: docs/reviews/D<n>/

@@ -63,3 +63,6 @@
 
 - **Approved:** 2026-12-13. Owner: "제안대로 해주고 계산상한은 없이진행. 근데 지금 당장은 내가 직접 레이블링할 수 없어서 일단 그외것 먼저 진행해줘." Title 1, repo name gemini-decision-2-label-review, human reference option A (owner verdicts later), run.js for the rest.
 - **Compute cap:** none set by the owner (Decision 2 free; Decision 1 billed, expected about USD 1). Planned: about 3,800 Decision 2 and 1,150 Decision 1 calls; anything far beyond the plan is journaled with why.
+- **Changes applied:** plan.md E6 row and decision rule (owner verdicts via a blind judging page, pending; the agent never judges), compute line (no cap). Title: candidate 1.
+- **Companion repo on GitHub:** not created. The run constraints above (nothing leaves this machine, no GitHub repo creation) override the default Gate A step; the planned name is bzantium/gemini-decision-2-label-review, created private only when the owner lifts the constraint. The local working folder keeps its name.
+- **Owner's open question (same message):** "아니면 일부러 틀린라벨은 빼고 실험 진행하면 직접 안해도 되지 않을지?" E1-E5 and E0 need no owner labels (corruptions are known-wrong, true labels are human-audited), so they run now. Only E6 (are the real labels the model flags actually wrong?) needs a human; dropping it would remove the real-error check, not the need for labels. To answer at the next owner message.
