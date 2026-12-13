@@ -7,7 +7,9 @@ Definitions (docs/plan.md):
   correct?". clause design: the largest P(no) over the label's clause questions (= 1 - min P(yes)).
 - AUROC: corrupted labels (positive) vs true labels, pooled over the four corruption types, or one
   type vs true. 95% CIs: 1,000-sample bootstrap over segments (seed 0), paired when two configs
-  are compared on the same segments.
+  are compared on the same segments. Segments from one Human-1M batch share a camera setup and a
+  label style, so the headline and paired tables also give a batch-cluster bootstrap (whole
+  batches resampled, 1,000 samples, seed 0).
 - threshold: set on true labels only so 90% of them pass (flag = score above the 90th percentile
   of true-label scores), cross-fitted: 2 folds over segments, each fold's threshold comes from the
   other fold's true labels. catch rate = share of corrupted labels flagged.
@@ -19,6 +21,7 @@ import collections
 import json
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -37,6 +40,17 @@ N_BOOT = 1000
 # Result (label-2026-12-13): per-clause AUROC 0.769 vs whole 0.819, paired diff -0.050 [-0.064, -0.036],
 # so the rule picks whole.
 CHOSEN = os.environ.get("LR_CHOSEN", "whole")
+
+
+def seg_info():
+    """{seg_id: segment record} from data/h1m/segments.jsonl (batch, vendor, variants, corrupted clause)."""
+    p = os.path.join(ROOT, "data/h1m/segments.jsonl")
+    if not os.path.exists(p):
+        return {}
+    return {r["seg_id"]: r for r in map(json.loads, open(p))}
+
+
+SEGS = seg_info()
 
 
 def load(dirs):
@@ -126,6 +140,24 @@ def boot(stat, X, n=N_BOOT, seed=0):
     return float(lo), float(hi)
 
 
+def boot_cluster(stat, X, groups, n=N_BOOT, seed=0):
+    """Bootstrap that resamples whole groups (batches) with replacement; rows keep their group."""
+    rng = np.random.default_rng(seed)
+    groups = np.asarray(groups)
+    ids = sorted(set(groups))
+    rows = [np.flatnonzero(groups == g) for g in ids]
+    vals = []
+    for _ in range(n):
+        pick = rng.integers(0, len(ids), len(ids))
+        vals.append(stat(X[np.concatenate([rows[i] for i in pick])]))
+    lo, hi = np.nanpercentile(np.array(vals), [2.5, 97.5])
+    return float(lo), float(hi)
+
+
+def batches(segs):
+    return [SEGS[s]["batch"] if s in SEGS else s for s in segs]
+
+
 def r3(x):
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), 3)
 
@@ -153,7 +185,7 @@ def main_arm(recs):
 
 
 def headline(recs):
-    h = ["arm", "segments", "AUROC", "AUROC 95% CI", "true flagged (cross-fit)", "catch all", "catch hand",
+    h = ["arm", "segments", "AUROC", "AUROC 95% CI", "AUROC 95% CI (batch cluster)", "true flagged (cross-fit)", "catch all", "catch hand",
          "catch action", "catch object", "catch absent", "flag at 0.5 true", "flag at 0.5 corrupted", "source"]
     rows = []
     for exp, cfg, des, vid, split, name in ARMS + chosen_arms():
@@ -162,7 +194,8 @@ def headline(recs):
         if len(segs) < 10:
             continue
         F = crossfit_flags(X)
-        rows.append([name, len(segs), r3(auroc_all(X)), ci(boot(auroc_all, X)), r3(F[:, 0].mean()),
+        rows.append([name, len(segs), r3(auroc_all(X)), ci(boot(auroc_all, X)),
+                     ci(boot_cluster(auroc_all, X, batches(segs))), r3(F[:, 0].mean()),
                      r3(F[:, 1:].mean())] + [r3(F[:, j].mean()) for j in range(1, 5)] +
                     [r3((X[:, 0] > 0.5).mean()), r3((X[:, 1:] > 0.5).mean()), f"{recs_tag(by)}/{exp}.jsonl"])
     return h, rows
@@ -176,7 +209,7 @@ def recs_tag(by):
 
 
 def paired_rows(recs):
-    h = ["comparison", "segments", "AUROC A", "AUROC B", "B - A", "95% CI (paired)"]
+    h = ["comparison", "segments", "AUROC A", "AUROC B", "B - A", "95% CI (paired)", "95% CI (paired, batch cluster)"]
     rows = []
     pairs = [
         ("per-clause (B) vs whole-label (A), d2:high", ("E1", "d2:high", "whole", True), ("E2", "d2:high", "clause", True), None),
@@ -198,30 +231,33 @@ def paired_rows(recs):
         _, XB = matrix(B, segs)
         XX = np.concatenate([XA, XB], 1)
         d = lambda Z: auroc_all(Z[:, 5:]) - auroc_all(Z[:, :5])  # noqa: E731
-        rows.append([name, len(segs), r3(auroc_all(XA)), r3(auroc_all(XB)), r3(d(XX)), ci(boot(d, XX))])
+        rows.append([name, len(segs), r3(auroc_all(XA)), r3(auroc_all(XB)), r3(d(XX)), ci(boot(d, XX)),
+                     ci(boot_cluster(d, XX, batches(segs)))])
     return h, rows
 
 
 def types(recs):
     """Per type for the main arm: AUROC, cross-fit catch with Wilson CI, reason accuracy."""
     h = ["type", "AUROC vs true", "catch (cross-fit)", "catch 95% CI (Wilson)", "reason right (all)", "reason right (flagged)",
-         "n"]
+         "same reason on true labels", "lift over default", "n"]
     by = main_arm(recs)
     segs, X = matrix(by)
     if len(segs) < 10:
         return h, []
     F = crossfit_flags(X)
+    true_reason = collections.Counter(reason(by[s]["true"]) for s in segs)
     rows = []
     for j, t in enumerate(TYPES, 1):
         rs = [by[s][t] for s in segs]
         right = np.array([reason(r) == t for r in rs])
         k = int(F[:, j].sum())
+        base = true_reason.get(t, 0) / len(segs)  # how often this reason is the top choice when nothing is wrong
         rows.append([t, r3(auroc_type(X, j)), r3(F[:, j].mean()), ci(wilson(k, len(segs))), r3(right.mean()),
-                     r3(right[F[:, j]].mean()) if k else None, len(segs)])
+                     r3(right[F[:, j]].mean()) if k else None, r3(base), r3(right.mean() - base), len(segs)])
     allr = np.array([reason(by[s][t]) == t for s in segs for t in TYPES])
     allf = F[:, 1:].ravel()
     rows.append(["all corrupted", r3(auroc_all(X)), r3(F[:, 1:].mean()), ci(wilson(int(allf.sum()), allf.size)),
-                 r3(allr.mean()), r3(allr[allf].mean()) if allf.any() else None, allf.size])
+                 r3(allr.mean()), r3(allr[allf].mean()) if allf.any() else None, None, None, allf.size])
     return h, rows
 
 
@@ -272,23 +308,105 @@ def clause_counts(recs):
     return h, rows
 
 
-def repeat(recs):
-    """E5: the same calls again; bitwise equality of every probability."""
-    h = ["arm", "calls paired", "identical (all probabilities)", "max abs diff", "same top reason"]
-    exp = "E2" if CHOSEN == "clause" else "E1"
-    A = {(r["seg_id"], r["variant"]): r for r in recs if r["exp"] == exp and r["config"] == "d2:high" and r.get("ok")}
-    B = {(r["seg_id"], r["variant"]): r for r in recs if r["exp"] == "E5" and r.get("ok")}
-    keys = sorted(set(A) & set(B))
-    if not keys:
+def clauses(text):
+    """Same split as bench/h1m.py clauses() (kept here so analysis needs no pyarrow)."""
+    out = []
+    for c in text.strip().rstrip(".").split(","):
+        c = re.sub(r"^\s*and\s+", "", c).strip()
+        if c:
+            out.append(c)
+    return out
+
+
+def hand_kind(seg_id):
+    """'left/right' when the hand swap flips left and right, 'both to one' when it replaces 'both'."""
+    sg = SEGS.get(seg_id)
+    if not sg or "hand" not in sg.get("corrupted_clause", {}):
+        return None
+    k = sg["corrupted_clause"]["hand"]
+    parts = clauses(sg["variants"]["true"])
+    clause = parts[k] if k < len(parts) else ""
+    return "both to one" if re.search(r"\bboth\s+hands?\b", clause, re.I) else "left/right"
+
+
+def hand_kinds(recs):
+    """Hand swaps by kind: cross-fit catch with video (main arm) and without it (E2b)."""
+    h = ["arm", "hand swap kind", "swaps", "flagged (cross-fit)", "catch"]
+    rows = []
+    for exp, vid, name in ((("E2" if CHOSEN == "clause" else "E1"), True, "with video"), ("E2b", False, "label only")):
+        by = arm(recs, exp, "d2:high", CHOSEN, vid)
+        segs, X = matrix(by)
+        if len(segs) < 10:
+            continue
+        F = crossfit_flags(X)
+        kinds = np.array([hand_kind(s) for s in segs])
+        for k in ("left/right", "both to one"):
+            m = kinds == k
+            rows.append([f"{exp} {name}", k, int(m.sum()), int(F[m, 1].sum()), r3(F[m, 1].mean()) if m.any() else None])
+    return h, rows
+
+
+def clause_flags(recs):
+    """True labels flagged at the cross-fit threshold, by the segment's clause count (main arm and E2b)."""
+    h = ["arm", "clauses", "true labels", "flagged (cross-fit)", "flag rate"]
+    rows = []
+    for exp, vid, name in ((("E2" if CHOSEN == "clause" else "E1"), True, "with video"), ("E2b", False, "label only")):
+        by = arm(recs, exp, "d2:high", CHOSEN, vid)
+        segs, X = matrix(by)
+        if len(segs) < 10:
+            continue
+        F = crossfit_flags(X)
+        nc = np.array([by[s]["true"]["true_n_clauses"] for s in segs])
+        for k in sorted(set(nc)):
+            m = nc == k
+            rows.append([f"{exp} {name}", int(k), int(m.sum()), int(F[m, 0].sum()), r3(F[m, 0].mean())])
+    return h, rows
+
+
+def type_overlap(recs):
+    """Per type: corrupted labels flagged with video, without it, and by both (cross-fit, same segments)."""
+    h = ["type", "segments", "flagged with video", "flagged label only", "flagged by both"]
+    A = arm(recs, ("E2" if CHOSEN == "clause" else "E1"), "d2:high", CHOSEN)
+    B = arm(recs, "E2b", "d2:high", CHOSEN, False)
+    segs = sorted(s for s in A if s in B and all(v in A[s] and v in B[s] for v in VARS))
+    if len(segs) < 10:
         return h, []
-    same, diffs, rsame = 0, [], 0
-    for k in keys:
-        pa, pb = A[k]["answers"], B[k]["answers"]
-        d = max(abs(pa[q]["probabilities"][c] - pb[q]["probabilities"].get(c, -9)) for q in pa for c in pa[q]["probabilities"])
-        diffs.append(d)
-        same += d == 0
-        rsame += reason(A[k]) == reason(B[k])
-    return h, [[f"{exp} vs E5, d2:high, {CHOSEN}", len(keys), same, r3(max(diffs)) if diffs else None, rsame]]
+    FA, FB = crossfit_flags(matrix(A, segs)[1]), crossfit_flags(matrix(B, segs)[1])
+    return h, [[t, len(segs), int(FA[:, j].sum()), int(FB[:, j].sum()), int((FA[:, j] & FB[:, j]).sum())]
+               for j, t in enumerate(TYPES, 1)]
+
+
+REPEATS = [  # (exp, what it repeats)
+    ("E5", "same request again (cached file URI)"),
+    ("E1h", "E1 rerun at a clean commit (provenance check, review E3-4)"),
+    ("E5b", "same clip uploaded again (new file URI, review E3-8)"),
+]
+
+
+def repeat(recs):
+    """E5 and the checks: the same calls again; bitwise equality of every probability vs the main arm."""
+    h = ["arm", "what", "calls paired", "identical (all probabilities)", "max abs diff", "same top reason", "source"]
+    exp = "E2" if CHOSEN == "clause" else "E1"
+    A = {(r["seg_id"], r["variant"]): r for r in recs
+         if r["exp"] == exp and r["config"] == "d2:high" and r["design"] == CHOSEN and r.get("ok")}
+    rows = []
+    for rexp, what in REPEATS:
+        B = {(r["seg_id"], r["variant"]): r for r in recs if r["exp"] == rexp and r["design"] == CHOSEN and r.get("ok")}
+        keys = sorted(set(A) & set(B))
+        if not keys:
+            continue
+        same, diffs, rsame = 0, [], 0
+        for k in keys:
+            pa, pb = A[k]["answers"], B[k]["answers"]
+            d = max(abs(pa[q]["probabilities"][c] - pb[q]["probabilities"].get(c, -9)) for q in pa
+                    for c in pa[q]["probabilities"])
+            diffs.append(d)
+            same += d == 0
+            rsame += reason(A[k]) == reason(B[k])
+        tag = next(iter(B.values()))["run_tag"]
+        rows.append([f"{exp} vs {rexp}, d2:high, {CHOSEN}", what, len(keys), same, r3(max(diffs)), rsame,
+                     f"{tag}/{rexp}.jsonl"])
+    return h, rows
 
 
 def cost(recs):
@@ -348,16 +466,41 @@ def dataset(recs):
     b = json.load(open(p))
     rows = [["batches", len(b["batches"])], ["vendors", len(b["vendors"])], ["segments picked", b["picked"]]]
     rows += [[k.replace("_", " "), v] for k, v in sorted(b["counts"].items())]
+    for split in ("main", "audit"):
+        sg = [r for r in SEGS.values() if r.get("split") == split]
+        if not sg:
+            continue
+        vc = collections.Counter(r["vendor"] for r in sg).most_common()
+        rows += [[f"{split} split: segments", len(sg)], [f"{split} split: batches", len({r['batch'] for r in sg})],
+                 [f"{split} split: segments per vendor", " / ".join(str(n) for _, n in vc)]]
     return ["item", "value"], rows
 
 
 TABLES = {"lr_dataset": dataset, "lr_e0": e0, "lr_headline": headline, "lr_paired": paired_rows, "lr_types": types,
           "lr_type_diffs": type_diffs, "lr_reasons": reasons, "lr_clauses": clause_counts, "lr_repeat": repeat,
-          "lr_audit": audit, "lr_cost": cost}
+          "lr_audit": audit, "lr_cost": cost, "lr_hand_kinds": hand_kinds, "lr_clause_flags": clause_flags,
+          "lr_type_overlap": type_overlap}
+
+
+def env(dirs):
+    """results/env.tsv: provenance of every runner process of these run tags, from <exp>.meta.jsonl."""
+    h = ["source", "git_sha", "code_hash", "time", "python", "versions", "argv"]
+    rows = []
+    for d in dirs:
+        for f in sorted(os.listdir(d)):
+            if f.endswith(".meta.jsonl"):
+                for line in open(os.path.join(d, f)):
+                    m = json.loads(line)
+                    rows.append([f"{os.path.basename(os.path.normpath(d))}/{f[:-len('.meta.jsonl')]}.jsonl",
+                                 m.get("git_sha", ""), m.get("code_hash", ""), m.get("time", ""), m.get("python", ""),
+                                 " ".join(f"{k}={v}" for k, v in m.get("versions", {}).items()),
+                                 " ".join(m.get("argv", []))])
+    return h, rows
 
 
 def main(dirs):
     recs = load(dirs)
+    print("wrote", S.write_tsv("env", *env(dirs)))
     tables = {k: f(recs) for k, f in TABLES.items()}
     for k, (h, rows) in tables.items():
         print("wrote", S.write_tsv(k, h, rows), f"({len(rows)} rows)")

@@ -75,18 +75,20 @@ def questions(label: str, design: str) -> dict:
 
 
 class Uploader:
-    def __init__(self, client):
+    def __init__(self, client, fresh: bool = False):
         self.c = client
+        self.fresh = fresh  # E5b: upload again, ignore and don't touch the URI cache
         self.lock = threading.Lock()
         self.locks: dict[str, threading.Lock] = {}
         self.cache = json.loads(UPLOADS.read_text()) if UPLOADS.exists() else {}
+        self.fresh_cache: dict[str, dict] = {}
 
     def uri(self, path: Path) -> str:
         key = str(path.relative_to(ROOT))
         with self.lock:
             lk = self.locks.setdefault(key, threading.Lock())
         with lk:
-            u = self.cache.get(key)
+            u = self.fresh_cache.get(key) if self.fresh else self.cache.get(key)
             if u and time.time() - u["t"] < 40 * 3600:
                 return u["uri"]
             for attempt in range(5):
@@ -101,8 +103,11 @@ class Uploader:
                         raise
                     time.sleep(5 * 2 ** attempt)
             with self.lock:
-                self.cache[key] = {"uri": f.uri, "t": time.time()}
-                UPLOADS.write_text(json.dumps(self.cache))
+                if self.fresh:
+                    self.fresh_cache[key] = {"uri": f.uri, "t": time.time()}
+                else:
+                    self.cache[key] = {"uri": f.uri, "t": time.time()}
+                    UPLOADS.write_text(json.dumps(self.cache))
             return f.uri
 
 
@@ -118,11 +123,13 @@ def main() -> None:
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--rep", type=int, default=0, help="repeat index (E5)")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--fresh-upload", action="store_true",
+                    help="upload each clip again (new file URI) instead of reusing the cached one (E5b)")
     a = ap.parse_args()
 
     from google import genai
     client = genai.Client(http_options={"api_version": "v1beta"})
-    up = Uploader(client)
+    up = Uploader(client, fresh=a.fresh_upload)
     segs = h1m.load(a.split)
     if a.n:
         segs = segs[: a.n]
@@ -155,7 +162,7 @@ def main() -> None:
                "batch": seg["batch"], "variant": variant, "label": label, "config": cfg, "model": MODELS[m],
                "resolution": res, "design": a.design, "video": not a.no_video, "rep": a.rep,
                "n_clauses": len(h1m.clauses(label)), "true_n_clauses": seg["n_clauses"],
-               "duration_s": seg["duration"], "t_start": dt.datetime.now(dt.timezone.utc).isoformat()}
+               "duration_s": seg["duration"], "fresh_upload": a.fresh_upload, "t_start": dt.datetime.now(dt.timezone.utc).isoformat()}
         for attempt in range(6):
             t = time.time()
             try:

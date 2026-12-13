@@ -2,7 +2,7 @@
 # Label review on Human-1M T2 (docs/plan.md E1-E6). One run tag; each experiment in its own process,
 # resumable (rerun the same command to fill gaps). Clips must exist: python bench/h1m.py build && python bench/h1m.py clips
 #   RUN_TAG=label-2026-12-13 STAGE=design bash scripts/run_labels.sh   # E1, E2
-#   RUN_TAG=label-2026-12-13 STAGE=rest DESIGN=clause bash scripts/run_labels.sh   # E2b, E3, E5, E6
+#   RUN_TAG=label-2026-12-13 STAGE=rest DESIGN=whole bash scripts/run_labels.sh   # E2b, E3, E5, E6 (H4: whole-label won, docs/results.md lr_paired)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source scripts/env.sh

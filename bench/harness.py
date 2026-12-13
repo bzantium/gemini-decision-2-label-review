@@ -13,6 +13,7 @@ vars that change behavior (never host names, local paths or anything that looks 
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.metadata
 import json
 import os
@@ -93,9 +94,29 @@ def _git_sha() -> str:
                              timeout=5).stdout.strip()  # fmt: skip
         dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
                                capture_output=True, text=True, timeout=5).stdout.strip()  # fmt: skip
-        return (sha + ("-dirty" if dirty else "")) or "unknown"
+        # An untracked runner (a new bench/*.py not yet committed) also makes the run dirty: the
+        # recorded SHA would not contain the code that ran (review E3-4).
+        untracked = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", *CODE_DIRS],
+                                   capture_output=True, text=True, timeout=5).stdout.strip()  # fmt: skip
+        return (sha + ("-dirty" if dirty or untracked else "")) or "unknown"
     except Exception:
         return "unknown"
+
+
+CODE_DIRS = ("bench",)
+
+
+def code_hash() -> str:
+    """sha256 (first 12 hex) over bench/*.py, sorted by name: ties a run to its runner and prompt text
+    even when the git SHA is dirty."""
+    root = os.path.dirname(os.path.abspath(__file__))
+    h = hashlib.sha256()
+    for f in sorted(os.listdir(root)):
+        if f.endswith(".py"):
+            h.update(f.encode() + b"\0")
+            with open(os.path.join(root, f), "rb") as fh:
+                h.update(fh.read())
+    return h.hexdigest()[:12]
 
 
 def meta(extra: dict | None = None) -> dict:
@@ -109,7 +130,7 @@ def meta(extra: dict | None = None) -> dict:
     env = {k: _redact(v) for k, v in sorted(os.environ.items())
            if (k.startswith(ENV_PREFIXES) or k in ENV_NAMES) and not any(s in k for s in SKIP)}
     # The platform, not the host name: host names and paths are private and the results go public.
-    m = {"git_sha": _git_sha(), "time": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+    m = {"git_sha": _git_sha(), "code_hash": code_hash(), "time": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
          "platform": f"{platform.system()}-{platform.machine()}", "python": platform.python_version(),
          "versions": versions, "env": env}  # fmt: skip
     m.update(extra or {})
