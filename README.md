@@ -42,24 +42,28 @@ RUN_TAG=label-2026-12-13 STAGE=rest DESIGN=whole bash scripts/run_labels.sh   # 
 RUN_TAG=label-check-2026-12-13 STAGE=check bash scripts/run_labels.sh         # E1h clean-commit rerun, E5b fresh uploads
 uv run python analysis/labels.py results/raw/label-2026-12-13 results/raw/label-check-2026-12-13   # tables into docs/results.md
 uv run python analysis/plots.py                   # the post's figures in docs/figures/
-uv run python analysis/cover.py                   # the cover candidates
+uv run python analysis/cover.py                   # the cover candidates (docs/figures/covers.png)
 ```
 
 Where each number in the post comes from (all tables in [docs/results.md](docs/results.md)):
 
 | post | table | run |
 |---|---|---|
-| AUROC 0.82, 41% of real labels at 0.5, bar near 0.85, 54% caught | `lr_headline` | E1 |
-| catch rate per kind, text-only bars, verb overlap (58, 52, 26) | `lr_types`, `lr_type_overlap`, `lr_hand_kinds` | E1, E2b |
+| AUROC 0.82; at 0.5, 84% of wrong and 41% of real labels flagged; 54% caught at the bar | `lr_headline` | E1 |
+| both bars near 0.85, set on 100 real labels each | `lr_bars` | E1 |
+| catch per kind with the clip and from the text alone (69/9, 65/41, 52/34, 29/26) | `lr_headline`, `lr_types`, `lr_type_overlap` | E1, E2b |
 | per-clause question 0.77 | `lr_headline`, `lr_paired` | E2 |
-| Decision 1: 0.74, 36%, 13.5% | `lr_headline`, `lr_paired` | E3 |
-| low vs high resolution on 30 segments | `lr_paired` | E3 |
-| reason question: 59%, 51% default, 62% verb, 74% hand | `lr_types`, `lr_reasons` | E1 |
-| three-clause labels flagged 9 of 38 | `lr_clause_flags` | E1 |
-| corruption audit (12 of 20 verb swaps unclear, 5 and 3 of 20 still true) | `lr_e0` | E0 (`bench/e0_sheets.py`, a model-assisted check of frame strips, not a human review) |
+| shirt example scores (0.07, 0.97, 0.87, 0.87, 0.24) | `results/raw/label-2026-12-13/E1.jsonl`, segment `17742690-e195-s51` | E1 |
+| about 0.8 s per call at the median | `lr_cost` | E1 |
 | identical on repeat calls | `lr_repeat` | E5, E5b, E1h |
-| 67 of 500 real labels flagged | `lr_audit` | E6 |
-| Perception Test: 85% vs 73%, high vs low | section A | `bench_video/` |
+| some broken labels still true of the clip | `lr_e0` | E0 (`bench/e0_sheets.py`, a model-assisted check of frame strips, not a human review) |
+| 67 of 500 real labels flagged (13%) | `lr_audit` | E6 |
+| 200 segments from 29 batches, most from one vendor | `lr_dataset` | `bench/h1m.py build` |
+
+The example frames come from `uv run python analysis/example_frames.py`. The repo also holds
+checks the post leaves out: Decision 1 at high resolution (AUROC 0.735, table above), low vs high
+resolution on 30 segments (`lr_paired`), the reason question (`lr_reasons`), clause counts
+(`lr_clauses`, `lr_clause_flags`), and Perception Test multiple-choice QA (section A).
 
 The Perception Test check: `uv run python bench_video/fetch.py` downloads the 150 validation
 videos, `uv run python bench_video/run.py --tag video-2026-12-13 --configs d2:low,d2:medium,d2:high,d1:default,d1:high`
@@ -71,7 +75,7 @@ runs them, and `uv run python bench_video/analyze.py video-2026-12-13` prints se
 
 ## Acknowledgments
 
-Run with early access to Gemini Decision 2 from Google. The Human-1M labels and clips are
+Run with pre-release access to Gemini Decision 2 from Google. The Human-1M labels and clips are
 NVIDIA's; the pairwise-judge harness comes from my
 [Decision 1 repo](https://github.com/bzantium/gemini-decision-judge).
 

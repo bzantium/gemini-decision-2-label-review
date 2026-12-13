@@ -75,6 +75,16 @@ difference excludes 0 under both bootstraps (paired table).
 | E3 whole, d1:high | 200 | 0.735 | [0.708, 0.763] | [0.694, 0.774] | 0.135 | 0.357 | 0.285 | 0.195 | 0.4 | 0.55 | 0.615 | 0.886 | label-2026-12-13/E3.jsonl |
 <!-- /AUTO:lr_headline -->
 
+The bar per half (the post's "both bars came out near 0.85"; E6 uses the bar from all 200 main
+true labels, 0.849, in the audit table):
+
+<!-- AUTO:lr_bars -->
+| arm | half scored | true labels that set the bar | bar | true flagged | corrupted flagged |
+|---|---:|---:|---:|---:|---:|
+| E1 whole, d2:high | 1 | 100 | 0.843 | 0.13 | 0.525 |
+| E1 whole, d2:high | 2 | 100 | 0.858 | 0.08 | 0.545 |
+<!-- /AUTO:lr_bars -->
+
 Questions per call: every run asked two questions in one call (`label_ok` and `reason`,
 `bench/label_review.py questions()`), so the bar near 0.85 and every catch rate belong to that
 two-question call. The post's code block asks `label_ok` alone; on the shirt clip

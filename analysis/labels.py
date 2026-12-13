@@ -442,6 +442,22 @@ def audit(recs):
                 r3(k / len(s)), ci(wilson(k, len(s)))]]
 
 
+def bars(recs):
+    """The cross-fit bars of the main arm: each half's bar comes from the other half's true labels."""
+    h = ["arm", "half scored", "true labels that set the bar", "bar", "true flagged", "corrupted flagged"]
+    segs, X = matrix(main_arm(recs))
+    if len(segs) < 10:
+        return h, []
+    f = folds(len(X))
+    rows = []
+    for k in (0, 1):
+        thr = float(np.quantile(X[f != k, 0], PASS))
+        Xk = X[f == k]
+        rows.append([f"E1 {CHOSEN}, d2:high", k + 1, int((f != k).sum()), r3(thr), r3((Xk[:, 0] > thr).mean()),
+                     r3((Xk[:, 1:] > thr).mean())])
+    return h, rows
+
+
 def e0(recs):
     """Corruption validity audit (agent, frame strips): data/h1m/e0_audit.jsonl."""
     h = ["type", "audited", "valid (label wrong for the clip)", "invalid (corruption still true)", "unclear",
@@ -479,7 +495,7 @@ def dataset(recs):
 TABLES = {"lr_dataset": dataset, "lr_e0": e0, "lr_headline": headline, "lr_paired": paired_rows, "lr_types": types,
           "lr_type_diffs": type_diffs, "lr_reasons": reasons, "lr_clauses": clause_counts, "lr_repeat": repeat,
           "lr_audit": audit, "lr_cost": cost, "lr_hand_kinds": hand_kinds, "lr_clause_flags": clause_flags,
-          "lr_type_overlap": type_overlap}
+          "lr_type_overlap": type_overlap, "lr_bars": bars}
 
 
 def env(dirs):
