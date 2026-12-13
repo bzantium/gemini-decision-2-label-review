@@ -30,6 +30,14 @@ if rec_f.exists():
 lock = threading.Lock()
 
 def upload(vid):
+    for attempt in range(5):
+        try:
+            return _upload(vid)
+        except Exception:
+            if attempt == 4: raise
+            time.sleep(5 * 2 ** attempt)
+
+def _upload(vid):
     u = uploads.get(vid)
     if u and time.time() - u["t"] < 40 * 3600: return u["uri"]
     f = c.files.upload(file=str(D / "valid" / f"{vid}.mp4"))
