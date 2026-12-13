@@ -12,7 +12,7 @@
 - [-] exp-review-2 (optional): round 2 ran and was reviewed | evidence: skipped: review E3 left no open high gap and no open medium body gap (E3-6 closed in brief and plan); medium repo gaps were fixed as checks (E1h, E5b)
 - [x] draft-review-1: Phase 3 draft written and reviewed, round 1 | evidence: docs/reviews/D4/
 - [-] draft-review-2 (optional): draft review, round 2 | evidence: skipped: review D4 left no open high or medium gap (all 5 medium fixed in round 1); the one experiment gap (D4-8) fails "would the post change?" and was dropped; low gaps fixed; the draft was read once for its line; the rendered page still gets fresh readers in cover-loop
-- [ ] cover-loop: fresh readers on the rendered page, cover included | evidence: docs/reviews/F<n>/
+- [x] cover-loop: fresh readers on the rendered page, cover included | evidence: docs/reviews/F1/, docs/reviews/F2/, docs/reviews/F3/
 - [ ] repo-review: Phase 4 repo review, fix mode | evidence: docs/reviews/R<n>/
 - [ ] blog-pr: preview checked, blog PR open, not merged | evidence: <PR URL>, preview <URL or folder>
 - [ ] gate-b: Gate B report sent | evidence: docs/journal.md Gate B <YYYY-MM-DD>
