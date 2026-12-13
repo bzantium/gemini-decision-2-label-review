@@ -1,0 +1,7 @@
+difference	catch A	catch B	A - B	95% CI
+object - hand	0.515	0.645	-0.13	[-0.205, -0.025]
+object - action	0.515	0.29	0.225	[0.150, 0.325]
+absent - hand	0.69	0.645	0.045	[-0.050, 0.130]
+absent - action	0.69	0.29	0.4	[0.310, 0.475]
+absent - object	0.69	0.515	0.175	[0.075, 0.240]
+action - hand	0.29	0.645	-0.355	[-0.440, -0.265]

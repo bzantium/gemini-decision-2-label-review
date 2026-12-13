@@ -1,0 +1,9 @@
+exp	config	design	video	calls ok	calls failed	median input tokens	latency p50 ms	latency p90 ms
+E1	d2:high	whole	yes	1000	0	1359	811	1359
+E2	d2:high	clause	yes	1000	0	1443	823	1319
+E2b	d2:high	whole	no	1000	0	297	295	373
+E3	d1:default	whole	yes	150	0	569	832	1633
+E3	d1:high	whole	yes	1000	0	1373	988	2053
+E3	d2:low	whole	yes	150	0	555	813	1711
+E5	d2:high	whole	yes	150	0	1347	724	1054
+E6	d2:high	whole	yes	500	0	1357	1176	1756

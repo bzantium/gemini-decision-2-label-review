@@ -1,0 +1,2 @@
+arm	segments	threshold	flagged	flag rate	flag rate 95% CI (Wilson)
+E6 true labels, d2:high, whole (threshold from E1 main true labels)	500	0.849	67	0.134	[0.107, 0.167]

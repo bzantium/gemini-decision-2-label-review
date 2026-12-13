@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Label review on Human-1M T2 (docs/plan.md E1-E6). One run tag; each experiment in its own process,
+# resumable (rerun the same command to fill gaps). Clips must exist: python bench/h1m.py build && python bench/h1m.py clips
+#   RUN_TAG=label-2026-12-13 STAGE=design bash scripts/run_labels.sh   # E1, E2
+#   RUN_TAG=label-2026-12-13 STAGE=rest DESIGN=clause bash scripts/run_labels.sh   # E2b, E3, E5, E6
+set -uo pipefail
+cd "$(dirname "$0")/.."
+source scripts/env.sh
+if [ -z "${GEMINI_API_KEY:-}" ]; then eval "$(grep -E '^export GEMINI_API_KEY=' ~/.zshrc)"; export GEMINI_API_KEY; fi
+TAG="${RUN_TAG:?set RUN_TAG}"; P=.cache/venv/bin/python; R="$P bench/label_review.py --tag $TAG"
+mkdir -p "results/raw/$TAG/logs"; L="results/raw/$TAG/logs"
+case "${STAGE:-design}" in
+  design)
+    $R --exp E1 --design whole --configs d2:high > "$L/E1.log" 2>&1 &
+    $R --exp E2 --design clause --configs d2:high > "$L/E2.log" 2>&1 &
+    wait ;;
+  rest)
+    D="${DESIGN:?set DESIGN}"
+    $R --exp E2b --design "$D" --configs d2:high --no-video > "$L/E2b.log" 2>&1 &
+    $R --exp E3 --design "$D" --configs d1:high > "$L/E3.log" 2>&1 &
+    $R --exp E3 --design "$D" --configs d2:low,d1:default --n 30 > "$L/E3s.log" 2>&1 &
+    $R --exp E5 --design "$D" --configs d2:high --n 30 --rep 1 > "$L/E5.log" 2>&1 &
+    $R --exp E6 --design "$D" --configs d2:high --split audit --variants true > "$L/E6.log" 2>&1 &
+    wait ;;
+esac
+$P analysis/labels.py "results/raw/$TAG"

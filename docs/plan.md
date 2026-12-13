@@ -4,14 +4,14 @@ Data: Human-1M T2 segments, 1-10 s, from 30 batches (different vendors), seed 20
 
 | id | question (hypothesis) | serves | where | thread | setup | metric | repeats | est. calls | status |
 |---|---|---|---|---|---|---|---:|---:|---|
-| E1 | naive whole-label question | "The reviewer that doubted everything" | body | T1 | 200 segments x 5 variants, d2:high; Q "is the label fully correct?" + reason | AUROC, flag rate at 0.5, reason accuracy | 1 | 1,000 | open |
-| E2 | H4 per-clause questions | "Ask about each clause" + main figure | body | T1 | same clips; one choice question per clause ("does this happen?"), label score = min clause prob; plus reason question | AUROC vs E1 (paired clip bootstrap), catch rate by type at 90% true-pass | 1 | 1,000 | open |
-| E2b | label-only control | one sentence (how much needs the video) | repo | T1 | chosen design, same 200 x 5 variants, no video input, d2:high | AUROC and catch rate by type vs E2 | 1 | 1,000 | open |
-| E3 | H1 D2 vs D1 (+ resolution note) | comparison section | body | T1 | chosen design (picked on D2 data, said so): d1:high on all 200 x 5 (pair with d2:high); d2:low and d1:default on 30 segments x 5 | paired AUROC diff CI, catch rate, tokens, latency | 1 | 1,300 | open |
-| E4 | H2/H3 error types and reasons | "What it catches" | body | T1 | records of E2 | catch rate per type, reason confusion matrix | - | 0 | open |
-| E5 | determinism / noise floor | how-it-was-measured note | repo | T1 | repeat 30 segments x 5 variants on d2:high (D1 determinism cited from earlier runs) | bitwise equality | 1 | 150 | open |
-| E6 | real-label audit | "A reviewer in the loop" | body | T2 | 500 more segments, true labels only, d2:high chosen design; at the fixed threshold, 40 flagged + 40 unflagged, shuffled, judged blind by the owner on a judging page | real-error rate per group (Wilson CI), examples | 1 | 500 | open (owner verdicts pending) |
-| E0 | corruption validity | how-it-was-measured note | repo | T1 | exclusion rule; 20 per type audited from frame strips before E1 | invalid rate per type; segments with no hand word | - | 0 | open |
+| E1 | naive whole-label question | "The reviewer that doubted everything" | body | T1 | 200 segments x 5 variants, d2:high; Q "is the label fully correct?" + reason | AUROC, flag rate at 0.5, reason accuracy | 1 | 1,000 | done (label-2026-12-13) |
+| E2 | H4 per-clause questions | "Ask about each clause" + main figure | body | T1 | same clips; one choice question per clause ("does this happen?"), label score = min clause prob; plus reason question | AUROC vs E1 (paired clip bootstrap), catch rate by type at 90% true-pass | 1 | 1,000 | done: H4 false, whole-label chosen |
+| E2b | label-only control | one sentence (how much needs the video) | repo | T1 | chosen design, same 200 x 5 variants, no video input, d2:high | AUROC and catch rate by type vs E2 | 1 | 1,000 | done (whole) |
+| E3 | H1 D2 vs D1 (+ resolution note) | comparison section | body | T1 | chosen design (picked on D2 data, said so): d1:high on all 200 x 5 (pair with d2:high); d2:low and d1:default on 30 segments x 5 | paired AUROC diff CI, catch rate, tokens, latency | 1 | 1,300 | done (whole) |
+| E4 | H2/H3 error types and reasons | "What it catches" | body | T1 | records of the chosen design (E1) | catch rate per type, reason confusion matrix | - | 0 | done |
+| E5 | determinism / noise floor | how-it-was-measured note | repo | T1 | repeat 30 segments x 5 variants on d2:high (D1 determinism cited from earlier runs) | bitwise equality | 1 | 150 | done |
+| E6 | real-label audit | "A reviewer in the loop" | body | T2 | 500 more segments, true labels only, d2:high chosen design; at the fixed threshold, up to 80 flagged + as many unflagged (journal 2026-12-13; 67 + 67 because 67 were flagged), shuffled, judged blind by the owner on tools/judge_ui | real-error rate per group (Wilson CI), examples | 1 | 500 | model calls and manifest done; owner verdicts pending |
+| E0 | corruption validity | how-it-was-measured note | repo | T1 | exclusion rule; 20 per type audited from frame strips before E1 | invalid rate per type; segments with no hand word | - | 0 | done (agent, 20 segments x 4 types) |
 | E7 | Perception Test MCQ (done) | one sentence | repo | T0 | video-2026-12-13 | accuracy | - | 0 | done |
 
 ## Decision rules

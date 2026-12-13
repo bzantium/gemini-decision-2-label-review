@@ -1,0 +1,7 @@
+design	clauses	segments	AUROC	mean score true	mean score corrupted
+whole	1	48	0.862	0.285	0.736
+whole	2	114	0.835	0.414	0.763
+whole	3	38	0.726	0.621	0.809
+clause	1	48	0.853	0.228	0.679
+clause	2	114	0.772	0.456	0.766
+clause	3	38	0.688	0.676	0.838

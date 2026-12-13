@@ -1,0 +1,5 @@
+type	audited	valid (label wrong for the clip)	invalid (corruption still true)	unclear	invalid rate
+hand	20	15	0	5	0.0
+action	20	7	1	12	0.05
+object	20	11	5	4	0.25
+absent	20	13	3	4	0.15

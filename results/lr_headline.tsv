@@ -1,0 +1,5 @@
+arm	segments	AUROC	AUROC 95% CI	true flagged (cross-fit)	catch all	catch hand	catch action	catch object	catch absent	flag at 0.5 true	flag at 0.5 corrupted	source
+E1 whole-label, d2:high	200	0.819	[0.795, 0.842]	0.105	0.535	0.645	0.29	0.515	0.69	0.41	0.844	label-2026-12-13/E1.jsonl
+E2 per-clause, d2:high	200	0.769	[0.743, 0.796]	0.11	0.411	0.42	0.205	0.425	0.595	0.435	0.815	label-2026-12-13/E2.jsonl
+E2b whole, d2:high, no video	200	0.641	[0.615, 0.667]	0.105	0.274	0.41	0.26	0.335	0.09	0.02	0.141	label-2026-12-13/E2b.jsonl
+E3 whole, d1:high	200	0.735	[0.708, 0.763]	0.135	0.357	0.285	0.195	0.4	0.55	0.615	0.886	label-2026-12-13/E3.jsonl

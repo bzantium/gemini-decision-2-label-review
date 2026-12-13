@@ -1,0 +1,674 @@
+{
+ "items": [
+  {
+   "id": "1eeb2584-e116-s5",
+   "clip": ".cache/clips/h1m/1eeb2584-e116-s5.mp4",
+   "label": "hold bottle with left hand, pick up snack and place snack in cup with right hand"
+  },
+  {
+   "id": "029bde43-e2-s7",
+   "clip": ".cache/clips/h1m/029bde43-e2-s7.mp4",
+   "label": "place plastic bag in basket with left hand, pick up plastic bag with left hand, pass plastic bag to right hand"
+  },
+  {
+   "id": "1eeb2584-e236-s62",
+   "clip": ".cache/clips/h1m/1eeb2584-e236-s62.mp4",
+   "label": "hold tube with right hand, insert cap into tube with left hand"
+  },
+  {
+   "id": "062fcf83-e33-s0",
+   "clip": ".cache/clips/h1m/062fcf83-e33-s0.mp4",
+   "label": "hold plastic bag with left hand, shift box on table with right hand"
+  },
+  {
+   "id": "244619a4-e630-s12",
+   "clip": ".cache/clips/h1m/244619a4-e630-s12.mp4",
+   "label": "hold cloth with right hand, place knife on whetstone with left hand"
+  },
+  {
+   "id": "00ca988b-e282-s43",
+   "clip": ".cache/clips/h1m/00ca988b-e282-s43.mp4",
+   "label": "fold green paper strip with both hands"
+  },
+  {
+   "id": "01da5e62-e377-s2",
+   "clip": ".cache/clips/h1m/01da5e62-e377-s2.mp4",
+   "label": "hold masks with left hand, pick up mask from left hand and place mask on table with right hand"
+  },
+  {
+   "id": "25fd1c2d-e306-s55",
+   "clip": ".cache/clips/h1m/25fd1c2d-e306-s55.mp4",
+   "label": "pick up box and place box in cardboard box with left hand, pick up box with left hand"
+  },
+  {
+   "id": "20102224-e161-s6",
+   "clip": ".cache/clips/h1m/20102224-e161-s6.mp4",
+   "label": "fold blue shirt with both hands, press blue shirt with both hands"
+  },
+  {
+   "id": "220e4ed9-e86-s7",
+   "clip": ".cache/clips/h1m/220e4ed9-e86-s7.mp4",
+   "label": "hold plastic bag with left hand, remove brush from plastic bag with right hand"
+  },
+  {
+   "id": "1c701f2f-e770-s35",
+   "clip": ".cache/clips/h1m/1c701f2f-e770-s35.mp4",
+   "label": "pick up cloth with both hands, place cloth on chair with left hand"
+  },
+  {
+   "id": "0843d9fb-e213-s0",
+   "clip": ".cache/clips/h1m/0843d9fb-e213-s0.mp4",
+   "label": "pick up bottle with right hand, pass bottle to left hand, place bottle on table with left hand"
+  },
+  {
+   "id": "20102224-e375-s6",
+   "clip": ".cache/clips/h1m/20102224-e375-s6.mp4",
+   "label": "hold container with left hand, pick up snack with right hand"
+  },
+  {
+   "id": "20102224-e214-s6",
+   "clip": ".cache/clips/h1m/20102224-e214-s6.mp4",
+   "label": "hold container with left hand, wipe container with cloth in right hand, turn container with left hand, wipe container with cloth in right hand"
+  },
+  {
+   "id": "14882da4-e562-s46",
+   "clip": ".cache/clips/h1m/14882da4-e562-s46.mp4",
+   "label": "hold electronic component with left hand, hold screw with right hand"
+  },
+  {
+   "id": "0f8f5e3b-e153-s12",
+   "clip": ".cache/clips/h1m/0f8f5e3b-e153-s12.mp4",
+   "label": "fold cloth with both hands, unfold cloth with both hands"
+  },
+  {
+   "id": "23fd7dec-e242-s5",
+   "clip": ".cache/clips/h1m/23fd7dec-e242-s5.mp4",
+   "label": "hold bubble wrap with left hand, pick up and place bubble wrap on table with right hand"
+  },
+  {
+   "id": "029bde43-e92-s27",
+   "clip": ".cache/clips/h1m/029bde43-e92-s27.mp4",
+   "label": "hold paper with right hand, hold scissors with left hand"
+  },
+  {
+   "id": "0f8f5e3b-e309-s6",
+   "clip": ".cache/clips/h1m/0f8f5e3b-e309-s6.mp4",
+   "label": "pass bowl from left hand to right hand, pick up black bean and place black bean in bowl with left hand"
+  },
+  {
+   "id": "1c701f2f-e217-s15",
+   "clip": ".cache/clips/h1m/1c701f2f-e217-s15.mp4",
+   "label": "wrap grey cloth around mannequin with both hands, reposition mannequin on table with right hand"
+  },
+  {
+   "id": "0f8f5e3b-e13-s0",
+   "clip": ".cache/clips/h1m/0f8f5e3b-e13-s0.mp4",
+   "label": "hold plastic bag with left hand, place plastic bag in box with right hand"
+  },
+  {
+   "id": "029bde43-e107-s23",
+   "clip": ".cache/clips/h1m/029bde43-e107-s23.mp4",
+   "label": "straighten baby pants with both hands"
+  },
+  {
+   "id": "17742690-e149-s51",
+   "clip": ".cache/clips/h1m/17742690-e149-s51.mp4",
+   "label": "spread baby shirt with both hands, pick up baby pants with right hand"
+  },
+  {
+   "id": "0f8f5e3b-e351-s15",
+   "clip": ".cache/clips/h1m/0f8f5e3b-e351-s15.mp4",
+   "label": "hold spoon with left hand, place glass on counter with right hand, pick up glass with left hand"
+  },
+  {
+   "id": "1862104a-e936-s6",
+   "clip": ".cache/clips/h1m/1862104a-e936-s6.mp4",
+   "label": "pick up stapler with both hands, place stapler on box with both hands"
+  },
+  {
+   "id": "1e10a2bb-e76-s35",
+   "clip": ".cache/clips/h1m/1e10a2bb-e76-s35.mp4",
+   "label": "hold hammer with right hand, pick up nail with left hand"
+  },
+  {
+   "id": "14882da4-e285-s97",
+   "clip": ".cache/clips/h1m/14882da4-e285-s97.mp4",
+   "label": "hold fabric with right hand, trim threads on fabric with snips in left hand"
+  },
+  {
+   "id": "1e10a2bb-e358-s42",
+   "clip": ".cache/clips/h1m/1e10a2bb-e358-s42.mp4",
+   "label": "pick up green puzzle piece with right hand, turn green puzzle piece with both hands"
+  },
+  {
+   "id": "062fcf83-e160-s12",
+   "clip": ".cache/clips/h1m/062fcf83-e160-s12.mp4",
+   "label": "hold packets with left hand, pass packet to right hand, place packet on table with left hand"
+  },
+  {
+   "id": "062fcf83-e160-s50",
+   "clip": ".cache/clips/h1m/062fcf83-e160-s50.mp4",
+   "label": "hold packet with left hand, wipe packet with tissue in right hand"
+  },
+  {
+   "id": "062fcf83-e160-s13",
+   "clip": ".cache/clips/h1m/062fcf83-e160-s13.mp4",
+   "label": "hold tissue with right hand, place packet on table with left hand, wipe packet with tissue in right hand"
+  },
+  {
+   "id": "244619a4-e131-s53",
+   "clip": ".cache/clips/h1m/244619a4-e131-s53.mp4",
+   "label": "pick up power strip with left hand, pass power strip from left hand to right hand, shift power strip with both hands"
+  },
+  {
+   "id": "01da5e62-e1692-s19",
+   "clip": ".cache/clips/h1m/01da5e62-e1692-s19.mp4",
+   "label": "pick up mask with right hand, place mask on stack with both hands"
+  },
+  {
+   "id": "25fd1c2d-e221-s2",
+   "clip": ".cache/clips/h1m/25fd1c2d-e221-s2.mp4",
+   "label": "straighten orange paper strip with both hands"
+  },
+  {
+   "id": "220e4ed9-e8-s4",
+   "clip": ".cache/clips/h1m/220e4ed9-e8-s4.mp4",
+   "label": "hold wooden piece with left hand, slide wooden piece on table with right hand"
+  },
+  {
+   "id": "056f1336-e1092-s2",
+   "clip": ".cache/clips/h1m/056f1336-e1092-s2.mp4",
+   "label": "Pick up the cyan pen on the desk with the right hand, pass the cyan pen to the left hand with the right hand"
+  },
+  {
+   "id": "17742690-e489-s2",
+   "clip": ".cache/clips/h1m/17742690-e489-s2.mp4",
+   "label": "hand over the dumplings from the left hand to the right hand and pick up a dark pink dough from the top left of the surface with the left hand"
+  },
+  {
+   "id": "16a2b747-e25-s7",
+   "clip": ".cache/clips/h1m/16a2b747-e25-s7.mp4",
+   "label": "reposition shelf on table with both hands"
+  },
+  {
+   "id": "01da5e62-e954-s32",
+   "clip": ".cache/clips/h1m/01da5e62-e954-s32.mp4",
+   "label": "hang garment on hanger on drying rack with right hand"
+  },
+  {
+   "id": "220e4ed9-e510-s5",
+   "clip": ".cache/clips/h1m/220e4ed9-e510-s5.mp4",
+   "label": "hold blanket with right hand"
+  },
+  {
+   "id": "20102224-e174-s25",
+   "clip": ".cache/clips/h1m/20102224-e174-s25.mp4",
+   "label": "hold wrapped package with both hands, place wrapped package in box with right hand"
+  },
+  {
+   "id": "25153c2a-e680-s28",
+   "clip": ".cache/clips/h1m/25153c2a-e680-s28.mp4",
+   "label": "Straighten a white cable with both hands"
+  },
+  {
+   "id": "20893643-e306-s43",
+   "clip": ".cache/clips/h1m/20893643-e306-s43.mp4",
+   "label": "pick up paper with left hand, unfold paper with both hands, fold paper with both hands"
+  },
+  {
+   "id": "17742690-e150-s26",
+   "clip": ".cache/clips/h1m/17742690-e150-s26.mp4",
+   "label": "fold shirt with both hands, straighten shirt with both hands, smoothen shirt with right hand"
+  },
+  {
+   "id": "0843d9fb-e772-s4",
+   "clip": ".cache/clips/h1m/0843d9fb-e772-s4.mp4",
+   "label": "hold cloth with left hand, pick up cup with right hand"
+  },
+  {
+   "id": "20893643-e5-s14",
+   "clip": ".cache/clips/h1m/20893643-e5-s14.mp4",
+   "label": "unfold origami paper with both hands"
+  },
+  {
+   "id": "1be74c40-e147-s0",
+   "clip": ".cache/clips/h1m/1be74c40-e147-s0.mp4",
+   "label": "shift snack packets on shelf with both hands"
+  },
+  {
+   "id": "17742690-e152-s4",
+   "clip": ".cache/clips/h1m/17742690-e152-s4.mp4",
+   "label": "place cloth on mannequin with both hands"
+  },
+  {
+   "id": "14882da4-e230-s6",
+   "clip": ".cache/clips/h1m/14882da4-e230-s6.mp4",
+   "label": "hold electronic device with left hand, insert battery into electronic device with right hand"
+  },
+  {
+   "id": "1c9c974f-e47-s25",
+   "clip": ".cache/clips/h1m/1c9c974f-e47-s25.mp4",
+   "label": "close box with both hands, pick up box with both hands"
+  },
+  {
+   "id": "029bde43-e105-s17",
+   "clip": ".cache/clips/h1m/029bde43-e105-s17.mp4",
+   "label": "hold baby doll with both hands"
+  },
+  {
+   "id": "25fd1c2d-e492-s42",
+   "clip": ".cache/clips/h1m/25fd1c2d-e492-s42.mp4",
+   "label": "hold wire with left hand, insert connector into wire with right hand"
+  },
+  {
+   "id": "1c701f2f-e74-s38",
+   "clip": ".cache/clips/h1m/1c701f2f-e74-s38.mp4",
+   "label": "shift stack of masks on table with both hands"
+  },
+  {
+   "id": "199b6401-e50-s63",
+   "clip": ".cache/clips/h1m/199b6401-e50-s63.mp4",
+   "label": "hold phone with right hand, tap phone screen with left hand"
+  },
+  {
+   "id": "15136f37-e392-s19",
+   "clip": ".cache/clips/h1m/15136f37-e392-s19.mp4",
+   "label": "rotate paper with both hands, smoothen paper with both hands"
+  },
+  {
+   "id": "20102224-e206-s9",
+   "clip": ".cache/clips/h1m/20102224-e206-s9.mp4",
+   "label": "hold container with left hand, wipe container with cloth in right hand"
+  },
+  {
+   "id": "029bde43-e3-s16",
+   "clip": ".cache/clips/h1m/029bde43-e3-s16.mp4",
+   "label": "pick up trash bag with left hand, straighten trash bag with both hands"
+  },
+  {
+   "id": "2194f7a4-e639-s8",
+   "clip": ".cache/clips/h1m/2194f7a4-e639-s8.mp4",
+   "label": "place baby doll on table with both hands"
+  },
+  {
+   "id": "062fcf83-e160-s34",
+   "clip": ".cache/clips/h1m/062fcf83-e160-s34.mp4",
+   "label": "hold packets with left hand, wipe packets with tissue in right hand"
+  },
+  {
+   "id": "062fcf83-e160-s51",
+   "clip": ".cache/clips/h1m/062fcf83-e160-s51.mp4",
+   "label": "hold cloth with right hand, place packet in basket with left hand, pick up packet with right hand"
+  },
+  {
+   "id": "199b6401-e49-s16",
+   "clip": ".cache/clips/h1m/199b6401-e49-s16.mp4",
+   "label": "hold black pencil with both hands"
+  },
+  {
+   "id": "0843d9fb-e550-s33",
+   "clip": ".cache/clips/h1m/0843d9fb-e550-s33.mp4",
+   "label": "hold cloth with left hand"
+  },
+  {
+   "id": "0843d9fb-e211-s4",
+   "clip": ".cache/clips/h1m/0843d9fb-e211-s4.mp4",
+   "label": "pass bottle from left hand to right hand"
+  },
+  {
+   "id": "220e4ed9-e186-s3",
+   "clip": ".cache/clips/h1m/220e4ed9-e186-s3.mp4",
+   "label": "pass ring from right hand to left hand"
+  },
+  {
+   "id": "16a2b747-e24-s20",
+   "clip": ".cache/clips/h1m/16a2b747-e24-s20.mp4",
+   "label": "hold sandpaper with left hand, rotate wooden frame with both hands"
+  },
+  {
+   "id": "16a2b747-e24-s32",
+   "clip": ".cache/clips/h1m/16a2b747-e24-s32.mp4",
+   "label": "hold screwdriver with right hand, shift wooden frame with both hands"
+  },
+  {
+   "id": "2194f7a4-e166-s45",
+   "clip": ".cache/clips/h1m/2194f7a4-e166-s45.mp4",
+   "label": "place baby doll on table with left hand, pick up baby doll with both hands"
+  },
+  {
+   "id": "062fcf83-e105-s9",
+   "clip": ".cache/clips/h1m/062fcf83-e105-s9.mp4",
+   "label": "hold packets with left hand, pass tissue from left hand to right hand, wipe packets with tissue in right hand"
+  },
+  {
+   "id": "056f1336-e144-s24",
+   "clip": ".cache/clips/h1m/056f1336-e144-s24.mp4",
+   "label": "Steady the white medicine bottle with the left hand, unscrew the bottle cap with the right hand"
+  },
+  {
+   "id": "2194f7a4-e500-s14",
+   "clip": ".cache/clips/h1m/2194f7a4-e500-s14.mp4",
+   "label": "place baby doll on table with both hands, shift baby doll on table with both hands"
+  },
+  {
+   "id": "1c9c974f-e48-s2",
+   "clip": ".cache/clips/h1m/1c9c974f-e48-s2.mp4",
+   "label": "close box with both hands, pick up box with both hands"
+  },
+  {
+   "id": "062fcf83-e160-s43",
+   "clip": ".cache/clips/h1m/062fcf83-e160-s43.mp4",
+   "label": "place packet in basket with left hand, pick up packet with right hand"
+  },
+  {
+   "id": "244619a4-e496-s4",
+   "clip": ".cache/clips/h1m/244619a4-e496-s4.mp4",
+   "label": "hold brush with left hand, wipe brush with tissue in right hand"
+  },
+  {
+   "id": "00977803-e365-s8",
+   "clip": ".cache/clips/h1m/00977803-e365-s8.mp4",
+   "label": "pick up white cable with left hand, pass white cable from left hand to right hand, pick up white cable with left hand, pass white cable from left hand to right hand"
+  },
+  {
+   "id": "17742690-e81-s3",
+   "clip": ".cache/clips/h1m/17742690-e81-s3.mp4",
+   "label": "place blue food coloring on counter with right hand"
+  },
+  {
+   "id": "00977803-e324-s45",
+   "clip": ".cache/clips/h1m/00977803-e324-s45.mp4",
+   "label": "hold cable with left hand, pick up cable with left hand, pass cable from left hand to right hand"
+  },
+  {
+   "id": "199b6401-e50-s21",
+   "clip": ".cache/clips/h1m/199b6401-e50-s21.mp4",
+   "label": "hold pen with left hand, pick up pen cap with right hand"
+  },
+  {
+   "id": "056f1336-e544-s7",
+   "clip": ".cache/clips/h1m/056f1336-e544-s7.mp4",
+   "label": "Fold the right corner of the napkin to the left with both hands, smooth out the right corner of the napkin with both hands"
+  },
+  {
+   "id": "1862104a-e477-s29",
+   "clip": ".cache/clips/h1m/1862104a-e477-s29.mp4",
+   "label": "pass wooden block to right hand, shift wooden blocks on paper with left hand"
+  },
+  {
+   "id": "056f1336-e897-s4",
+   "clip": ".cache/clips/h1m/056f1336-e897-s4.mp4",
+   "label": "Pass the wrench to the right hand with the left hand"
+  },
+  {
+   "id": "15ad83ca-e907-s0",
+   "clip": ".cache/clips/h1m/15ad83ca-e907-s0.mp4",
+   "label": "pick up bag with both hands, place bag on table with both hands"
+  },
+  {
+   "id": "062fcf83-e101-s4",
+   "clip": ".cache/clips/h1m/062fcf83-e101-s4.mp4",
+   "label": "hold packet with left hand, wipe packet with tissue in right hand, pass packet to right hand"
+  },
+  {
+   "id": "029bde43-e106-s4",
+   "clip": ".cache/clips/h1m/029bde43-e106-s4.mp4",
+   "label": "hold baby with left hand, straighten baby clothes with right hand"
+  },
+  {
+   "id": "25fd1c2d-e67-s14",
+   "clip": ".cache/clips/h1m/25fd1c2d-e67-s14.mp4",
+   "label": "place package on stack with right hand, pick up swab with right hand, pick up plastic sleeve with left hand, insert swab into plastic sleeve with right hand"
+  },
+  {
+   "id": "1be74c40-e245-s7",
+   "clip": ".cache/clips/h1m/1be74c40-e245-s7.mp4",
+   "label": "align black shirt with both hands, shift black shirt on table with both hands"
+  },
+  {
+   "id": "17742690-e339-s5",
+   "clip": ".cache/clips/h1m/17742690-e339-s5.mp4",
+   "label": "hold cloth with right hand, straighten blanket with both hands"
+  },
+  {
+   "id": "1be74c40-e381-s41",
+   "clip": ".cache/clips/h1m/1be74c40-e381-s41.mp4",
+   "label": "pick up wires with left hand, pass wire to right hand"
+  },
+  {
+   "id": "25153c2a-e1595-s10",
+   "clip": ".cache/clips/h1m/25153c2a-e1595-s10.mp4",
+   "label": "Flip the white paper with the right hand"
+  },
+  {
+   "id": "20893643-e496-s63",
+   "clip": ".cache/clips/h1m/20893643-e496-s63.mp4",
+   "label": "rotate paper with both hands, fold paper with both hands"
+  },
+  {
+   "id": "1c701f2f-e238-s75",
+   "clip": ".cache/clips/h1m/1c701f2f-e238-s75.mp4",
+   "label": "place bottle on table with left hand, place cap on table with right hand"
+  },
+  {
+   "id": "20893643-e379-s4",
+   "clip": ".cache/clips/h1m/20893643-e379-s4.mp4",
+   "label": "fold red paper with both hands, flip red paper with both hands"
+  },
+  {
+   "id": "01da5e62-e952-s17",
+   "clip": ".cache/clips/h1m/01da5e62-e952-s17.mp4",
+   "label": "hold tissue with right hand, turn ink refill with left hand"
+  },
+  {
+   "id": "0843d9fb-e646-s40",
+   "clip": ".cache/clips/h1m/0843d9fb-e646-s40.mp4",
+   "label": "hold bottle with right hand, pass bottle from right hand to left hand, place bottle on table with left hand"
+  },
+  {
+   "id": "062fcf83-e101-s16",
+   "clip": ".cache/clips/h1m/062fcf83-e101-s16.mp4",
+   "label": "hold packet with left hand, wipe packet with tissue in right hand, pass packet to right hand"
+  },
+  {
+   "id": "00977803-e202-s23",
+   "clip": ".cache/clips/h1m/00977803-e202-s23.mp4",
+   "label": "untangle earphones with both hands"
+  },
+  {
+   "id": "1862104a-e553-s1",
+   "clip": ".cache/clips/h1m/1862104a-e553-s1.mp4",
+   "label": "shift packets on table with left hand, pick up packet with right hand"
+  },
+  {
+   "id": "244619a4-e462-s38",
+   "clip": ".cache/clips/h1m/244619a4-e462-s38.mp4",
+   "label": "hold power strip with left hand, wrap power cord around power strip with right hand"
+  },
+  {
+   "id": "0f8f5e3b-e348-s20",
+   "clip": ".cache/clips/h1m/0f8f5e3b-e348-s20.mp4",
+   "label": "place bottle on table with right hand, shift bottle on table with left hand"
+  },
+  {
+   "id": "15136f37-e144-s17",
+   "clip": ".cache/clips/h1m/15136f37-e144-s17.mp4",
+   "label": "hold paper with right hand, fold paper with left hand"
+  },
+  {
+   "id": "199b6401-e50-s28",
+   "clip": ".cache/clips/h1m/199b6401-e50-s28.mp4",
+   "label": "place pen parts on table with both hands, pick up pen parts with both hands"
+  },
+  {
+   "id": "0843d9fb-e414-s5",
+   "clip": ".cache/clips/h1m/0843d9fb-e414-s5.mp4",
+   "label": "place bottle cap on table with right hand, pick up bottle with left hand"
+  },
+  {
+   "id": "1c701f2f-e520-s76",
+   "clip": ".cache/clips/h1m/1c701f2f-e520-s76.mp4",
+   "label": "hold swab with right hand, straighten swab with left hand, pass swab to left hand"
+  },
+  {
+   "id": "1eeb2584-e503-s16",
+   "clip": ".cache/clips/h1m/1eeb2584-e503-s16.mp4",
+   "label": "hold scissors with right hand, place ring on table with right hand, pick up ring with left hand"
+  },
+  {
+   "id": "220e4ed9-e185-s86",
+   "clip": ".cache/clips/h1m/220e4ed9-e185-s86.mp4",
+   "label": "place batteries on table with right hand"
+  },
+  {
+   "id": "1862104a-e689-s18",
+   "clip": ".cache/clips/h1m/1862104a-e689-s18.mp4",
+   "label": "slide knife holder on counter with left hand"
+  },
+  {
+   "id": "16a2b747-e24-s36",
+   "clip": ".cache/clips/h1m/16a2b747-e24-s36.mp4",
+   "label": "pick up frame with right hand"
+  },
+  {
+   "id": "0843d9fb-e731-s23",
+   "clip": ".cache/clips/h1m/0843d9fb-e731-s23.mp4",
+   "label": "pass cup from right hand to left hand, hold cup with left hand"
+  },
+  {
+   "id": "1862104a-e2-s28",
+   "clip": ".cache/clips/h1m/1862104a-e2-s28.mp4",
+   "label": "place stapler on table with right hand, pick up staple with left hand"
+  },
+  {
+   "id": "15ad83ca-e1543-s37",
+   "clip": ".cache/clips/h1m/15ad83ca-e1543-s37.mp4",
+   "label": "toss plastic bag into blue basket with left hand, pick up plastic bag with right hand"
+  },
+  {
+   "id": "1eeb2584-e133-s11",
+   "clip": ".cache/clips/h1m/1eeb2584-e133-s11.mp4",
+   "label": "hold white ring with left hand, rotate white ring with both hands"
+  },
+  {
+   "id": "199b6401-e50-s59",
+   "clip": ".cache/clips/h1m/199b6401-e50-s59.mp4",
+   "label": "hold pen with left hand, insert pen cap into pen with right hand"
+  },
+  {
+   "id": "244619a4-e18-s6",
+   "clip": ".cache/clips/h1m/244619a4-e18-s6.mp4",
+   "label": "fold bubble wrap with both hands, pick up bubble wrap with both hands"
+  },
+  {
+   "id": "16a2b747-e24-s11",
+   "clip": ".cache/clips/h1m/16a2b747-e24-s11.mp4",
+   "label": "hold wooden frame with left hand, pick up wooden board with right hand"
+  },
+  {
+   "id": "20893643-e45-s31",
+   "clip": ".cache/clips/h1m/20893643-e45-s31.mp4",
+   "label": "fold paper with both hands, place paper on table with both hands"
+  },
+  {
+   "id": "23fd7dec-e240-s3",
+   "clip": ".cache/clips/h1m/23fd7dec-e240-s3.mp4",
+   "label": "pick up wrapped package with left hand, unwrap package with both hands"
+  },
+  {
+   "id": "0843d9fb-e771-s26",
+   "clip": ".cache/clips/h1m/0843d9fb-e771-s26.mp4",
+   "label": "pass cup from left hand to right hand, place cup on bed with right hand"
+  },
+  {
+   "id": "01da5e62-e257-s2",
+   "clip": ".cache/clips/h1m/01da5e62-e257-s2.mp4",
+   "label": "hold cap with left hand, scrub cap with brush in right hand, place brush on surface with right hand"
+  },
+  {
+   "id": "2194f7a4-e167-s12",
+   "clip": ".cache/clips/h1m/2194f7a4-e167-s12.mp4",
+   "label": "place baby on table with left hand, pick up baby with both hands"
+  },
+  {
+   "id": "1e10a2bb-e143-s53",
+   "clip": ".cache/clips/h1m/1e10a2bb-e143-s53.mp4",
+   "label": "smoothen shirt with both hands, lift shirt with both hands"
+  },
+  {
+   "id": "14882da4-e388-s47",
+   "clip": ".cache/clips/h1m/14882da4-e388-s47.mp4",
+   "label": "place paper on table with both hands, shift paper on table with both hands"
+  },
+  {
+   "id": "062fcf83-e160-s19",
+   "clip": ".cache/clips/h1m/062fcf83-e160-s19.mp4",
+   "label": "hold tissue with right hand, pass packet from right hand to left hand"
+  },
+  {
+   "id": "25153c2a-e693-s23",
+   "clip": ".cache/clips/h1m/25153c2a-e693-s23.mp4",
+   "label": "Place the multicolored flower seed packet on the right side of the table with the right hand"
+  },
+  {
+   "id": "01da5e62-e186-s9",
+   "clip": ".cache/clips/h1m/01da5e62-e186-s9.mp4",
+   "label": "hold vegetable with left hand, trim vegetable with knife in right hand, pass vegetable to right hand"
+  },
+  {
+   "id": "1c9c974f-e49-s41",
+   "clip": ".cache/clips/h1m/1c9c974f-e49-s41.mp4",
+   "label": "close blister pack with both hands, place blister pack on table with both hands"
+  },
+  {
+   "id": "01da5e62-e1054-s28",
+   "clip": ".cache/clips/h1m/01da5e62-e1054-s28.mp4",
+   "label": "hold mask with right hand, pick up plastic bag with right hand, place mask in plastic bag with left hand"
+  },
+  {
+   "id": "2194f7a4-e709-s6",
+   "clip": ".cache/clips/h1m/2194f7a4-e709-s6.mp4",
+   "label": "place baby doll on table with left hand, pick up baby doll with both hands"
+  },
+  {
+   "id": "25153c2a-e1189-s7",
+   "clip": ".cache/clips/h1m/25153c2a-e1189-s7.mp4",
+   "label": "Hold the socket with the left hand, place the screw on the table with the right hand"
+  },
+  {
+   "id": "1eeb2584-e502-s7",
+   "clip": ".cache/clips/h1m/1eeb2584-e502-s7.mp4",
+   "label": "hold cloth with right hand, place cable on table with left hand, pick up cable with left hand"
+  },
+  {
+   "id": "1e10a2bb-e670-s37",
+   "clip": ".cache/clips/h1m/1e10a2bb-e670-s37.mp4",
+   "label": "shift beads on table with right hand"
+  },
+  {
+   "id": "20102224-e111-s5",
+   "clip": ".cache/clips/h1m/20102224-e111-s5.mp4",
+   "label": "hold snack with left hand, wipe snack with cloth in right hand, turn snack with both hands, wipe snack with cloth in right hand"
+  },
+  {
+   "id": "20102224-e358-s5",
+   "clip": ".cache/clips/h1m/20102224-e358-s5.mp4",
+   "label": "fold bubble wrap with both hands, shift bubble wrap with both hands"
+  },
+  {
+   "id": "25153c2a-e1546-s7",
+   "clip": ".cache/clips/h1m/25153c2a-e1546-s7.mp4",
+   "label": "pick up pre punched sheet with left hand"
+  },
+  {
+   "id": "1eeb2584-e496-s7",
+   "clip": ".cache/clips/h1m/1eeb2584-e496-s7.mp4",
+   "label": "place white loop on table with left hand, pick up white loop with right hand, stretch white loop with both hands"
+  },
+  {
+   "id": "1c9c974f-e48-s3",
+   "clip": ".cache/clips/h1m/1c9c974f-e48-s3.mp4",
+   "label": "place cardboard box on floor with both hands"
+  }
+ ]
+}

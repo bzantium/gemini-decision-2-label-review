@@ -1,0 +1,1 @@
+{"git_sha": "3f1c282-dirty", "time": "2026-12-13T18:51:18+0900", "platform": "Linux-x86_64", "python": "3.15.2", "versions": {"google-genai": "3.9.0", "numpy": "2.5.5"}, "env": {"RUN_TAG": "label-2026-12-13"}, "argv": ["--tag", "label-2026-12-13", "--exp", "E5", "--design", "whole", "--configs", "d2:high", "--n", "30", "--rep", "1"]}
