@@ -130,7 +130,7 @@ def candidate_strips():
         grease_circle(ax, x + w / 2, y + h / 2, w * 0.66, h * 0.82, sd)
     x, y, w, h = b2[4]
     loupe(ax, x + w / 2 + 1, y + h / 2 + 9, 13, 10, (x, y, w, h))
-    message(ax, 10, 6.5, "it circles the few frames worth a second look")
+
     return fig
 
 
@@ -149,7 +149,7 @@ def candidate_diagonal():
     p = tr.transform((x + w / 2, y + h / 2))
     cx, cy = ax.transData.inverted().transform(p)
     loupe(ax, cx + 4, cy + 13, 12, 24, (x, y, w, h))
-    message(ax, 10, 7.5, "a red loop for what a person should check")
+
     return fig
 
 
@@ -167,10 +167,10 @@ def candidate_contact():
         grease_circle(ax, x + w / 2, y + h / 2, w * 0.64, h * 0.8, sd, lw=3.4)
     x, y, w, h = boxes[11]
     loupe(ax, x + w / 2 + 2, y + h / 2 + 2, 12.5, 51, (x, y, w, h))
-    message(ax, 119, 50, "loops for", size=20)
-    message(ax, 119, 42, "a person,", size=20)
-    message(ax, 119, 34, "a lens for", size=20, color="#c9bfae")
-    message(ax, 119, 26, "the rest", size=20, color="#c9bfae")
+
+
+
+
     return fig
 
 
