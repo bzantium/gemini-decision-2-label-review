@@ -175,11 +175,64 @@ def candidate_contact():
     return fig
 
 
-CANDIDATES = {"strips": candidate_strips, "diagonal": candidate_diagonal, "contact": candidate_contact}
+def full_canvas():
+    fig, ax, _ = pk.cover_canvas("night")
+    fig.patch.set_facecolor(GLOW)
+    ax.set_facecolor(GLOW)  # backlight shows only in the gaps between strips
+    return fig, ax
+
+
+def rows(ax, n_rows, fw, fh, y0, x0, k0, tr=None, step=None):
+    """Strips stacked edge to edge past the frame, so the film fills the whole cover."""
+    pad = 3.2
+    step = step or fh + 2 * pad + 0.8
+    out = []
+    for r in range(n_rows):
+        out.append(strip(ax, x0 - (r % 2) * fw * 0.45, y0 + r * step, 14, fw, fh, k0 + r * 14, tr=tr))
+    return out
+
+
+def candidate_bleed():
+    """Four strips fill the frame edge to edge; two loops and a loupe."""
+    fig, ax = full_canvas()
+    R = rows(ax, 5, 21, 14, -6, -8, 0)
+    for (r, i), sd in (((1, 3), 3), ((3, 5), 5)):
+        x, y, w, h = R[r][i]
+        grease_circle(ax, x + w / 2, y + h / 2, w * 0.64, h * 0.8, sd, lw=4.5)
+    x, y, w, h = R[3][5]
+    loupe(ax, x + w / 2 + 14, y + h / 2 - 9, 14, 3 * 14 + 5, (x, y, w, h))
+    return fig
+
+
+def candidate_tilt():
+    """The same wall of film, tilted, bleeding off every edge."""
+    fig, ax = full_canvas()
+    tr = Affine2D().rotate_deg_around(80, 45, -9) + ax.transData
+    R = rows(ax, 7, 20, 13, -30, -30, 30, tr=tr)
+    for (r, i), sd in (((2, 5), 7), ((4, 7), 8), ((3, 3), 9)):
+        x, y, w, h = R[r][i]
+        grease_circle(ax, x + w / 2, y + h / 2, w * 0.64, h * 0.8, sd, tr=tr, lw=4.5)
+    x, y, w, h = R[4][7]
+    cx, cy = ax.transData.inverted().transform(tr.transform((x + w / 2, y + h / 2)))
+    loupe(ax, cx + 12, cy + 10, 13, 30 + 4 * 14 + 7, (x, y, w, h))
+    return fig
+
+
+def candidate_macro():
+    """Close up: two strips of big frames fill the cover; one loop, the loupe on it."""
+    fig, ax = full_canvas()
+    R = rows(ax, 3, 36, 24, -7, -14, 60, step=33)
+    x, y, w, h = R[1][2]
+    grease_circle(ax, x + w / 2, y + h / 2, w * 0.62, h * 0.78, 11, lw=6)
+    loupe(ax, x + w / 2 + 20, y + h / 2 + 14, 15, 60 + 14 + 2, (x, y, w, h))
+    return fig
+
+
+CANDIDATES = {"bleed": candidate_bleed, "tilt": candidate_tilt, "macro": candidate_macro}
 
 if __name__ == "__main__":
     paths = []
     for name, fn in CANDIDATES.items():
         with pk.theme("light"):
-            paths.append(pk.save_cover(fn(), os.path.join(FIG, f"cover_lb_{name}.png")))
-    print(pk.contact_sheet(paths, os.path.join(FIG, "covers_lightbox.png"), title=TITLE))
+            paths.append(pk.save_cover(fn(), os.path.join(FIG, f"cover_fb_{name}.png")))
+    print(pk.contact_sheet(paths, os.path.join(FIG, "covers_fullbleed.png"), title=TITLE))
