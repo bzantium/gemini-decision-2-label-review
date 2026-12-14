@@ -30,3 +30,7 @@
 Owner: covers carry no words (skills updated: blog PR #100, plotkit #6, research-skills #3, merged). Lightbox sketches, then full-bleed film sketches (analysis/cover_lightbox.py); owner took B (tilted). Three photoreal plates with gemini-nano-banana-3 (analysis/cover_ai.py, ledger docs/figures/cover_ai/ledger.jsonl): USD 0.21 at assumed prices. Red loops drawn in code (analysis/cover_ai_composite.py), contact sheet docs/figures/covers_ai.png.
 
 Next: owner picks a plate; copy it to the post as cover.png with image_alt disclosing the AI photo and the code-drawn loops.
+
+## 2026-12-14 Cover chosen (Phase 3, cover)
+
+Owner picked photoreal C (warm) without the code-drawn loops ("깔끔하니 좋다"): the hand-drawn loops looked crude on a photo; the loupe alone carries "a second pair of eyes". Post cover.png = docs/figures/cover_ai/cover-warm-plain.png; cover_sorted.png and cover_loops.png kept beside it. image_alt discloses the AI photo.
