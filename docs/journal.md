@@ -34,3 +34,7 @@ Next: owner picks a plate; copy it to the post as cover.png with image_alt discl
 ## 2026-12-14 Cover chosen (Phase 3, cover)
 
 Owner picked photoreal C (warm) without the code-drawn loops ("깔끔하니 좋다"): the hand-drawn loops looked crude on a photo; the loupe alone carries "a second pair of eyes". Post cover.png = docs/figures/cover_ai/cover-warm-plain.png; cover_sorted.png and cover_loops.png kept beside it. image_alt discloses the AI photo.
+
+## 2026-12-14 E6 human verdicts (Phase 2/3)
+
+Owner judged 23 of the 134 blind clips and stopped there ("일단 지금까지 한 걸로"). Flagged: 10 of 12 wrong (CI 0.52 to 0.98; object 5, action 3, hand 1, absent 1). Passed: 0 of 11 wrong (CI 0 to 0.29). One-sided Fisher p = 5.8e-5. analysis/e6_human.py, results/human_judge/summary.json. Post: real-label paragraph in "A reviewer in the loop", one TL;DR bullet, limits sentence updated.

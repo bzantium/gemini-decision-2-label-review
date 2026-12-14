@@ -1,0 +1,31 @@
+{
+ "flagged": {
+  "judged": 12,
+  "wrong": 10,
+  "share_wrong": 0.833,
+  "ci95": [
+   0.516,
+   0.979
+  ],
+  "by_reason": {
+   "object": 5,
+   "correct": 2,
+   "action": 3,
+   "hand": 1,
+   "absent": 1
+  }
+ },
+ "unflagged": {
+  "judged": 11,
+  "wrong": 0,
+  "share_wrong": 0.0,
+  "ci95": [
+   0.0,
+   0.285
+  ],
+  "by_reason": {
+   "correct": 11
+  }
+ },
+ "fisher_one_sided_p": 5.7688979481952964e-05
+}
