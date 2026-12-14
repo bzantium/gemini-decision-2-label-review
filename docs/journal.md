@@ -38,3 +38,7 @@ Owner picked photoreal C (warm) without the code-drawn loops ("깔끔하니 좋�
 ## 2026-12-14 E6 human verdicts (Phase 2/3)
 
 Owner judged 23 of the 134 blind clips and stopped there ("일단 지금까지 한 걸로"). Flagged: 10 of 12 wrong (CI 0.52 to 0.98; object 5, action 3, hand 1, absent 1). Passed: 0 of 11 wrong (CI 0 to 0.29). One-sided Fisher p = 5.8e-5. analysis/e6_human.py, results/human_judge/summary.json. Post: real-label paragraph in "A reviewer in the loop", one TL;DR bullet, limits sentence updated.
+
+## 2026-12-14 E6 at 50 (Phase 2/3)
+
+Owner judged 27 more (51 viewed, 1 unclear, 50 judged). Flagged: 17 of 26 wrong (CI 0.44 to 0.83; object 7, action 5, absent 3, hand 2). Passed: 3 of 24 wrong (CI 0.03 to 0.32). One-sided Fisher p = 1.4e-4. Post TL;DR bullet, paragraph and limits updated to 50.
