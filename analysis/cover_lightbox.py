@@ -130,6 +130,7 @@ def candidate_strips():
         grease_circle(ax, x + w / 2, y + h / 2, w * 0.66, h * 0.82, sd)
     x, y, w, h = b2[4]
     loupe(ax, x + w / 2 + 1, y + h / 2 + 9, 13, 10, (x, y, w, h))
+    ax.set_ylim(2, 92)  # center the table vertically (no text band)
 
     return fig
 
@@ -149,6 +150,7 @@ def candidate_diagonal():
     p = tr.transform((x + w / 2, y + h / 2))
     cx, cy = ax.transData.inverted().transform(p)
     loupe(ax, cx + 4, cy + 13, 12, 24, (x, y, w, h))
+    ax.set_ylim(5, 95)
 
     return fig
 
@@ -167,8 +169,7 @@ def candidate_contact():
         grease_circle(ax, x + w / 2, y + h / 2, w * 0.64, h * 0.8, sd, lw=3.4)
     x, y, w, h = boxes[11]
     loupe(ax, x + w / 2 + 2, y + h / 2 + 2, 12.5, 51, (x, y, w, h))
-
-
+    ax.set_xlim(-19, 141)  # center the sheet horizontally (no text column)
 
 
     return fig
