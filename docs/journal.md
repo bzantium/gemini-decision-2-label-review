@@ -42,3 +42,7 @@ Owner judged 23 of the 134 blind clips and stopped there ("일단 지금까지 �
 ## 2026-12-14 E6 at 50 (Phase 2/3)
 
 Owner judged 27 more (51 viewed, 1 unclear, 50 judged). Flagged: 17 of 26 wrong (CI 0.44 to 0.83; object 7, action 5, absent 3, hand 2). Passed: 3 of 24 wrong (CI 0.03 to 0.32). One-sided Fisher p = 1.4e-4. Post TL;DR bullet, paragraph and limits updated to 50.
+
+## 2026-12-15 Post date (Phase 4)
+
+Owner: publish on 2026-12-25, after the Gemma 4 4-bit series (12/16, 12/19, 12/22). Post moved to _posts/2026-12-25-gemini-decision-2-label-review.md, images to img/posts/20261225/, date 2026-12-25 21:00 +0900. Still embargoed: if Decision 2 has not launched by then, hold.
