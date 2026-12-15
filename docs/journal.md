@@ -45,4 +45,4 @@ Owner judged 27 more (51 viewed, 1 unclear, 50 judged). Flagged: 17 of 26 wrong 
 
 ## 2026-12-15 Post date (Phase 4)
 
-Owner: publish on 2026-12-25, after the Gemma 4 4-bit series (12/16, 12/19, 12/22). Post moved to _posts/2026-12-25-gemini-decision-2-label-review.md, images to img/posts/20261225/, date 2026-12-25 21:00 +0900. Still embargoed: if Decision 2 has not launched by then, hold.
+Owner: publish on 2026-12-25, after the Gemma 4 4-bit series (12/16, 12/19, 12/22). Post moved to _posts/2026-12-25-gemini-decision-2-label-review.md, images to img/posts/20261225/, date 2026-12-25 09:00 +0900 (09:00 like the series). Still embargoed: if Decision 2 has not launched by then, hold.
