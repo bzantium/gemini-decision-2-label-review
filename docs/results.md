@@ -230,11 +230,21 @@ URI. For the post: "identical on repeat calls, even with the clip uploaded again
 | E1 vs E5b, d2:high, whole | same clip uploaded again (new file URI, review E3-8) | 150 | 150 | 0.0 | 150 | label-check-2026-12-13/E5b.jsonl |
 <!-- /AUTO:lr_repeat -->
 
-### E6. Real labels flagged (model side only; owner verdicts pending)
+### E6. Real labels flagged, and the owner's blind verdicts
 
 `python bench/e6_select.py results/raw/label-2026-12-13 --design whole` drew all 67 flagged and 67
-unflagged real labels into `results/human_judge/` (manifest without group or score). No verdicts yet;
-no E6 result is stated until the owner judges.
+unflagged real labels into `results/human_judge/` (manifest without group or score). The owner judged
+them blind in `tools/judge_ui` (51 viewed, 1 marked unclear and left out, 50 judged);
+`python3 analysis/e6_human.py` reads `key.json` and `verdicts.jsonl` and writes `summary.json`:
+
+| group | judged | wrong | share | 95% CI (Clopper-Pearson) | wrong by reason |
+|---|---:|---:|---:|---|---|
+| flagged | 26 | 17 | 0.654 | [0.443, 0.828] | object 7, action 5, absent 3, hand 2 |
+| passed | 24 | 3 | 0.125 | [0.027, 0.324] | object 1, action 1, absent 1 |
+
+One-sided Fisher exact test, flagged vs passed: p = 0.00014. Scaled to the 500 real labels (67
+flagged, 433 passed): about 44 + 54 = 98 wrong (about 20%), 45% of them in the flagged pile; both
+figures carry the intervals above.
 
 <!-- AUTO:lr_audit -->
 | arm | segments | threshold | flagged | flag rate | flag rate 95% CI (Wilson) |

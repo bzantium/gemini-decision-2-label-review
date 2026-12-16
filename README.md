@@ -77,6 +77,7 @@ Where each number in the post comes from (all tables in [docs/results.md](docs/r
 | identical on repeat calls | `lr_repeat` | E5, E5b, E1h |
 | some broken labels still true of the clip | `lr_e0` | E0 (`bench/e0_sheets.py`, a model-assisted check of frame strips, not a human review) |
 | 67 of 500 real labels flagged (13%) | `lr_audit` | E6 |
+| blind check: 17 of 26 flagged and 3 of 24 passed labels wrong, intervals, Fisher p, reasons, about one in five real labels wrong | `results/human_judge/summary.json`, results E6 | `analysis/e6_human.py` |
 | 200 segments from 29 batches, most from one vendor | `lr_dataset` | `data/h1m/segments.jsonl` (from `bench/h1m.py build`) |
 
 The example frames come from `uv run python analysis/example_frames.py`. The repo also holds

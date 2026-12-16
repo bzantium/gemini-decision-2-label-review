@@ -16,8 +16,8 @@ Limits a reader rerunning this repo will meet, with where each one is recorded.
   The post's block asks one; on the shirt clip both give the same probability
   (`results/raw/snippet-2026-12-13/`), but other clips were not checked, and Decision 2's answer
   can move when other questions share a call (section D, E5). Set a bar with the questions you run.
-- **Real-label verdicts pending.** E6 flags 67 of 500 real labels; whether they are wrong waits for
-  the owner's blind verdicts (`tools/judge_ui`, `docs/notes.md`).
+- **Small real-label check.** 50 real labels judged blind by one person (results E6); the shares
+  have wide intervals, and the judge is also the author.
 - **Rebuilding the segment set.** `bench/h1m.py fetch` then `build` needs the Human-1M bucket online;
   `build` writes to `.cache/data/h1m/rebuild/` and says whether it matches the committed
   `data/h1m/segments.jsonl` (it did on 2026-12-13). One audit segment (`220e4ed9-e510-s5`) has the

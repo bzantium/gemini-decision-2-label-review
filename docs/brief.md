@@ -41,7 +41,7 @@
   2. "Can Gemini Decision 2 Review the Labels Physical AI Trains On?"
   3. "Checking Egocentric Action Labels with Gemini Decision 2"
 - **Cover idea:** a hand-drawn checklist pinned beside a strip of first-person frames (hands on a workbench); most checkboxes get a quiet tick, a few get a red question mark that points to the frame where the label and the picture disagree. Message line: "Let it tick the easy ones; look at the question marks." No numbers; palette differs from the last two covers.
-- **Limits to state:** corruptions are synthetic and may be easier than real annotator errors (the real-label audit E6 checks this a little); one dataset; Decision 2 is pre-release.
+- **Limits to state:** corruptions are synthetic and may be easier than real annotator errors (the real-label audit E6 checks this a little); one dataset; every run used the early-access endpoint before launch.
 - **Out of scope:** T1 episode summaries, 3D hand tracks, segment boundary precision (timing in tenths of a second), generative Gemini baselines, PDFs, pricing claims.
 - **Data terms:** Human-1M CC BY 4.0 (attribute NVIDIA); clips stay in .cache and are not redistributed; a few frames in figures with attribution.
 - **Companion repo:** working folder `~/project/gemini-decision-2-eap` (local, private); public name proposed `gemini-decision-2-label-review`.
