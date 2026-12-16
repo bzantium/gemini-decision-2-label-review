@@ -57,8 +57,8 @@
   - Secrets: GEMINI_API_KEY is read with eval "$(grep -E '^export GEMINI_API_KEY=' ~/.zshrc)"; never print, log or commit it.
   - No employer name; no middots or em dashes in user-facing text; owner-facing messages in Korean.
   - At most one headless Chrome, killed by PID; don't touch the process on port 8765.
-- **Published:** not yet; **Announced:** not yet
-- **Going public:** not yet
+- **Published:** PR #101 merged 2026-12-16, live 2026-12-17 09:00 KST; **Announced:** not yet
+- **Going public:** 2026-12-16 (owner approved with the 12/17 date)
 
 ## Gate A
 

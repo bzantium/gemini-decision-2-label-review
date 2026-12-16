@@ -52,3 +52,7 @@ Owner: publish on 2026-12-25, after the Gemma 4 4-bit series (12/16, 12/19, 12/2
 Decision 2 is generally available (gemini-decision-2 in the API docs changelog and model list, 2026-12-16 KST). Post: launch wording, EAP mention, runs on the early-access endpoint stated in Limits. Repo: code defaults to gemini-decision-2, README and known issues updated, stale "verdicts pending" line fixed. Pushed private as bzantium/gemini-decision-2-label-review. Post date stays 2026-12-25 09:00 KST.
 
 Next: owner decides on a GA sanity rerun, the blog PR, and going public.
+
+## 2026-12-16 Gate B
+
+Gate B reported to the owner in session (PR #101, preview, fresh-reader and checker fixes, repo state). Owner: publish 2026-12-17 09:00 KST, merge, make the repo public, no GA rerun (the post says runs used the early-access endpoint).
