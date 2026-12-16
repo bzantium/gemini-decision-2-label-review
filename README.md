@@ -26,8 +26,8 @@ the run it came from, is in [docs/results.md](docs/results.md) (section L).
 
 ## Reproduce
 
-Needs a Gemini API key with access to the Decisions API (Decision 2 is pre-release; `DECISION_MODEL`
-replaces its model id in every runner, so a Decision 1 name runs the same code on Decision 1, and
+Needs a Gemini API key with access to the Decisions API (the runs used the early-access id `gemini-decision-2-eap`; the code
+now defaults to the released `gemini-decision-2`, and `DECISION_MODEL` replaces the id in every runner, so a Decision 1 name runs the same code on Decision 1, and
 each record keeps the id it called), Python 3.11 or
 later (every recorded run used 3.15.2, `results/env.tsv`),
 [uv](https://docs.astral.sh/uv/) and ffmpeg. All work runs on a laptop CPU; the clips are cut
@@ -100,9 +100,10 @@ place of the committed ones).
 
 ## Known issues
 
-The main ones: Decision 2 is pre-release, so its model id may change at launch; video refuses
+The main ones: every run used the early-access endpoint before launch, so the released model may
+score a little differently; video refuses
 `ultra_high` and `medium` returns the same answers as `low`; the 200 segments are mostly one
-vendor's labels; the owner's verdicts on the 67 flagged real labels are still pending. The full
+vendor's labels; the real-label check is small (50 clips judged by one person). The full
 list is in [docs/known_issues.md](docs/known_issues.md).
 
 ## Development
@@ -114,7 +115,7 @@ the HelpSteer3 file in `.cache/data/helpsteer3/` (the curl line above) and are s
 
 ## Acknowledgments
 
-Run with pre-release access to Gemini Decision 2 from Google. The Human-1M labels and clips are
+Run with early access to Gemini Decision 2 through the Gemini API Early Access Program. The Human-1M labels and clips are
 NVIDIA's; the pairwise-judge harness comes from my
 [Decision 1 repo](https://github.com/bzantium/gemini-decision-judge).
 

@@ -11,7 +11,7 @@ os.environ.setdefault("BENCH_PACKAGES", "google-genai")
 sys.path.insert(0, str(ROOT / "bench"))
 import harness  # noqa: E402
 D = ROOT / ".cache/data/ptest"
-MODELS = {"d2": os.environ.get("DECISION_MODEL", "gemini-decision-2-eap"), "d1": "gemini-decision-1"}  # records keep the id
+MODELS = {"d2": os.environ.get("DECISION_MODEL", "gemini-decision-2"), "d1": "gemini-decision-1"}  # records keep the id
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", required=True)
 ap.add_argument("--configs", default="d2:low,d2:medium,d2:high,d1:default")

@@ -36,7 +36,7 @@ import harness  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 # DECISION_MODEL overrides the "d2" model id (e.g. a Decision 1 name, or Decision 2's id after launch);
 # every record keeps the model it called.
-MODELS = {"d2": os.environ.get("DECISION_MODEL", "gemini-decision-2-eap"), "d1": "gemini-decision-1"}
+MODELS = {"d2": os.environ.get("DECISION_MODEL", "gemini-decision-2"), "d1": "gemini-decision-1"}
 UPLOADS = ROOT / ".cache/uploads.json"
 
 YES_NO = {"yes": "It happens as described", "no": "It does not happen as described"}

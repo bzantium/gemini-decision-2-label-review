@@ -2,9 +2,9 @@
 
 Limits a reader rerunning this repo will meet, with where each one is recorded.
 
-- **Pre-release model id.** Decision 2 ran as `gemini-decision-2-eap` (`MODELS` in
-  `bench/label_review.py`, `bench_video/run.py`). The id may change at launch; the raw records keep
-  the id that ran. `DECISION_MODEL` replaces the `d2` id in `bench/label_review.py`,
+- **Early-access model id.** Decision 2 ran as `gemini-decision-2-eap` before launch; the code now
+  defaults to the released `gemini-decision-2` (`MODELS` in `bench/label_review.py`,
+  `bench_video/run.py`), and the raw records keep the id that ran. `DECISION_MODEL` replaces the `d2` id in `bench/label_review.py`,
   `bench_video/run.py` and `bench/post_snippet.py` (and sets the judge model of `bench/run.py`), so without access a Decision 1
   name, or the `d1` configs, run the same code on Decision 1.
 - **Video resolution.** `resolution: "ultra_high"` on video returns 400 ("not supported for video

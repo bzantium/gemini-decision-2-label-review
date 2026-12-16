@@ -46,3 +46,9 @@ Owner judged 27 more (51 viewed, 1 unclear, 50 judged). Flagged: 17 of 26 wrong 
 ## 2026-12-15 Post date (Phase 4)
 
 Owner: publish on 2026-12-25, after the Gemma 4 4-bit series (12/16, 12/19, 12/22). Post moved to _posts/2026-12-25-gemini-decision-2-label-review.md, images to img/posts/20261225/, date 2026-12-25 09:00 +0900 (09:00 like the series). Still embargoed: if Decision 2 has not launched by then, hold.
+
+## 2026-12-16 Launch prep (Phase 4)
+
+Decision 2 is generally available (gemini-decision-2 in the API docs changelog and model list, 2026-12-16 KST). Post: launch wording, EAP mention, runs on the early-access endpoint stated in Limits. Repo: code defaults to gemini-decision-2, README and known issues updated, stale "verdicts pending" line fixed. Pushed private as bzantium/gemini-decision-2-label-review. Post date stays 2026-12-25 09:00 KST.
+
+Next: owner decides on a GA sanity rerun, the blog PR, and going public.

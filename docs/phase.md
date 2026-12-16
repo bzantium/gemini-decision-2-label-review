@@ -4,7 +4,7 @@
 - rounds: P E D R
 - cycle: initial
 - post-branch: post/gemini-decision-2-label-review (worktree ~/project/bzantium.github.io-d2, local only)
-- github: not created (run constraints: local only); planned bzantium/gemini-decision-2-label-review
+- github: bzantium/gemini-decision-2-label-review (private until the owner approves going public)
 - blog-pr-exception: owner-approved embargo exception (2026-12-13, under Gate A): local branch post/gemini-decision-2-label-review (da9e79c) in ~/project/bzantium.github.io-d2, preview docs/reviews/preview/, stand in for the PR until launch; go on to Gate B; tick blog-pr with the real PR URL at launch
 
 - [x] plan-review: Phase 1 plan review | evidence: docs/reviews/P2/
