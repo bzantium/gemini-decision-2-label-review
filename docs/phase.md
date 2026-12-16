@@ -15,6 +15,6 @@
 - [-] draft-review-2 (optional): draft review, round 2 | evidence: skipped: review D4 left no open high or medium gap (all 5 medium fixed in round 1); the one experiment gap (D4-8) fails "would the post change?" and was dropped; low gaps fixed; the draft was read once for its line; the rendered page still gets fresh readers in cover-loop
 - [x] cover-loop: fresh readers on the rendered page, cover included | evidence: docs/reviews/F1/, docs/reviews/F2/, docs/reviews/F3/
 - [x] repo-review: Phase 4 repo review, fix mode | evidence: docs/reviews/R5/, docs/reviews/R6/
-- [ ] blog-pr: preview checked, blog PR open, not merged | evidence: <PR URL>, preview <URL or folder>
+- [x] blog-pr: preview checked, blog PR open, not merged | evidence: https://github.com/bzantium/bzantium.github.io/pull/101, preview https://post-gemini-decision-2-label-bzantium-preview.bzantium-lab.workers.dev/ and local :8443
 - [ ] gate-b: Gate B report sent | evidence: docs/journal.md Gate B <YYYY-MM-DD>
 - [ ] repo-public (optional, owner): the owner approved going public | evidence: docs/brief.md going public <YYYY-MM-DD>
